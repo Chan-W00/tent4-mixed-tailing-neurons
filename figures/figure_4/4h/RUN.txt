@@ -1,0 +1,43 @@
+# ADOPTED FILES AS OF 2026-11-30 (this block only; every md5 further down is history).
+#   panel/figure_4h.png                                      <- the pre-2026-11-30 axis, IN THE DECK
+#   _rebuild/png/Fig4H_DRS_XYZ_Tail_length_24x35mm.png   md5 5f6e9d91c1b82fe7bd6198fa24415436   <- +-1, CURRENT
+#   _rebuild/svg/Fig4H_DRS_XYZ_Tail_length_24x35mm.svg   md5 1405334dd1143646747e6ff1c2bec3d8   <- +-1, CURRENT
+#   _rebuild/pdf/Fig4H_DRS_XYZ_Tail_length_24x35mm.pdf   md5 90804dc19dd70a6ea02da67e8968ca17   <- +-1, CURRENT
+# panel/ and vector/ mirror the DECK and keep the old axis until the user swaps the panel.
+# ----- end of the adopted-files block -----
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4h.png                                md5 b42abee33e53635fd6aa2356ae149991
+#   vector/Fig4H_DRS_XYZ_Tail_length_24x35mm.svg       md5 fe556f75d2306cbf451c5dc62982c188
+#   vector/Fig4H_DRS_XYZ_Tail_length_24x35mm.pdf       md5 77c7be287b31c490256bb19e23f40c28
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4i - tail length, MixT-down vs Others, violin + box (24 x 35 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: all four svgs byte-identical to the approved renders, stats byte-identical to stats/xyz_boxplot_stats.csv. Rscript xyz_boxplots.R draws all four readouts in one run (G+ reads, tail length, half-life, RNA level); this panel is the tail length file.
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4i/code"
+# Step 0 (optional): rebuild the universe table from the co-author's parquet and the two side tables
+python -X utf8 build_mtdown_drs_only.py      # -> ../_rebuild/drs_universe_drsonly_2026-11-03.csv, byte-identical to ../data/
+#   (asserts first that with the old universe gate switched on it reproduces 5,153 / 81 / 50 exactly)
+
+# Y AXIS FORCED TO +-1 (user, 2026-11-30). The axis used to be taken from the data and read
+# 0.5 / 0 / -0.5. Y_FORCE_Tail_length sets the range and Y_BREAKS_Tail_length the ticks. BOTH ARE
+# NAMED FOR THE READOUT, so this one run still draws all four files and G frequency, half-life and
+# RNA level are untouched: verified 2026-11-30, their three pngs are BYTE-IDENTICAL to the printed
+# panels of figure 4g, 4i and 4j.
+# The script REFUSES a range that would cut the drawn violin or push the star bracket out of the
+# panel, because a density shape cut by an edge is a data error and not a layout one. Here the
+# violin spans -0.704 to 0.819 and the bracket sits at 0.925, all inside 1.05, and the run prints
+# "Tail_length: y axis forced to -1.050 .. 1.050".
+# WHAT IT COSTS, so nobody reads the flatter panel as a changed result: the range is roughly twice
+# the data's, so both distributions are drawn about half as tall. The statistics do not move -
+# ../_rebuild/stats/xyz_boxplot_stats.csv is identical in content to stats/ - and the Others median
+# -0.01 against MixT-down -0.08 is simply less visible than it was.
+YTITLE_TIGHT=1 ROW_LOCK=1 VTRIM=0 Y_FORCE_Tail_length="-1.05,1.05" Y_BREAKS_Tail_length="-1,0,1" FIG4_OUT=../_rebuild Rscript xyz_boxplots.R 24 35
+U_CSV=../data/drs_universe_drsonly_2026-11-03.csv XYZ_STATS=../_rebuild/stats/xyz_boxplot_stats.csv python -X utf8 -I archive_drs_stats.py ../_rebuild/stats
+#   -> fig4GJ_stats_with_effect_size.csv; the rows of this readout are stats/figure_4i_stats.csv (its K/L sections stop: inputs not mirrored)

@@ -1,0 +1,30 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4c.png                               md5 69fc4ad28094896dd480107b503b38bc
+#   vector/FigS4_DRS_replicate_QC_cpm1_vert.pdf        md5 5ee2bb309fbd6d02e2da9ae5a9e2d0ae
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s4c - DRS replicate concordance, Log10(CPM + 1), 50.6 x 30 mm
+# verified 2026-10-23: reproduces panel/figure_s4c.png byte for byte (md5 c82f889d6b3bc0a6ef8870c40fbcce5c);
+# stats/FigS4C_replicate_concordance_stats.csv byte-identical. The script keeps its SVG only as a temp file.
+
+cd "DATA_ROOT/panels/Figure S4/figure s4c/code"
+CPM1=1 Rscript drs_rnaseq_panels.R
+mkdir -p ../_rebuild/stats/x && cp "../../figure s4c/data/gene_sample_statistics_3_cortex.tsv" ../_rebuild/stats/x/
+Rscript FigS4CD_stats.R ../_rebuild/stats
+
+# writes: ../_rebuild/png|pdf/FigS4_DRS_replicate_QC_cpm1.*  (the same run also writes the S4D scatter and the r-by-depth curve)
+#         ../_rebuild/FigS4_r_curve_values.csv, ../_rebuild/stats/FigS4C_replicate_concordance_stats.csv (+ the S4D stats)
+#         inputs: _external_inputs/Documents/.../gene_sample_statistics (3).tsv; shrunken_lfc_merged.csv + drs_cortex_deseq2.csv from
+#         _external_inputs/Desktop/Figure_4_vM35/code/S4 (env IN_DIR; md5-identical to figure s4d/data/)
+
+# ---- v22, 2026-11-09 ----
+# The two replicate scatters are STACKED (REP_VERT=1), 30.78 x 50.29 mm, which is what
+# lets the panel sit beside the GO dot plot in Figure S4 row 1. REP_RIGHT=4.0 because the
+# shared x title is wider than the 25.5-mm panel and 1.5 mm on the right cut off its last
+# character. The script writes its SVG to a temp file, so vector/ holds the PDF only.
+CPM1=1 REP_VERT=1 REP_RIGHT=4.0 Rscript drs_rnaseq_panels.R

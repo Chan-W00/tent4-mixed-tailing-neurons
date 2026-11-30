@@ -1,0 +1,45 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4o.png                                md5 49aa8dde2eb05309534152065e3e0b0f
+#   vector/hN_ActD_row_KCTD13-NCDN-PPP1R9B-TBP-RANBP1_bottomleft_98.1x32mm.svg md5 381a45097ff256a8e52b7dbc799252c9
+#   vector/hN_ActD_row_KCTD13-NCDN-PPP1R9B-TBP-RANBP1_bottomleft_98.1x32mm.pdf md5 ced3645140845ff570a55d530751a841
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6K — ActD chase in human neurons, DMSO vs RG7834, five genes (98.1 x 32 mm)
+#
+# This panel (the human-neuron ActD chase) was 6K in v18_2026-10-27 and 6J in
+# v19_2026-10-31, and is 6K again in the current deck. The header above read
+# "Figure 6J" until 2026-11-08: that was its v19 letter, carried over when the
+# panel moved from folder 6j to folder 6k, which left 6j and 6k both declaring 6J; Figure 6 was re-lettered to the deck on 2026-10-31.
+#
+# Changed 2026-10-31 (user): 116.08 x 35 -> 98.1 x 32 mm. The square plotting area is the absolute
+#   rule, and every text size in the script is a constant, so the 3 mm that came off the height came
+#   off the square side: 16.68 -> 15.02 mm. The width then follows, 5 x 1.66 mm narrower.
+#   Measured on the raster: five plotting areas, each 15.20 mm tall x 15.16 mm wide (ratio 0.997;
+#   one 600-dpi pixel is 0.042 mm). File 2317 x 755 px = 98.086 x 31.962 mm.
+#   The statistics do not depend on the size.
+# Changed 2026-10-31: the script kept its SVG in a tempfile and discarded it, so vector/ could only
+#   hold a PDF. SVG_DIR now points at ../svg. The raster is unchanged by that (md5 identical).
+
+LEG_DX=1.72 TITLE_UP=0.8 LEG_ABOVE=3.5 ROW=KCTD13,NCDN,PPP1R9B,TBP,RANBP1 NCOL=5 \
+PANEL_MM=15.02 PAD_MM=4.5 TOP_PAD=0.6 HEAD_MM=1.5 BOT_MM=0.3 Rscript hn_actd_grid_mouse_style.R
+
+# Verified 2026-10-31: this command writes panel/figure_6j.png byte for byte
+#   (md5 49aa8dde2eb05309534152065e3e0b0f) and it is the picture in the v19 deck.
+#
+# writes: ../png|svg|pdf/hN_ActD_row_KCTD13-NCDN-PPP1R9B-TBP-RANBP1_bottomleft_98.1x32mm
+# hn_actd_grid_mouse_style.R draws the row; it sources hn_actd_decay.R (same folder) for the data,
+# the fits and the statistics, then lays the row out in the mouse Figure S4 style.
+# TBP and RANBP1 are the negative controls; the script refuses a default ROW that contains a
+# non-significant target, and only warns when ROW is given explicitly, as here.
+#
+# THE PREVIOUS RECIPE IS SUPERSEDED AND WAS WRONG IN TWO WAYS (found 2026-10-31):
+#   FIG_W=116.08 PH_FIX=16.49 ... solves the panel WIDTH from the figure width and fixes the HEIGHT
+#   separately, so the plotting areas are not square - measured 16.68 tall x 15.75 wide, ratio 0.944
+#   - although the old RUN.txt asserted "panels 16.680 mm square". Re-running that command today
+#   also does not reproduce its own panel: it writes 116.08 x 33.5 mm, not 35. PANEL_MM sets the
+#   square side directly and is the switch to use.

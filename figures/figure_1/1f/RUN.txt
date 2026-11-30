@@ -1,0 +1,23 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1f_01.png                             md5 024f0aecee01e34983a0c16d348d490d
+#   panel/figure_1f_02.png                             md5 41fb6d2b082505c66e88275eddf9a7f4
+#   panel/figure_1f_03.png                             md5 c069cf8742ea9135fd6005e966ae96c3
+#   panel/figure_1f_04.png                             md5 54bb536f257cb102a77b386660591128
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1f - Representative Supernova neurons (turboRFP) and MAP2, WT vs dFLOX
+# NOT code-reproducible: the four images are maximum-intensity projections exported from the nd2 stacks with a display LUT
+#   in the imaging software (not recorded) and placed in PowerPoint; no script made them.
+# What is code: identification of the source. verified 2026-10-23: each panel image correlates with one nd2 channel MIP,
+#   full frame, no rotation (1f_01 WT TRFP r 1.000, 1f_02 WT AF647/MAP2 r 0.971, 1f_03 dFLOX TRFP r 0.996, 1f_04 dFLOX MAP2 r 0.994).
+
+cd "DATA_ROOT/panels/Figure 1/figure 1f/code"
+python -I identify_source_nd2.py > ../_rebuild/identify_source_nd2_log.txt
+
+# reads: _external_inputs/F/[2025.09.22]_mPN_Supernova_(WT_vs_dFLOX)_.../..._20X_Cell_1.nd2 (WT) and ..._dFLOX_..._20X_Cell_3.nd2 (read only)
+# writes: ../_rebuild/identify_source_nd2_log.txt

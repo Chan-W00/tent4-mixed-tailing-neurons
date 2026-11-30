@@ -1,0 +1,24 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5n.png                               md5 991cacd2b5d5bfb8ac248ddcb71b7130
+#   vector/DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm.svg md5 573fc7fd5140a3e12ca31591ea321628
+#   vector/DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm.pdf md5 1154768597cf45c61c550daef124e07f
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-27: draws from the original Axion synchrony SVG exports (now in _external_inputs/E/) a PNG byte-identical to the original 2026-09-30 render (md5 57c3c92db8fbadb12767969ad05ad07a) and pixel-identical to panel/figure_s5n.png (0 pixels differ; the deck stores the PNG re-encoded as RGB without a dpi tag, so its bytes differ); the SVG equals vector/DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm.svg after removing the creation date and matplotlib's random ids. Replaces the 2026-10-23 note that S5N was not reproducible.
+# figure s5n - merged spike cross-correlograms of the 5K raster wells (E3 / F7, DIV17 recording 000)
+
+cd "DATA_ROOT\panels\Figure S5\figure s5n\code"
+mkdir ..\_rebuild\from_axion_svg
+set MERGE_COLS=#757575,#1F8A70& set SYNC_YLIM=-0.001185,0.014783& set LABEL_EVERY=2& set LABEL_PT=6
+python mea_pair_panels.py syncmerge ..\_rebuild\from_axion_svg\DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm 32 20 shRNA-ctrl "DATA_ROOT\inputs\E\[2026.07.22]_MEA_representative_raster_image\DIV17_shRNA-ctrl_000_E3\DIV17_shRNA-ctrl_000_E3_Synchrony.svg" sh*Zcchc14* "DATA_ROOT\inputs\E\[2026.07.22]_MEA_representative_raster_image\DIV17_shZcchc14_000_F7\DIV17_shZcchc14_000_F7_Synchrony.svg"
+
+REM fallback without the Axion exports (curves recovered from the rendering; differs in antialiasing only, 581 of 356,360 px):
+REM python mea_pair_panels.py syncmerge ..\_rebuild\DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm 32 20 shRNA-ctrl ..\data\shRNA-ctrl.csv sh*Zcchc14* ..\data\shZcchc14.csv
+
+# writes: ../_rebuild/from_axion_svg/DIV17_shRNA-ctrl_vs_shZcchc14_synchrony_merged_32x20mm.png|svg|pdf   (SYNC_YLIM is shared with the S2E correlogram)
+REM (commands are for an interactive cmd.exe window)

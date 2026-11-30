@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3f.png                               md5 0e5e18fb0ec6b1b2ea6d35309bfd93de
+#   vector/RG7834_3dpt_primary_neuron_volcano_list_37x35mm_fade_house.svg md5 5aafad66423125c29ea4ffcfefa5742f
+#   vector/RG7834_3dpt_primary_neuron_volcano_list_37x35mm_fade_house.pdf md5 3c3af32f129a5a6441c231234cfad530
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3f — Volcano of RG7834 vs DMSO, mouse primary neurons 3 dpt, 37 x 35 mm, 7 hand-placed labels
+# verified 2026-10-23 (run from the archive): svg byte-identical to vector/RG7834_3dpt_primary_neuron_volcano_list_37x35mm_fade_house.svg (md5 5aafad66423125c29ea4ffcfefa5742f);
+#   the deck picture is a raster of that SVG: rsvg at 874 x 826 px (2nd command) gives 0 differing pixels against panel/figure_s3f.png
+#   (md5 differs: PNG encoder); the script's own 600-dpi PNG (ragg) is NOT the deck file: same size, but ~78,000 px differ along every edge
+#   (text, dots, axes, dashes) because ragg and rsvg antialias differently, not only in the dashes; pdf differs from vector/ only in its /CreationDate.
+
+cd "DATA_ROOT/panels/Figure S3/figure s3f/code"
+STYLE=fade LABELS=list GENES="Timp2,Thra,Ncdn,Psd,Kctd13,Kifc2,Ddn" PAL=house Rscript volcano_inh_35mm.R ../_rebuild "" 35
+Rscript -e 'rsvg::rsvg_png("../_rebuild/svg/RG7834_3dpt_primary_neuron_volcano_list_37x35mm_fade_house.svg", "../_rebuild/RG7834_volcano_rsvg_874x826.png", width = 874, height = 826)'
+
+# writes: ../_rebuild/png|svg|pdf/RG7834_3dpt_primary_neuron_volcano_list_37x35mm_fade_house.png|svg|pdf + ../_rebuild/RG7834_volcano_rsvg_874x826.png (the deck raster)
+#   reads ../data/inh_pn_tri_RS_GRCm39.csv and the hand-placed label offsets volcano_inh_label_spec_list_35mm.csv (this folder)
+# not run: inh_rs_analysis_DESeq2_upstream.R (upstream ComBat-seq + DESeq2 that wrote data/inh_pn_tri_RS_GRCm39.csv from _external_inputs/Desktop/inh_3dpt_mpn_rs/inh_primary_neuron.gene_counts.txt; not run because its output dir is hard-wired to that _external_inputs folder, which a re-run must not write into);
+#   label_drag.py (interactive page used once to place the labels; its output is the spec CSV).

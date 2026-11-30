@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1m.png                                md5 66aefa05a8be1a5854b19b0c54f0f36c
+#   vector/Puncta_vivo_WT_dCKO_40x35mm.svg             md5 f53cdf9c68efae9f9886421b385555fd
+#   vector/Puncta_vivo_WT_dCKO_40x35mm.pdf             md5 b683a0c0ff958b230d6ab095d3da92d0
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1m - SynBot puncta (vGluT1 / PSD95 / colocalized), de-duplicated set, WT vs dCKO
+# verified 2026-10-23: _rebuild/png/Puncta_vivo_WT_dCKO_40x35mm.png md5 66aefa05a8be1a5854b19b0c54f0f36c = panel/figure_1m.png (byte for byte)
+#   and _rebuild/svg md5 f53cdf9c68efae9f9886421b385555fd = vector/ svg
+# step 1 outputs: synbot_fold_change_long.csv md5 a512ed697fe25c05a503c598f0f23503 = ../data/ copy;
+#   synbot_group_comparison.csv md5 90287015e2a31943cb5eb9732877e41f = ../stats/ copy; puncta_stats.csv = ../stats/ copy
+# SynBot itself (Fiji) is not re-run; it starts from its Summary.csv in ../data.
+# ALIGN_* = the common row geometry from row_align.R (left/right 7.52/1.50 mm from spine/vivo/vitro; bottom 7.36 mm for the 27 mm Sholl panels, 9.83 mm for the 35 mm panels).
+
+cd "DATA_ROOT/panels/Figure 1/figure 1m/code"
+Rscript collect_synbot_puncta.R
+ALIGN_LEFT=7.52 ALIGN_RIGHT=1.50 ALIGN_BOTTOM=9.83 Rscript puncta_scatter.R 40 35
+
+# writes: ../_rebuild/synbot_fold_change_long.csv, ../_rebuild/synbot_group_comparison.csv, ../_rebuild/png|svg|pdf/Puncta_vivo_WT_dCKO_40x35mm.*, ../_rebuild/puncta_stats.csv
+# (puncta_scatter.R reads the two tables from ../data, not the step-1 copies)

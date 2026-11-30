@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_2e.png                                md5 832f0d1475d191d696c847a8f5d2ef7b
+#   vector/DIV17_DMSO_vs_RG7834_raster_4SD_31x28.3mm.svg md5 7b5733986fd3959c8d3783b4255a56f4
+#   vector/DIV17_DMSO_vs_RG7834_raster_4SD_31x28.3mm.pdf md5 8687cb603a798bc1c3bce2b7c7a0d7cf
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: output PNG (md5 af7daf7dc0bd5a29da75b0615d068263) is pixel-identical to panel/figure_2e.png (0 pixels differ; the deck stores it re-encoded as RGB without a dpi tag, so bytes differ) and byte-identical to the original render; SVG equals vector/DIV17_DMSO_vs_RG7834_raster_4SD_31x28.3mm.svg after removing the creation date and matplotlib's random ids
+# figure 2e - representative MEA raster, 4 x SD (quantification uses 6 x SD)
+
+cd "DATA_ROOT\panels\Figure 2\figure 2e\code"
+
+REM step 1 (optional, ~1 min, reads a 0.6-0.7 GB file): spikes -> per-well JSON. Same ticks/colours/trace as ../data
+REM (the current script adds a "rows" key the archived JSONs predate; both draw the same image).
+python spk_to_raster_json.py ..\_rebuild\json 180 0.01 "DATA_ROOT\source\Figure 2\MEA plate 133-1848\spike_files_DIV17\thr4_DIV17_003.spk" A7 DMSO "DATA_ROOT\source\Figure 2\MEA plate 133-1848\spike_files_DIV17\thr4_DIV17_003.spk" B1 RG7834
+
+REM step 2: the figure
+set TRACE_FRAC=0.6& set LABEL_EVERY=2& set LABEL_PT=6
+python raster_pair.py ..\_rebuild\DIV17_DMSO_vs_RG7834_raster_4SD_31x28.3mm 31 28.3 DMSO ..\data\DMSO.json RG7834 ..\data\RG7834.json
+
+# writes: ../_rebuild/DIV17_DMSO_vs_RG7834_raster_4SD_31x28.3mm.png|svg|pdf

@@ -1,0 +1,156 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6c.png                               md5 1a421aabba904c29f6a98652d98ada3d
+#   vector/Fig6S_phyloP_CDF_elem91_intx_44.85x35mm.svg md5 92f147a92a66fb525a837a821172a4da
+#   vector/Fig6S_phyloP_CDF_elem91_intx_44.85x35mm.pdf md5 9005e3fc15d73a513cd5a29c0684326e
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+#
+# TWO THINGS IN THE RECIPE ABOVE WERE WRONG UNTIL 2026-11-08, AND THE SECOND IS THE ONE TO
+# REMEMBER.
+#
+# 1. THE RECIPE DID NOT BUILD THE ADOPTED PANEL. It said XBRK_E=-1,1,3, which draws THREE x-axis
+#    ticks (-1, 1, 3). The adopted panel has FIVE (-1, 0, 1, 2, 3). Nothing failed and nothing
+#    warned: the switch is honoured exactly as given, so the rebuild simply came out with a
+#    different axis. The correct value is XBRK_E=-1,0,1,2,3, and with it 19 runs on each side
+#    agree tick for tick. CHECK THE RECIPE ABOVE STILL SAYS -1,0,1,2,3.
+#
+# 2. THE md5s RECORDED IN THIS FILE'S HISTORY WERE FOR A FILE THAT IS NOT THE ADOPTED PANEL.
+#    They named Fig6S_phyloP_CDF_elem91_44x35mm, but the adopted vector is
+#    Fig6S_phyloP_CDF_elem91_intx_44.85x35mm. "intx" is NOT a switch: it appears nowhere in this
+#    folder's code and stands for the INTEGER x-breaks the corrected XBRK_E produces. So the old
+#    record verified a render that was never adopted, against a name the recipe could not
+#    produce, and read as a clean pass. CHECK A RECIPE AGAINST THE ADOPTED FILE'S OWN NAME AND
+#    md5, not only against the script. Here the script was innocent; the recipe and the record
+#    were wrong. The current md5s are in the fenced block at the top of this file.
+#
+#    Also fixed 2026-11-08: the script never CREATED its own stats directory, so a run from a
+#    genuinely clean checkout aborted at fwrite. The earlier "byte-identical rebuild" claim held
+#    only because _rebuild/stats happened to exist from an earlier run. The code fix is in
+#    code/fig6ce_cdf.R; the previous copy is in _superseded_clean_run_2026-11-08/code/.
+Figure S6C - element-level phyloP CDF, stem-loop elements, the Chan-Woo rule (kept_B)
+MixT-down 91. Panel file 44.85 x 34.97 mm. Archive folder created 2026-11-03.
+
+WHY THIS FOLDER EXISTS
+This panel was rendered on 2026-11-02 23:17 and its recipe was never written into any RUN.txt, so a
+rebuild from the archive would not have found it - and it was still on the MixT-down 81 list on
+2026-11-03 after every other Figure 6 / S6 panel had moved to 91 (its input folder's
+group_membership.tsv was ac6bfcc2 = MixT-down 78, not ebe7044a = 88).  Found and re-run by the Cell
+Ver. Draft session; archived here with the recipe so the silent-81 failure cannot repeat.
+
+THIS IS A NEW PANEL LETTER.  The user re-lettered Figure S6 to A-I on 2026-11-03 (changelog 20:50)
+to put this panel at C.  Everything from the old C onwards moved down one letter: old C -> D,
+D -> E, E -> F, F -> G, G -> H, H -> I, and the sibling folders were renamed to match.  A folder
+letter from before 2026-11-03 20:50 means a DIFFERENT panel than the same letter after it.
+
+RUN IT  (from this code/ directory; R 4.5.2)
+
+  PM=0.5,0.1,0.3,0.1 LEG_BOX_SPACE=3 KEY_DY=0.06 FIX_PANEL=19.3x20.3 LEG_VSPACE=0.7 \
+  LEG_PAD=0.6,0.3,0.6,0.3 KEY_TOP=1.2 MATCHED_LABEL=$'Matched\ncontrol' AXON_LABEL=$'Axon-\ntranslated' \
+  XLAB_E='phyloP score' XLIM_E=-1,3 XBRK_E=-1,0,1,2,3 SINGLE_DEFS=B SKIP_GRID=1 BLANK_TITLE=1 \
+  SINGLE_LEGEND=1 SINGLE_LEG_POS=right SINGLE_LEG_ROWS=4 LEG_BYROW=1 LEG_GAP=0.2 LEG_KEY_W=2 \
+  Rscript fig6ce_cdf.R
+
+  cd ../_rebuild && python -X utf8 ../code/fit_width.py \
+    Fig6E_phastCons_motif_CDF_defB_49.2x35mm 44.85 Fig6S_phyloP_CDF_elem91_intx_44.85x35mm 0.1
+
+Step 1 reads ../data and writes ../_rebuild (png, svg, pdf, stats).  Step 2 pads the step-1 file
+into the slot measured for it in the deck.  GEOMETRY CHANGED WITH THE RENAME: MixT is two
+characters wider than MT, so step 1 now yields 49.2 mm rather than 48.1, and the slot the Cell
+Ver. Draft session measured is 44.85 mm (44.75 of ink plus the 0.1 mm left margin, kept so the
+gene names stay in line with the panel above).  Height is unchanged at 34.97 mm and no font size
+was touched.  The pre-rename call was "... _48.1x35mm 44 Fig6S_phyloP_CDF_elem91_44x35mm 0.1",
+which printed "ink 43.60 mm left-aligned in 44.0 mm, height 34.97 mm".
+No DATA_DIR / OUT_BASE / STATS_DIR is needed - the archive defaults already point at this folder.
+
+THE PARAGRAPH THAT USED TO STAND HERE VERIFIED THE WRONG FILE, AND READ AS A CLEAN PASS.
+It said "VERIFIED 2026-11-03 ... BYTE-IDENTICAL" and named
+  png  Fig6S_phyloP_CDF_elem91_44x35mm.png   md5 3dd9b9274a76fd77baa939d22a9016eb
+  svg  Fig6S_phyloP_CDF_elem91_44x35mm.svg   md5 f59f0c425891037b9f4a5b19c5b7793d
+  stats                                      md5 b717d2022a550c24c420c1eff59e0c0c
+Those three files are a real render.  They are simply NOT the panel this figure uses: the folder
+holds Fig6S_phyloP_CDF_elem91_intx_44.85x35mm, whose current md5s are in the fenced block at the
+top of this file.  A verification can name a file the folder does not hold and still look like a
+pass - see the note below on checking a recipe against the adopted file's OWN name.
+The MixT-down 81 render is md5 d17295004585b9216b08d8d76d630b39 (Fig6S_phyloP_CDF_elem_44x35mm, no
+"91" in the name).  That file is SUPERSEDED - do not use it and do not leave it in the deck.
+
+TWO THINGS THE SCRIPT WRITES THAT ARE NOT THIS PANEL
+1. The stats file is written as fig6ce_cdf_stats.csv.  It is archived in ../stats under the name
+   fig6ce_cdf_stats_phylo_elem_91.csv - that is a MANUAL RENAME, not script output.  Same bytes.
+2. Step 1 also writes Fig6C_density_CDF_defB_32x34mm (png/svg/pdf).  That is a by-product of the
+   shared script, NOT a Figure S6C file, and it is not the real Figure 6C either - it is drawn here
+   from the phyloP-substituted input.  Ignore it; do not put it in any figure.
+   The stats table likewise carries all three definitions (A, B, C) and both readouts (density and
+   "phastCons per motif").  Only the rows `definition == "B"` / "phastCons per motif" belong to this panel, and in
+   those rows the column named phastCons holds a phyloP score (see INPUT below).
+
+INPUT, AND THE ONE THING THAT IS NOT REPRODUCIBLE FROM THIS FOLDER
+data/ is the input folder the Cell Draft session called data_phyloE91.  Five of its six files are
+ordinary MixT-down 91 inputs, identical to the ones in the other 91 panel folders:
+  group_membership.tsv (ebe7044a...), group_membership_04.tsv, mouse_gc_len_expr_matched.tsv,
+  mouse_gc_matched_sets.tsv, gene_metrics.tsv
+The sixth, sites_3utr_for_screen.csv, is NOT the ordinary one.  It is the 2026-11-02 phyloP
+substitution: the mean_phastCons column carries the per-ELEMENT phyloP score instead of the
+phastCons score, so the shared script plots phyloP while still calling the column phastCons.
+VERIFIED 2026-11-03: on all 9,520 kept_B rows, mean_phastCons equals phyloP_element from
+data/loop7/element_conservation.csv exactly, 0 mismatches, and the row order of the two files is
+identical (351,531 rows, 0 gene-order mismatches).
+EXACTLY ONE COLUMN WAS SUBSTITUTED: mean_phastCons.  Against the ordinary sites_3utr_for_screen.csv
+it differs in value in 334,754 of the 351,531 rows, max |diff| 2.93.  No other column changed in
+value - mean_phyloP, key_phastCons_min, core_pc and cnggn_pc are all numerically identical,
+max |diff| 0 at 1e-12.
+BUT A TEXT DIFF SHOWS FOUR MORE COLUMNS DIFFERING, AND THEY WERE NOT TOUCHED.  The substituted file
+was re-serialised at ~16 significant digits where the original has 17 (0.014999999664723873 ->
+0.0149999996647238), so mean_phyloP differs textually in 191,829 rows, cnggn_pc in 231,658, core_pc
+in 216,659 and key_phastCons_min in 118,033, while agreeing numerically to ~1e-16.  That is a CSV
+float round-trip, not an edit; mean_phyloP still equals phyloP_window from element_conservation.csv.
+They are not bit-identical, so compare those columns NUMERICALLY, not by bytes or .equals().
+The Chan-Woo-rule panel reads only mean_phastCons on kept_B rows, so none of this reaches the panel.
+NO SCRIPT ON DISK BUILDS THIS FILE.  It was made ad hoc on 2026-11-02 and no builder was kept, so
+the file itself is the record - it is archived here verbatim rather than regenerated, and
+data/loop7/element_conservation.csv is archived beside it so the substitution can be re-checked.
+If the loop set or the conservation table ever changes, this file must be rebuilt by hand and the
+check above re-run.  Do not assume a script will do it.
+
+WHY ELEMENT AND NOT WINDOW (user/Cell Draft, 2026-11-02)
+phastCons is an HMM posterior that already integrates neighbouring columns, so narrowing the
+averaging span re-weights rather than isolates - the 35-nt window is the right span for it, which
+is what main Figure 6B uses.  phyloP scores each column independently, so the span genuinely changes
+what is measured, and the element - the loop and its closing stem, median 12 nt, range 6-35 - is the thing
+this panel is about.  The window version (data_phyloW, Fig6S_phyloP_CDF_win_48x30mm) is ns/ns/ns
+against all three controls and is NOT used.
+
+NUMBERS, MixT-down 81 -> 91 (`definition == "B"`, phyloP per element)
+  n        MixT-down 104 -> 113, matched 631 -> 636, axon 107 -> 107, Others 2,664 -> 2,821
+  mean     MixT-down 0.608 -> 0.614, matched 0.334 -> 0.295, axon 0.302 -> 0.302, Others 0.322 -> 0.324
+  q        vs matched 0.0199 -> 0.00645, vs axon 0.0199 -> 0.0103, vs Others 0.0195 -> 0.00645
+  stars    matched * -> **, Others * -> **, axon * unchanged
+BH runs over the three controls within the `definition == "B"` / phastCons-per-motif block.
+
+NOT IN THIS FOLDER: png/, svg/, pdf/, panel/ and vector/ are the Cell Ver. Draft session's to place.
+The verification render above is in _rebuild/ and is not an adopted picture.

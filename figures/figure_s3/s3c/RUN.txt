@@ -1,0 +1,21 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3c.png                               md5 daa459bfc5a4d7e422ac49bad83b83c2
+#   vector/Brain_anchor_heatmap_CTX_short_95x30mm_house.svg md5 37c0a8529bebe781003d3a4dcf292674
+#   vector/Brain_anchor_heatmap_CTX_short_95x30mm_house.pdf md5 0645c868e25bb055c87407d6a54d4be8
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3c - anchor-gene Log2FC heatmap, CTX (single-cKO RT-qPCR + dCKO RNA-seq), 95 x 30 mm
+# verified 2026-10-23: svg byte-identical to vector/Brain_anchor_heatmap_CTX_short_95x30mm_house.svg (md5 37c0a8529bebe781003d3a4dcf292674);
+# png pixel-identical to panel/figure_s3c.png, not byte-identical because the deck re-encodes the PNG
+# (rebuilt png md5 3bb39631f131cf9a059a7135ffdcbfc1 = the original Desktop/Figure_3_claude output).
+
+cd "DATA_ROOT/panels/Figure S3/figure s3c/code"
+XLSX=../data/RT-qPCR_RNA-seq_combined_HIP_CTX_2026-10-19.xlsx PAL=house LABELS=short CANVAS_W=95 Rscript brain_anchor_heatmap.R 91.5 30
+
+# writes: ../_rebuild/png|svg|pdf/Brain_anchor_heatmap_{CTX,HIP}_short_95x30mm_house.*  (TISSUE=both: one shared colour range)
+#         ../_rebuild/brain_anchor_heatmap_values.csv

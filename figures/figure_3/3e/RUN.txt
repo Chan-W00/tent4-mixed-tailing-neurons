@@ -1,0 +1,27 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3e.png                                md5 41c299405a838d931e49933404ab6e3b
+#   vector/GSEA_dendrite_spine_postsynapse_combined_74x40mm.svg md5 1a3798cbb2a1e761d9715367183cf7f2
+#   vector/GSEA_dendrite_spine_postsynapse_combined_74x40mm.pdf md5 1d529c985d7ff4dbb058a3515721456b
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3e — GSEA running enrichment, dendrite / spine / postsynapse sets, cortex and hippocampus (74 x 40 mm)
+# verified 2026-10-23: svg byte-identical to vector/GSEA_dendrite_spine_postsynapse_combined_74x40mm.svg
+#   (md5 1a3798cbb2a1e761d9715367183cf7f2); png pixel-identical (RGBA, 1748 x 944 px) to panel/figure_3e.png.
+#   No byte match for the PNG: the deck re-encoded the picture (panel md5 41c299405a838d931e49933404ab6e3b has no
+#   bKGD/pHYs chunks; rebuild md5 bad8002f1a36b5724d3fb99f160984eb).
+#   Step 1 (fgsea, seed 1, nproc 1) reproduced data/Cortex.rnk, data/Hippocampus.rnk, stats/GSEA_Cortex_M5.csv and
+#   stats/GSEA_Hippocampus_M5.csv byte for byte. Step 2 alone (without the two env vars) reads those archived copies
+#   in data/ and stats/ and gives the same panel. Expected warning: "legend touches a curve in the first panel".
+
+cd "DATA_ROOT/panels/Figure 3/figure 3e/code"
+Rscript gsea_ctx_hip.R
+RNK_DIR=../_rebuild/gsea RES_DIR=../_rebuild/gsea Rscript gsea_enrichment_35mm.R
+
+# writes: ../_rebuild/gsea/{Cortex,Hippocampus}.rnk, GSEA_{Cortex,Hippocampus}_M5.csv, GSEA_M5_Cortex_Hippocampus_merged.csv
+#         ../_rebuild/png|svg|pdf/GSEA_dendrite_spine_postsynapse_combined_74x40mm.*  (= the panel)
+#         ../_rebuild/png|svg|pdf/GSEA_<set>_35mm.*  (single-set versions, not in the figure)

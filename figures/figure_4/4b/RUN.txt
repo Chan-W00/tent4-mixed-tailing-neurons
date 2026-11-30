@@ -1,0 +1,83 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4b.png                                md5 e30256610b0d94e75b2e90671bd77cac   <- 32 x 35, IN THE DECK
+#   vector/Fig4A_HalfLife_change_CDF_dCKOdown_vs_Others_32x35mm.svg md5 1e9c2d905dd02b4090ce71a393ee8f6c   <- 32 x 35, IN THE DECK
+#   vector/Fig4A_HalfLife_change_CDF_dCKOdown_vs_Others_32x35mm.pdf md5 0e44bb5b26ba611e914444d6e07f938f   <- 32 x 35, IN THE DECK
+#   _rebuild/png/..._44.5x35mm.png                   md5 f63f9e9600f987c2e4012bcdd05c4a45   <- 44.5 x 35, CURRENT
+#   _rebuild/svg/..._44.5x35mm.svg                   md5 bad091258ba5931f1f1c8a7be45f795d   <- 44.5 x 35, CURRENT
+#   _rebuild/pdf/..._44.5x35mm.pdf                   md5 db26b58a8d85324a327c785eeceb097a   <- 44.5 x 35, CURRENT
+#     the PDF carries a CreationDate, so a re-run differs in bytes for the same drawing; compare the SVG.
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4b - Half-life change after TENT4A/B deletion, CDF of dCKO-down (357) vs others (13,542), ActD chase
+#
+# WIDTH CHANGED TO 4.45 cm BY THE USER, 2026-11-30. Recipe A below is the current one, 44.5 x 35 mm;
+# recipe B made the artwork now in the deck, 32 x 35 mm. panel/ and vector/ mirror the DECK, so they keep
+# the 32 x 35 render until he swaps the panel, and the 44.5 render sits in ../_rebuild/. Do not tidy this
+# to one recipe before that swap or panel/ becomes unreproducible.
+#
+# Size fixed at 3.2 x 3.5 cm by the user, 2026-10-29. Before that the panel was rendered at 54.2 x 35 (until 10-27)
+# and then at 29.6 x 35 - that 29.6 render is what went into v18_TENT4_figure_2026-10-27.pptx as ppt/media/image132.png.
+# Reproduced 2026-10-29: the command below writes ../_rebuild/{png,svg,pdf}/..._32x35mm.*, and panel/figure_4b.png
+#   and vector/ now hold that same render (png md5 e30256610b0d94e75b2e90671bd77cac,
+#   svg md5 1e9c2d905dd02b4090ce71a393ee8f6c, panel 755 x 826 px).
+#   stats/half_life_change_stats.csv does not depend on the size (Wilcoxon p 3.47e-38; 27 genes beyond the x axis).
+# Inputs: _external_inputs/Desktop/TENT4_raw_data_claude/Figure_4_final_2026-09-21/raw/DRS_scatter_2026-09-19/data
+#   (ActD xlsx, 8-week cortex/hippocampus DESeq2 csv).
+#
+# THE LAYOUT IS IN THE SWITCHES BELOW, NOT IN THE SCRIPT'S DEFAULTS. The code/ copy of half_life_change_cdf.R
+# (2026-10-27) is the only one that has LEG_TOP / LEG_ROW / CORNER / XLAB_SHORT / PANEL_MM / INSET_BOX / BAR_Y;
+# the Desktop copies and the v17 copy cannot draw this panel at all. Run it with no switches and you get the old
+# 54.2-style layout - legend inside the panel, "ActD + RNA-seq" above it, x title with (Cre+/Cre-) - which is a
+# different panel. Do not reconstruct these flags from a file name: that was tried on 2026-10-29 for Figure 6A and
+# it silently overwrote a good panel with a wrong one.
+#
+# PANEL_MM is the WIDTH of the plotting area. At 29.6 x 35 it was 20.62, which equalled the plotting height, so the
+# plot was square. 23.0 fills the 32 mm width and the plot is no longer square - the user chose this knowing that a
+# square neighbour in the same deck row would show the difference.
+#
+# CORNER uses "|" for its line break; a literal \n does not survive the shell.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4b/code"
+
+# ===== recipe A - CURRENT, 44.5 x 35 mm (user, 2026-11-30) =====
+# ONLY TWO SWITCHES DIFFER FROM RECIPE B, and both follow from the width.
+#   PANEL_MM 23.0 -> 35.5. PANEL_MM is the plotting-area WIDTH. At 32 mm the margins took 32 - 23.0 = 9.0 mm;
+#     they are text and do not scale, so the whole extra 12.5 mm goes to the plot and the margins stay 9.0.
+#   INSET_BOX xmin -0.11 -> 0.633. THE INSET IS PLACED IN DATA COORDINATES, so a wider plot widens it unless
+#     the box is narrowed. The plot spans 5 data units: 23.0 mm gave 4.600 mm per unit and the inset's 2.11
+#     units were 9.706 mm; 35.5 mm gives 7.100 mm per unit, so the same 9.706 mm is 1.367 units and xmin
+#     becomes 2 - 1.367 = 0.633, which KEPT the inset at its printed physical size. THE USER THEN ASKED FOR A
+#     BIGGER INSET (2026-11-30) and chose 0.30,2,0.14,0.76 from four renders shown side by side, the others
+#     being 0.633 (kept size), 0.05 and -0.11 (filling to the axis). At PANEL_MM=35.5 that is 12.1 x 10.5 mm
+#     against the kept size's 9.7 mm width. THE INSET IS PLACED IN DATA COORDINATES, so this box is tied to
+#     PANEL_MM: change the panel width and the inset changes size with it unless the box is recomputed.
+#     The bracket and stars are in the INSET's own coordinates, so they scale with it and their 5 pt star
+#     glyphs do not; that is the same behaviour as Figure S4G and is deliberate.
+# The statistics do not depend on the size: Wilcoxon p = 3.47e-38 and 27 genes beyond the x axis, unchanged,
+# and ../_rebuild/stats/half_life_change_stats.csv matches stats/half_life_change_stats.csv in content.
+TITLE= CORNER='ActD|RNA-seq' LEG_TOP=1 LEG_ROW=1 LEG_JUST=right LEG_KEY_W=2.4 LEG_KEY_H=1.75 \
+LEG_SPACE_X=1.2 LEG_TEXT_L=0.5 LEG_BOX_SP=1.98 TOP_MM=1.60 XLAB_SHORT=1 PANEL_MM=35.5 \
+INSET_BOX="0.30,2,0.14,0.76" BAR_Y=4.7 FIG4_OUT=../_rebuild \
+Rscript half_life_change_cdf.R 44.5 35
+
+# ===== recipe B - the artwork in the deck, 32 x 35 mm (2026-10-29) =====
+# Verified again 2026-11-30: run exactly as below and it reproduces panel/figure_4b.png BYTE for byte
+# (md5 e30256610b0d94e75b2e90671bd77cac).
+# TITLE= CORNER='ActD|RNA-seq' LEG_TOP=1 LEG_ROW=1 LEG_JUST=right LEG_KEY_W=2.4 LEG_KEY_H=1.75 \
+# LEG_SPACE_X=1.2 LEG_TEXT_L=0.5 LEG_BOX_SP=1.98 TOP_MM=1.60 XLAB_SHORT=1 PANEL_MM=23.0 \
+# INSET_BOX="-0.11,2,0.16,0.72" BAR_Y=4.7 FIG4_OUT=../_rebuild \
+# Rscript half_life_change_cdf.R 32 35
+# Both recipes write into ../_rebuild/ under names carrying their own size, so neither overwrites the other.
+
+# writes: ../_rebuild/png|svg|pdf/Fig4A_HalfLife_change_CDF_dCKOdown_vs_Others_32x35mm.*
+#         ../_rebuild/stats/half_life_change_stats.csv
+# then copy that render to ../panel/figure_4b.png and ../vector/ (done 2026-10-29).
+#
+# Earlier sizes are kept in ../_rebuild/ (28, 29.6, 30, 30.1, 32, 34, 35, 38, 40x40, 42, 54.2 mm wide); only
+# PANEL_MM and the two size arguments differ between them. The 54.2 svg/pdf were removed from vector/ when the
+# 32 x 35 pair replaced them; both are still in ../_rebuild/.

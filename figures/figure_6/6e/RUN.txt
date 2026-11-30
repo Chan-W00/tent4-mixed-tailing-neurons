@@ -1,0 +1,122 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6e.png                                md5 67cf7a58082a572f835bd4e345c41cc1
+#   vector/Fig6_MPRA_motif_delta_27x30mm.svg           md5 b471fddf268ddf3e53e9c591a21926c1
+#   vector/Fig6_MPRA_motif_delta_27x30mm.pdf           md5 30a475ee74ee41e0951f30feb50ec17f
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6F — matched difference in reporter activity per CNGG(N) stem-loop, conserved against not
+#
+# This panel (the matched difference in reporter activity per stem-loop) was 6K in
+# v19_2026-10-31, in folder 6k. It moved to folder 6f when Figure 6 was re-lettered to the
+# deck, and this header kept the v19 letter until 2026-11-08 - which left folders 6f and 6k
+# both declaring 6K. Folder name is the authority, confirmed against the v21 legend.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# (27 x 35 mm). The deck carries this picture without a panel letter; K is assigned in
+# ../../panel_overrides.tsv (figure 6, deck shape id 2264).
+
+python -X utf8 mpra_panel_data.py
+python -X utf8 mpra_motif_conserved.py > ../_rebuild/stats/mpra_motif_conserved_tests_2026-10-28.txt
+PANEL_H=14 Rscript mpra_motif_delta.R 27 30
+
+# TWO OUTPUTS, AND ONE OF THEM IS CAPTURED STDOUT. mpra_motif_conserved.py WRITES
+# stats/mpra_motif_conserved_2026-10-28.csv. It does NOT write
+# stats/mpra_motif_conserved_tests_2026-10-28.txt - that file is the run's stdout, redirected, which is
+# why the command above has a "> ...". Before 2026-11-04 the redirect was not recorded anywhere and the
+# .txt looked like something the script produced on its own.
+#
+# RULE NAME IN THE OUTPUT, CHANGED 2026-11-04. The filter column's first row read "all rule-B loops";
+# it now reads "all Chan-Woo-rule loops". The user banned rule A / rule B / rule C as names on
+# 2026-10-30, and a bare letter is allowed only as code or a column value quoted as code - this string
+# is neither, it is prose in a column a human reads. Decided with the Cell Ver. Draft session.
+#   superseded  csv dd1b29a3e156722f2d54033a3a278157   txt aed4fba369bed4060bb2b5534a2a700f
+#   current     csv 03e6706dd33c2618d606759558e1f291   txt 9a34ad701f2968c0024c36dc36f06d2e
+# Both old files are in ../_superseded_rulename_2026-11-04/stats/ with a README.
+# NO NUMBER MOVED: diff reports exactly one changed line in each file, and a column-by-column check of
+# the csv gives 0 rows whose numeric columns differ - n+, mean, Wilcox, the responsive percentages and
+# the Fisher p are identical to the digit in all eleven rows. The 6F legend quotes the conserved /
+# not-conserved n (29 and 23) and the Wilcoxon p, never the filter string.
+# Checked before renaming: NOTHING READS THE STRING BACK. A search of the manuscript tree and the
+# Desktop working copy finds it only where it is written - this script, these two outputs, run logs,
+# and superseded or v19 copies. No script, notebook or table build matches on it.
+#
+# VERIFIED 2026-11-04 (Motif prediction session): run exactly as above from this folder, with no
+# other environment set, this reproduces the ADOPTED panel byte for byte -
+#   png md5 67cf7a58082a572f835bd4e345c41cc1  (= panel/figure_6f.png)
+#   svg md5 b471fddf268ddf3e53e9c591a21926c1  (= vector/Fig6_MPRA_motif_delta_27x30mm.svg)
+# and regenerates data/mpra_motif_{loops,validated}_2026-10-28.csv and
+# stats/mpra_motif_conserved_2026-10-28.csv byte-identically to the copies archived here.
+#
+# THE RECIPE ABOVE REPLACED A WRONG ONE, which said "MARK_REP=1 Rscript mpra_motif_delta.R 27 35".
+# That was wrong on three counts and none of them was obvious from the output:
+#   1. THE PANEL IS 27 x 30 mm, not 27 x 35. The deck moved to 27 x 30 on 2026-11-03; the 27 x 35
+#      pair is in vector/_superseded_.
+#   2. PANEL_H=14, not the script default 19.5. Same canvas, shorter plotting area - this is what
+#      actually distinguishes the adopted render, and it is invisible in any filename.
+#   3. NO MARK_REP. The adopted panel carries NO hollow triangles. The long MARK_REP note further
+#      down describes marks that are NOT in the deck panel - see the note there before using it.
+# A render at 27 35 or with MARK_REP=1 is a different file in every byte and is not the panel.
+#
+# writes: ../_rebuild/png|svg|pdf/Fig6_MPRA_motif_delta_27x30mm,
+#         ../_rebuild/data/mpra_motif_{panel,pairs,loops,validated}_2026-10-28.csv,
+#         ../_rebuild/stats/mpra_motif_conserved_2026-10-28.csv
+#
+# PATHS FIXED 2026-11-04. All three scripts previously carried absolute paths into the Desktop
+# WORKING COPY: D (both python scripts) and HERE (the R script) pointed at
+# DATA_ROOT/external/figure6_workdir, so this folder (a) never read its own data/ and (b) WROTE
+# ITS RESULTS BACK INTO THE WORKING COPY - four data CSVs, one stats CSV and the png/svg/pdf. A
+# re-run from the archive silently overwrote live working files and reproduced nothing here. Now:
+# inputs default to ../data (DATA_DIR, or DATA_ROOT for the R script) and every output goes to
+# ../_rebuild (OUT_BASE). The originals are in ../_superseded_hardcoded_paths_2026-11-04/code/.
+# data/sites_3utr_for_screen.csv was also ADDED - mpra_motif_conserved.py reads it and this folder
+# did not have it (md5 3b1c70f6812062927eefd0d7dbc767f8, identical in the 81 and 91 input sets).
+#
+# MixT-DOWN 81 vs 91: DOES NOT APPLY TO THIS PANEL. Checked 2026-11-04 - no script here reads
+# group_membership.tsv or any MixT-down list, and the panel splits its 52 loops by phastCons, not by
+# gene group. The MPRA library is fixed experimentally (27 genes, MixT-down members plus controls
+# such as Actb), and the 81 -> 91 change added genes without removing any, so every gene in the
+# library is still MixT-down under 91. Nothing in this folder moves with the list.
+#
+# THE CONSERVATION CUT IS phastCons > 0.7 (user, 2026-10-31), the value reported most often in the
+#   literature and the one gene_metrics.tsv's B_cons_n already used. It lives in ONE place, PC_CUT
+#   in mpra_panel_data.py; PC_CUT=0.5 CUT_LAB=0.5 restores the old split. The axis labels are drawn
+#   from CUT_LAB so the panel cannot print a cut it did not use.
+#   The split is flat in the cut: between-group p is 0.0275 / 0.0041 / 0.0121 / 0.0048 / 0.0193 /
+#   0.0210 / 0.0121 at 0.1 / 0.3 / 0.5 / 0.7 / 0.9 / 0.95 / 0.99, and the conserved group is
+#   significant at every one of them. 47 of the 52 loops sit below 0.1 or above 0.9, so there is
+#   almost nothing for the cut to move. NOTE the sweep's 0.0048 at the adopted 0.7 cut is the
+#   NORMAL-APPROXIMATION p; the panel and stats/mpra_motif_delta_perloop_2026-11-02.txt report
+#   0.0042, which is R's EXACT rank-sum p (0.004179) on the same 29 / 23 values - no ties and
+#   n < 50, so wilcox.test takes the exact branch. Same data, two methods; 0.0042 is the number
+#   the archived code reproduces. Do not 'correct' one to the other.
+#   Without any cut, Spearman of the difference against
+#   phastCons is rho -0.372, p 0.0073. At a cut of 0 the comparison dies (3 loops in the low group).
+#   Binning at 0.2 is not drawable: the five bins hold 20 / 2 / 1 / 0 / 29 loops.
+#
+# MARK_REP - NOT USED IN THE ADOPTED PANEL, AND THAT IS DELIBERATE. Read this block as history.
+#   On 2026-11-03 the user moved this panel from K into F and DROPPED the per-reporter marks; the
+#   Figure 6 legend sentence 'Open triangles, the five loops carried by the reporters in (F)...'
+#   was deleted the same day, so legend and panel agree. Confirmed by the Cell Ver. Draft session
+#   2026-11-04. Verified here by counting triangles: 0 in vector/ against 5 in a MARK_REP=1 render.
+#   The description below is accurate for what MARK_REP draws; it is NOT the adopted panel.
+# MARK_REP=1 (user, 2026-10-31) marks with a hollow triangle the loops cloned into the Figure 6F
+#   reporters. FIVE marks for FOUR fragments: Acap3-8 carries two stem-loops, 461 (mutated in the
+#   reporter) and 480 (not mutated). Conserved box: Git1 888 -0.045, Ddn 1141 -0.694, Ddn 1012
+#   -0.934, Acap3 461 -1.066. Not-conserved box: Acap3 480 -1.138, the lowest value on the panel.
+#   The triangle is a CATEGORY mark; a triangle for an outlier or an off-window point stays banned.
+#
+# As drawn: conserved n 29 median -0.226, not conserved n 23 median +0.124.
+#   Wilcoxon against zero: conserved p = 0.00045, not conserved p = 0.560. Between: p = 0.0042 (**).
+#   Gene-level for the record: 0.0033 / 0.850 / 0.053.
+#
+# SIZE. 23 x 35 mm clipped the text on both sides (the ink is ~24.1 mm wide); 27 x 35 leaves
+#   1.44 / 1.40 mm. The bracket and the star are patched onto the built plot AFTER the y range is
+#   remeasured; they are located by layer CLASS, not by index - by index, inserting any layer moved
+#   the patch and the bracket came out diagonal (found and fixed 2026-10-31).

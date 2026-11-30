@@ -1,0 +1,38 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1j_01.png                            md5 b3efa0c57c0c316e5e60b75b5b5eaf8e
+#   panel/figure_s1j_02.png                            md5 a1d4baea19664e762e1bfab5f82f86ec
+#   panel/figure_s1j_03.png                            md5 a42eac66771b5b2d05f6ff73b70263fd
+#   vector/cortex_depth_um_bins50_CTIP2.svg            md5 0fa00ebf95423827049a704e7fd1d573
+#   vector/cortex_depth_um_bins50_SATB2.svg            md5 030c052a16830b6cc175529ea9d65a68
+#   vector/cortex_depth_um_bins50_TBR1.svg             md5 059c255a1da2e7c55220afb392206213
+#   vector/cortex_depth_um_bins50_CTIP2.pdf            md5 6c2016109096b21e94a034cbc27a8e71
+#   vector/cortex_depth_um_bins50_SATB2.pdf            md5 b7ef4e0defecc9d9b8efb53b5b7e48af
+#   vector/cortex_depth_um_bins50_TBR1.pdf             md5 ba2264a3724c75f553aa8fe8bc623030
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1j - P5 depth distributions of TBR1+, CTIP2+, SATB2+ (% of Hoechst+ nuclei, 50 um bins)
+# verified 2026-10-23: svg/cortex_depth_um_bins50_{TBR1,CTIP2,SATB2}.svg are byte-identical (md5) to vector/
+#   (059c255a..., 0fa00ebf..., 030c052a...); the PNGs are pixel-identical to panel/figure_s1j_01..03.png (deck copies
+#   differ in md5 only by the PNG dpi chunk). tables/stats_depth_um_bins50_anova.csv is byte-identical to ../stats/.
+# Cached intermediates used (not re-run): data/depth_um_bins50_mouse.csv and stats/stats_depth_um_bins50.csv come from
+#   the Cellpose segmentation and marker calls (05-08) and 15_depth_um.py (BINS50=1); that chain needs the raw nd2
+#   (in _external_inputs/F/[2026.09.15]_TENT4_Cortical layer formation since 2026-10-23) and ~45 min of Cellpose on CPU;
+#   not re-run here. Full order: run_all.sh.
+#   data/cortex_layer_images_geometry.json is the depth-axis geometry written by 18_panel_images_um.py (S1I); the
+#   S1I rebuild reproduces it byte for byte.
+
+cd "<this code folder>"
+mkdir -p ../_rebuild/tables ../_rebuild/panels/png ../_rebuild/panels/svg ../_rebuild/panels/pdf
+cp ../data/depth_um_bins50_mouse.csv ../stats/stats_depth_um_bins50.csv ../_rebuild/tables/
+cp ../data/cortex_layer_images_geometry.json ../_rebuild/panels/
+BINS50=1 Rscript 25_depth_anova.R
+BINS50=1 Rscript 16_depth_panels.R
+
+# writes (LAYER_OUT, default ../_rebuild): ../_rebuild/tables/stats_depth_um_bins50_anova.csv,
+#   ../_rebuild/panels/{png,svg,pdf}/cortex_depth_um_bins50_{TBR1,CTIP2,SATB2}.*
+# R needs ggh4x and jsonlite in addition to ENVIRONMENT.md.

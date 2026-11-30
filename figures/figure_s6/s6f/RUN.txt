@@ -1,0 +1,44 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6f.png                               md5 b74eeaf5ba15b4872442f81e412f1db7
+#   vector/Fig6S_ctrl_reporter_sq_29.8x30mm.svg        md5 e63f0ef036d061880228794c6ab76c22
+#   vector/Fig6S_ctrl_reporter_sq_29.8x30mm.pdf        md5 2cb08981bc3f663d97584d606adf9eac
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure S6F — control reporters (RNA2.7, eK5) under RG7834
+#
+# This panel was S6E while Figure S6 had eight panels: v18_2026-10-27 holds it in folder s6e,
+# and header and folder agreed then. A panel was inserted and Figure S6 was re-lettered to A-I
+# on 2026-11-03 (old E->F); the folder was renamed to s6f and this header was not, until
+# 2026-11-08. Folder name is the authority, confirmed against the v21 legend.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_s6e.png AND
+# vector/..._44.3x29.5mm.svg byte for byte (png md5 6e4304a08e314140ba5805e7e1ede4e0,
+# svg md5 62661b1c3ae2c055c6959ad4784edda9).
+#
+# Four steps, from this code/ folder, in this order.
+
+# 1. the figure on a fixed 33.9 x 20.3 mm plotting area, file 60 x 40 mm
+FIX_W=33.9 FIX_H=20.3 LEG_POS=bottom Rscript fig6s_ctrl_reporter.R 60 40
+
+# 2. cut to 44.3 mm wide, ink 2.58 mm from the left edge (the G column)
+python -X utf8 fit_width.py Fig6S_ctrl_reporter_qPCR_fix_legbottom_60x40mm 44.3 _tE 2.58
+
+# 3. cut to the ink vertically, 0.5 mm of white above and below
+python -X utf8 crop_height.py _tE 0.5 _tE2
+
+# 4. put 0.76 mm of white back on top, so the panel sits level with S6D beside it
+python -X utf8 pad_top.py _tE2 0.76 Fig6S_ctrl_reporter_qPCR_colG_legbottom_sem_44.3x29.5mm
+
+# writes: ../_rebuild/png|svg|pdf/
+# reads:  ../data/reporter_qpcr_RNA2.7_2026-10-21.tsv and _eK5_ — the CFX exports carrying SEM
+#         (2026-10-23: data/ was empty in the archive; both files have been copied in).
+# step 4 is not cosmetic bookkeeping: without it the panel is 18 px (0.76 mm) shorter and the
+# two panels in that column no longer line up.

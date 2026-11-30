@@ -1,0 +1,40 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1k_01.png                            md5 1f7336073039be555b655a652481380e
+#   panel/figure_s1k_02.png                            md5 d292f27df0c326bdc765e117e2ba15a5
+#   panel/figure_s1k_03.png                            md5 18c543f7f81b31b0da48735fcde7290f
+#   panel/figure_s1k_04.png                            md5 c3130ebcfb25eb8fa2a2ca1d72f8378a
+#   panel/figure_s1k_05.png                            md5 902f5343d5647667559088b1f13e5c78
+#   panel/figure_s1k_06.png                            md5 723be1f7ee7b573a1572ba90a95609ab
+#   panel/figure_s1k_07.png                            md5 d2f401efc815cfc3926631e19d92d3c6
+#   panel/figure_s1k_08.png                            md5 66185ba082d2b396c0a007f05fb18e2d
+#   panel/figure_s1k_09.png                            md5 981e6da832576e8525044e0c4091f9bf
+#   panel/figure_s1k_10.png                            md5 8fb6991f4ae97dc4c9ce53b3f040de27
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1k - P5 glia columns (OLIG2 / S100B / IBA1 / Hoechst / Merged), WT_M2_S2_R2 vs KO_M1_S2_R1
+# verified 2026-10-23: the 10 rebuilt display OME-TIFFs are pixel-identical to data/*_display_*.ome.tif,
+#   and each, re-encoded as JPEG quality 90, is pixel-identical to its deck strip panel/figure_s1k_01..10.png
+#   (01 dCKO IBA1, 02 WT OLIG2, 03 WT S100B, 04 WT Merged, 05 dCKO Merged, 06 WT Hoechst, 07 dCKO Hoechst,
+#   08 dCKO S100B, 09 dCKO OLIG2, 10 WT IBA1). Not byte-identical by md5: OME-TIFF files carry a UUID, and the
+#   last step (strip -> JPEG q90 -> PNG in the deck) was done by PowerPoint when the strips were placed, not by code.
+# Steps run: 01 (MIP of all 30 nd2 from _external_inputs), 07 + 09 (rigid crop, display ranges, OME export).
+# Cached intermediates used (from data/): rep_crops.csv and rep_pairs_hoechst.csv = the candidate crops and
+#   Hoechst-matched pair ranking of 06_pick_representative.py / 08_hoechst_match.py (user picked candidate 2);
+#   06/08 were not re-run. data/representative_final.json and data/glia_images_display_ranges.json are
+#   reproduced byte for byte by this run.
+
+cd "<this code folder>"
+mkdir -p ../_rebuild/cache ../_rebuild/tables
+cp ../data/rep_crops.csv ../data/rep_pairs_hoechst.csv ../_rebuild/tables/
+GLIA_OUT=../_rebuild python 01_cache.py
+GLIA_OUT=../_rebuild python 09_export_rep.py          # runs 07_panel_images.py itself
+python verify_strips_q90.py ../_rebuild/representative/ome
+
+# writes: ../_rebuild/cache/*.npy (MIPs), ../_rebuild/representative/ome/*.ome.tif (+ ROI, polygons, nd2 copy, MIP tif),
+#         ../_rebuild/panels/{png,svg,pdf}/glia_images.* and glia_images_display_ranges.json, ../_rebuild/tables/representative_final.json
+# raw input: _external_inputs/Desktop/[2026.09.28]_TENT4_Gliogenesis/*.nd2 (gliolib.RAW; env GLIA_RAW overrides)

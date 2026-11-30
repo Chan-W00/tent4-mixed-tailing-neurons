@@ -1,0 +1,23 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4g.png                                md5 a6b554e4c2f62bd2c80c78b8b05cd157
+#   vector/Fig4G_DRS_XYZ_G_frequency_24x35mm.svg       md5 91871d5eba870409cca44fe11ba59baf
+#   vector/Fig4G_DRS_XYZ_G_frequency_24x35mm.pdf       md5 ee79ff74bd3562b66014b21bce195cbe
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4h - G+ reads, MixT-down vs Others, violin + box (24 x 35 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: all four svgs byte-identical to the approved renders, stats byte-identical to stats/xyz_boxplot_stats.csv. Rscript xyz_boxplots.R draws all four readouts in one run (G+ reads, tail length, half-life, RNA level); this panel is the G+ reads file.
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4h/code"
+# Step 0 (optional): rebuild the universe table from the co-author's parquet and the two side tables
+python -X utf8 build_mtdown_drs_only.py      # -> ../_rebuild/drs_universe_drsonly_2026-11-03.csv, byte-identical to ../data/
+#   (asserts first that with the old universe gate switched on it reproduces 5,153 / 81 / 50 exactly)
+
+YTITLE_TIGHT=1 ROW_LOCK=1 VTRIM=0 FIG4_OUT=../_rebuild Rscript xyz_boxplots.R 24 35
+U_CSV=../data/drs_universe_drsonly_2026-11-03.csv XYZ_STATS=../_rebuild/stats/xyz_boxplot_stats.csv python -X utf8 -I archive_drs_stats.py ../_rebuild/stats
+#   -> fig4GJ_stats_with_effect_size.csv; the rows of this readout are stats/figure_4h_stats.csv (its K/L sections stop: inputs not mirrored)

@@ -1,0 +1,34 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6i.png                                md5 0d0d19d28418f4bccf234bed3f998380
+#   vector/DRS_isoform_hit_Mef2c_fig4style_rel20_schematic_shared_vM35_49x66.9mm.svg md5 0adc837fb22e171c1c813d037e6c13d2
+#   vector/DRS_isoform_hit_Mef2c_fig4style_rel20_schematic_shared_vM35_49x66.9mm.pdf md5 0ca27e7d53b6d2b7ea129d6143606b59
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s4h - Mef2c APA isoforms: PAS schematic, MixT+/G+, tail, RNA level (DRS), 49 x 66.9 mm
+# verified 2026-10-23: png pixel-identical to panel/figure_s4h.png, not byte-identical because the deck re-encodes the PNG
+# (rebuilt png md5 82d80f9b7f1c75bfed4b1fd817f88c56 = the original Desktop/Figure_4_vM35/code/S4/apa output);
+# svg byte-identical to vector/DRS_isoform_hit_Mef2c_fig4style_rel20_schematic_shared_vM35_49x66.9mm.svg (md5 651c60f1297a42daebf2306fde3a3516);
+# stats/isoform_hit_fig4style_stats_rel20.csv and stats/FigS4_APA_Mef2c_stats.csv byte-identical.
+
+cd "DATA_ROOT/panels/Figure 6/figure 6i/code"
+ANNOT=vM35 X_PAD=0.6 FIG_W=49 SCHEMATIC=1 SHARED=1 Rscript isoform_hit_fig4style.R
+mkdir -p ../_rebuild/stats
+Rscript FigS4FH_stats.R ../_rebuild/stats
+
+# writes: ../_rebuild/png|svg|pdf/DRS_isoform_hit_{Timp2,Agap3,Mef2c}_fig4style_rel20_schematic_shared_vM35_49x66.9mm.*  (one run draws S4F-H)
+#         ../_rebuild/isoform_hit_fig4style_stats_rel20.csv, ../_rebuild/stats/FigS4_APA_{Timp2,Agap3,Mef2c}_stats.csv
+#         inputs: data/ (env IN_DIR); library sizes from _external_inputs/Documents/.../gene_sample_statistics.parquet
+#         upstream apa_vM35.py not re-run: the SNU per-read tables are not in the archive
+
+# the isoform x genotype interaction the Results print for this panel (added 2026-11-10,
+# after the Stat & code session found the number had no source in the archive):
+GENE=Mef2c python -X utf8 iso_interaction.py
+# writes ../stats/Fig6_APA_Mef2c_interaction.csv - Wald test on the isoform x genotype log odds
+# ratio of MixT+ reads (0.5 continuity, reads pooled over the 2 mice per genotype), from
+# data/dcko_screen_reads_rel20.parquet. Reproduces the printed values exactly
+# (Timp2 -2.52, p 0.0024; Mef2c -0.64, p 0.19).

@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5i.png                                md5 aad6007d561f0fc43472c591c360b59e
+#   vector/Sholl_DIV7_shZcchc14_40x27mm.svg            md5 1f6b7a6dc2759b9addfcc148f1a0d2bd
+#   vector/Sholl_DIV7_shZcchc14_40x27mm.pdf            md5 be06a7c60f263288c52caeef5e4b623e
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 5h - Sholl analysis, DIV7 shRNA-ctrl vs shZcchc14 (Fiji Sholl table, 10 vs 10 neurons)
+# verified 2026-10-23: _rebuild/svg/Sholl_DIV7_shZcchc14_40x27mm.svg md5 1f6b7a6dc2759b9addfcc148f1a0d2bd = vector/ svg (byte for byte)
+# panel/ PNG is PowerPoint's re-encode of the same image, so its md5 cannot match any render; verified instead: _rebuild png pixel-identical to panel/ (max diff 0) and _rebuild svg md5 = vector/ svg.
+# stats outputs md5-equal to ../stats/sholl_z14_div7_anova.csv (3243352d...) and sholl_z14_div7_stats.csv (5012a3b6...).
+# Drawn alone - no ALIGN_* needed (defaults reproduce the deck panel). sholl_vitro.R in this folder is only the style
+#   reference it was copied from; it is not run for 5h.
+
+cd "DATA_ROOT/panels/Figure 5/figure 5h/code"
+Rscript sholl_z14_div7.R
+
+# writes: ../_rebuild/png|svg|pdf/Sholl_DIV7_shZcchc14_40x27mm.*, ../_rebuild/sholl_z14_div7_stats.csv, ../_rebuild/sholl_z14_div7_anova.csv

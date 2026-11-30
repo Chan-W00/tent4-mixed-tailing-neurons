@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3a.png                               md5 b809b814cac5e7a4a32b4f0c7b11c88f
+#   vector/GO_TENT4_8-week_Cortex_dotplot_75x45mm.svg  md5 e69b50ebc4f83e56d5e66d74822db605
+#   vector/GO_TENT4_8-week_Cortex_dotplot_75x45mm.pdf  md5 86dd6db7f023a9bea575c5932ef98abe
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3a - GO dot plot, dCKO-down Cortex (g:Profiler), 75 x 45 mm
+# verified 2026-10-23: svg byte-identical to vector/GO_TENT4_8-week_Cortex_dotplot_75x45mm.svg (md5 e69b50ebc4f83e56d5e66d74822db605);
+# png pixel-identical to panel/figure_s3a.png, not byte-identical because the deck re-encodes the PNG
+# (rebuilt png md5 34e702eef61c0a30bfa4398682a305c9 = the original Desktop/Figure_3_claude output).
+
+cd "DATA_ROOT/panels/Figure S3/figure s3a/code"
+Rscript go_dotplot_75x45mm.R
+
+# writes: ../_rebuild/png|svg|pdf/GO_TENT4_8-week_{Cortex,Hippocampus}_dotplot_75x45mm.*  (both tissues: drawn together for a shared left edge)
+#         input: source layer Figure 3/Tissue_bulk_RNA-seq_GO_analysis/*_30-500.csv (env GO_IN; byte-identical to data/)
+#         upstream gprofiler_go.R (g:Profiler REST API) not re-run: live web service

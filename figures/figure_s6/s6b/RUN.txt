@@ -1,0 +1,90 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6b.png                               md5 9fbb430c120587f7ecee3e2aadc46915
+#   vector/Fig6S_prior_lists_stemloop_adj_76x35mm.svg  md5 d0df7bdce50dbf8f17ea010f88e9a47d
+#   vector/Fig6S_prior_lists_stemloop_adj_76x35mm.pdf  md5 02dab0f5be2a4881cdd1a8242a73e942
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+# SUPERSEDED 2026-10-31 - the md5 claims below belong to the PRE-FIX render.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_s6b.png   md5 5439a64cb75d80ac7963b8ee26947c05
+#   vector/Fig6S_prior_lists_stemloop_house_density_adj_103.6x40.4mm.svg   md5 0982dae48f2f5a08514c77e7f941365c
+# The byte check for this render was done in the working tree (Desktop/Figure_6_claude),
+# not from this archive folder alone; re-verify here before relying on it.
+#
+# Figure S6B — stem-loop density of eight published dendritic / axonal lists, GC-adjusted
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_s6b.png byte for byte
+# (md5 898801bd05cfd96eed5b4f6828304978); stats/ unchanged by the re-run.
+
+HOUSE=1 DENSITY_ONLY=1 RMARG1=4.5 STUDY_SHORT=1 PANEL_W=41.2 PANEL_H=26.3 PSUF=_adj XMAX1=2.8 \
+XLAB1=$'CNGG(N) stem-loops per kb\n(adjusted ratio to control genes)' Rscript fig6s_prior_lists_bars.R
+
+# writes: ../_rebuild/png|svg|pdf/Fig6S_prior_lists_stemloop_house_density_adj_103.6x40.4mm
+# PSUF=_adj is what makes this the adjusted panel: the bars are list mean / (list mean - b_L)
+# from the per-list OLS in prior_lists_motif_adjusted.py (B_per_kb ~ list + cubic GC + cubic
+# length + cubic expression, HC3), with 95% gene-bootstrap intervals. Without PSUF=_adj the
+# script draws the unadjusted densities, which is a different claim.
+
+# MixT-DOWN 91, 2026-11-03. data/group_membership_04.tsv is the 91 version; the 81 set is in
+# _superseded_MTdown81_2026-11-03/. Run the table builder BEFORE the recipe above after any list
+# change - it rewrites stats/prior_lists_motif_adj.csv, which the plot reads via PSUF=_adj:
+python -X utf8 prior_lists_motif_adjusted.py
+# It needs stats/prior_lists_motif.csv, the unadjusted table, which was missing from this archive
+# until 2026-11-03 and is now here. That file is 81-era, and the motifs / phastCons* columns of the
+# output are COPIED from it verbatim (script lines 81-87) - they are not recomputed and are 81-era
+# numbers. DENSITY_ONLY=1 draws only density_ratio, so the panel is right; do not quote motifs or
+# phastCons from the adjusted file.
+# ADOPTED SIZE IS 76 x 35 mm (user 2026-11-03; changelog 09:53: Figure S6 row 1 is fixed at 35 mm and
+# the panel height is never a variable). The recipe at the top renders 103.6 x 40.4 mm, which is what
+# vector/ holds and what the 81 deck used. The adopted recipe is the two steps below, recovered from
+# the 2026-11-02 session log by the Cell Draft session and verified here on 2026-11-03: on the MixT-down
+# 91 inputs in data/ it reproduces their approved render byte for byte, png md5
+# 2544e4d3e545ed2d8a1f1282cec3908b, ink exactly 75.23 mm inside the 76 mm slot.
+#
+# NOTE PANEL_W. The 81 version used PANEL_W=32. On 91 the MixT-down star goes ** -> *** and the wider
+# glyph pushes the ink to 77.13 mm, past the slot; PANEL_W=29.9 brings it back to 75.23. Geometry
+# only - no statistic depends on it. Use 32 to redraw the 81 panel, 29.9 for 91.
+LAB_NO_YEAR=1 LAB_NO_NEQ=1 GAP=0 YEXP=0.35 HOUSE=1 DENSITY_ONLY=1 RMARG1=4.5 STUDY_SHORT=1 \
+PANEL_W=29.9 PANEL_H=23.6 PSUF=_adj XMAX1=2.8 XLAB1='Relative stem-loop density' \
+Rscript fig6s_prior_lists_bars.R
+
+python -X utf8 fit_width.py Fig6S_prior_lists_stemloop_house_density_adj_81.9x35mm 76 \
+  Fig6S_prior_lists_stemloop_adj_76x35mm 0.4
+# (the intermediate is 84x35 with PANEL_W=32, 81.9x35 with 29.9 - name step 2 after what step 1 wrote)
+#
+# GAP=0 gives one even ladder with no extra space under 'this study'; it was adopted together with the
+# 35 mm height. LAB_NO_YEAR / LAB_NO_NEQ shorten the row labels, YEXP tightens the row spacing.
+# fig6s_prior_lists_bars.R here was REFRESHED from the working copy on 2026-11-03: the archived one
+# predated GAP / YEXP / LAB_NO_YEAR / LAB_NO_NEQ / LAB_NO_N and ignored them, so it silently drew the
+# old layout. Its only archive-specific change is that the output base defaults to <panel>/_rebuild
+# (override with OUT_BASE or OUTDIR). The old copy is in _superseded_MTdown81_2026-11-03/code/.
+# fit_width.py was ADDED on 2026-11-03 - step 2 calls it and this folder did not have it. It is
+# byte-identical to the copy in every other panel folder (md5 dbbf7c3b78f0419c8763975d787df231).
+# STATS_DIR / OUT_BASE (added 2026-11-03 upstream) let the plot be pointed at another stats folder.

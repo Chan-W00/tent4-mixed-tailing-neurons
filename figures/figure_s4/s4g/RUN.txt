@@ -1,0 +1,89 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4g.png                               md5 59fc9c1d8af06ce5be0200d3b31a259b
+#   vector/Fig6_human_hESC_RG7834_MTdown_CDF_insetq_nomatch_55.43x30mm.svg md5 61032e3d91eafb619b0e65e631e10b53
+#   vector/Fig6_human_hESC_RG7834_MTdown_CDF_insetq_nomatch_55.43x30mm.pdf md5 7903afdcadeb6dcc36bc5f199f274d6d
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+#
+# THE FILE-NAME STEM IS PINNED, fixed 2026-11-08. The output stem used to be built from SET, so
+# renaming the term to MixT silently renamed every file this script writes - breaking every
+# manifest, RUN.txt and recorded md5 that names them, and adding a second stats file beside the
+# first instead of replacing it. The ruling is that FILE NAMES ARE NOT RENAMED, and that covers a
+# name a script generates as much as one typed by hand. So SET is now the TEXT DRAWN in the panel
+# and TAG is the TOKEN USED IN FILE NAMES, with TAG defaulting to the historical token
+# (MixT-down -> MTdown, dCKO-down -> dCKOdown) and SET_TAG overriding it. Do not reunite them:
+# the drawn term and the archived filename move on different clocks. This is why SET=MixT-down
+# above still writes files called ..._MTdown_... and why that is correct.
+# The code change is in code/fig6_human_hesc_cdf.R and survived the truncation.
+# Figure 6I — human MixT-down orthologs in DKC1-mutant hESC under RG7834 (GSE150596, 1 uM, 3 vs 3) (54.2 x 30 mm)
+#
+# This panel (human MixT-down orthologs in DKC1-mutant hESC) was 6H in v19_2026-10-31, in
+# folder 6h. It moved to folder 6i when Figure 6 was re-lettered to the deck, and the header
+# kept the v19 letter. Swept 2026-11-08; the sweep was lost the same day when this file was
+# restored from its v20 copy, and is reapplied here.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# Changed 2026-10-29 (user), twice: height 32.3 -> 30 mm (FIX_H 20.3 -> 18.0), then width 59.2 -> 54.2 mm
+#   (FIX_W 30 -> 27.8), so the panel shares a row with the loop-retention curve (46.9 x 30) and the
+#   human-neuron RT-qPCR bars (44 x 30): 54.2 + 46.9 + 44 = 145.1 mm in a 154.6 mm deck width.
+#   Every text size is a constant in the script (FONT_PT 7, SMALL_PT 6, STAR_PT 5), not derived from
+#   FIX_H or FIX_W, and the statistics do not depend on the size.
+# Reproduced 2026-10-29: panel/figure_6h.png and vector/ hold this render
+#   (png md5 44dc03c744f7832ad0857e1b2d285566, 1280 x 708 px).
+# The 59.2 x 32.3 and 59.2 x 30 renders it replaces are in ../_rebuild/.
+# The R step takes several minutes.
+
+# 1. the figure, 59.1 x 30 mm as R sizes it
+env NO_N=1 VIO_WIN=q STAT_OUT=1 VIOLIN_W=0.75 CELL_TAG=1 INSET_LPAD=0.42 INSET_RPAD=0.42 \
+LEG_RIGHT=1 INSET_BOX=0.12,0.5,0.04,0.78 WIDE=1 FIX_H=18.0 MATCH_CTRL=1 NO_MATCH=1 \
+SET=MixT-down STRIP2_MM=3.4 FIX_W=27.8 Rscript fig6_human_hesc_cdf.R
+
+# 2. cut to 54.2 mm wide, ink 0.35 mm from the left edge (the ink itself is 53.55 mm)
+python -X utf8 fit_width.py Fig6_human_hESC_RG7834_MTdown_CDF_wide_nomatch_legright_59.1x30mm \
+  54.2 Fig6_human_hESC_RG7834_MTdown_CDF_insetq_nomatch_54.2x30mm 0.35
+
+# then copy that render to ../panel/figure_6h.png and ../vector/ (done 2026-10-29).
+#
+# writes: ../_rebuild/png|svg|pdf/   (step 1 also writes ../stats/)
+# NO_MATCH=1 drops the matched group — the panel asks whether the genes we call targets respond
+# in human neurons, not whether they differ from a matched set.
+# reads: ../stats/human_hesc_matched_draws_full.csv. The script reads it before the NO_MATCH
+#        filter, so it is needed even here (2026-10-23: it had been removed from the archive as a
+#        wrong-variant file and has been put back).
+# FIX_H also feeds the inset's internal strip scale (STRIP2_MM / inset height), so the stat strip
+#        keeps its 3.4 mm even though the panel is shorter; the star glyphs stay at their own pt size.
+
+# MixT-DOWN 91, 2026-11-03. data/group_membership.tsv and stats/human_hesc_genes.csv are the 91
+# versions; the 81 set is in _superseded_MTdown81_2026-11-03/. Run human_hesc_panel_stats.py BEFORE
+# step 1 after any list change - it rewrites stats/human_hesc_panel_stats.csv and
+# stats/human_hesc_matched_draws_full.csv, and step 1 reads the latter:
+python -X utf8 human_hesc_panel_stats.py
+# stats/human_hesc_genes.csv is an INPUT, built upstream by human_public_targets.py, which is not in
+# this folder. The md5 claims higher up are the 81 render and do NOT match a 91 run.

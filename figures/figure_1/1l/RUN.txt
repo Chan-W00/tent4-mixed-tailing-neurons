@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1l_01.tiff                            md5 a4183d5d729b1522c5b9bbfb47b27af3
+#   panel/figure_1l_02.tiff                            md5 2422c5d81b7e2de5761c458aff8a4f18
+#   panel/figure_1l_03.png                             md5 60340af8dc28e3cc2230d10cec98d034
+#   panel/figure_1l_04.png                             md5 60340af8dc28e3cc2230d10cec98d034
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1l - vGluT1/PSD95 schematic (PowerPoint shapes + 2 antibody icons) and representative CA1 crops, WT vs dCKO
+# NOT code-reproducible: the 88 x 88 px crops and the cyan 12 x 12 px boxes were made in Fiji from the SynBot input fields
+#   (candidate set 07); the schematic is drawn in PowerPoint.
+# verified 2026-10-23: panel/figure_1l_01.tiff and _02.tiff are byte-identical (md5 a4183d5d729b..., 2422c5d81b7e...) to
+#   ../data/candidate_07_*_inset_boxes.tif; the script below confirms the crop regions in the input OME-TIFFs
+#   (WT wt4_r2_fov3_s1 x 44 y 186, dCKO dcko3_l1_fov3_s2 x 170 y 34; best match at offset 0,
+#   PSD95 channel -> green r 0.84, vGluT1 channel -> magenta r 0.77-0.79).
+
+cd "DATA_ROOT/panels/Figure 1/figure 1l/code"
+python -I identify_crop_region.py > ../_rebuild/identify_crop_region_log.txt
+
+# reads: ../data/*.ome.tif and ../data/candidate_07_*_inset_clean.tif (read only)
+# writes: ../_rebuild/identify_crop_region_log.txt

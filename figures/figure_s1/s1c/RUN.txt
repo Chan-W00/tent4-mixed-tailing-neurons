@@ -1,0 +1,26 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1c.png                               md5 915a6d617002b9f64c87b015351a166f
+#   vector/FigS1_qPCR_Tent4b_cKO_20x35mm.svg           md5 213d5b62b09b3a9467a95bd957294855
+#   vector/FigS1_qPCR_Tent4b_cKO_20x35mm.pdf           md5 f27da51c9fcfa03c49aefde63e9ec769
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1c - Tent4b RT-qPCR in Tent4b cKO cortex / hippocampus (CFX export, drawn as is)
+# verified 2026-10-23: reproduces panel/figure_s1c.png byte for byte (md5 915a6d617002b9f64c87b015351a166f)
+#   and vector/FigS1_qPCR_Tent4b_cKO_20x35mm.svg byte for byte (md5 213d5b62b09b3a9467a95bd957294855).
+#   The PDF differs in bytes only (rsvg creation timestamp).
+# Same script and run as figure s1b (one run draws both); staged in _rebuild/ because it reads and writes beside itself.
+
+cd "<this panel folder>"            # .../Figure S1/figure s1c
+rm -rf _rebuild && mkdir -p _rebuild/qpcr_source
+cp data/*.tsv "../figure s1b/data/"*.tsv _rebuild/qpcr_source/
+cp code/qpcr_ko_validation.R _rebuild/
+cd _rebuild
+# Rscript = Rscript
+Rscript qpcr_ko_validation.R          # no arguments: 20 x 35 mm, all defaults
+
+# writes: _rebuild/png|svg|pdf/FigS1_qPCR_Tent4b_cKO_20x35mm.*  (and the Tent4a panel of figure s1b)

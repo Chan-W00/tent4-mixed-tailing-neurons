@@ -1,0 +1,178 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6j.png                                md5 192714122b2c8df6cff810b6ee4a4129
+#   vector/Fig6H_READ_retention_curve_47.56x30mm.svg   md5 238ece30ff3dce7b1d0a089e3116f176
+#   vector/Fig6H_READ_retention_curve_47.56x30mm.pdf   md5 0a2df47b0f70fa1640b4b4f995e3c3f0
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+# ========================================================================================================
+# CURRENT 2026-11-05 - the ALIGNMENT criterion, counted over READABLE loci.
+# Everything below this block is the retired +-N nt window rule ("is there a human loop at a
+# similar distance from the stop codon?"). It is kept for the record only. Its tables are in
+# stats/_superseded_window_2026-11-05/ and its artwork in vector/_superseded_window_2026-11-05/ and panel/_superseded_window_2026-11-05/.
+#
+# THE CRITERION. A mouse 3' UTR CNGG(N) stem-loop counts as retained when
+#   (1) the two canonical 3' UTRs are aligned globally (Biopython PairwiseAligner, match +5,
+#       mismatch -4, gap -10/-0.5, anchored at the stop codon, 3' ends free, gap walk 10 nt) and
+#       the mouse offset is projected onto the human UTR. Distance from the stop codon plays NO
+#       part - that was the retired rule;
+#   (2) the locus is READABLE: region_id, the ungapped identity of the mouse 35-nt window against
+#       the human 35-nt window AT THE PROJECTED POSITION (in register by construction), is
+#       >= 51.4 % = 18 of 35 columns. That is the 99th percentile of 30,000 cross-gene window
+#       pairs (NULL_N, server 02_motif_ortholog_call.py:54; median 31.4 %, mean 32.2 %, SD 7.5 pp).
+#       Identity is discrete in 1/35 = 2.86 pp steps, so the realised false-positive rate at the
+#       cut is 1.32 %, not 1.00 %. Loci below the cut are "we cannot tell" and are NOT in the
+#       denominator - this is the change of 2026-11-05, and it SHRINKS the headline gap;
+#   (3) a human CNGG(N) stem-loop (Chan-Woo rule, HUMAN_A=1) lies within 25 nt of the projection,
+#       one-to-one, highest 35-nt identity.
+# The two EternaFold dot-brackets are never compared; folding is a pass/fail gate per species.
+# phastCons plays no part in the call - it is only the covariate / x axis.
+#
+# RECIPE. Step 0 runs on a Linux compute server (SERVER_ROOT/motif_ortholog)
+# and takes ~20 min; its one output, out/decompose_call.csv, is in ../data/, so steps 1-4 run here.
+
+# 0. the cross-species call
+python scripts/02_motif_ortholog_call.py          # alignment, the null, the 51.4 % cut
+python scripts/12_decompose_call.py               # -> out/decompose_call.csv  (copied to ../data/)
+
+# 1. the per-loop retention tables - readable loci only, one file per positional tolerance
+python -X utf8 build_read_retention.py ../stats
+#    verified 2026-11-05: the nine tables it writes are byte-identical to the ones these panels
+#    were drawn from. w100_humAREAD and w25_humAK are the same table (cut 51.4 %, tolerance 25 nt);
+#    w70/w80/w90_humAREAD vary the READABILITY cut, not the tolerance.
+
+# 2. the mixed-effects logistic regression - NAGQ=10, not the Laplace default
+WINDOW=100 RSUF=_humAREAD NAGQ=10 STATS_DIR=../stats Rscript loop_retention_glmm.R
+
+# 3. the figure, 51.5 x 30 mm as R sizes it (every switch as the 2026-10-29 recipe below; only
+#    RSUF changed)
+LEG_BOX=0 RSUF=_humAREAD GLMM_SUF=_agq10 SHOW=Bbox FIX_PANEL=18.6 MATCH_CTRL=1 \
+XLAB_G='phastCons score' YLAB_G=$'Retained in\nhuman (%)' \
+Rscript fig6_loop_retention_curve_abc.R
+
+# 4. cut to 46.9 mm, left margin 0.31 mm
+python -X utf8 fit_width.py \
+  Fig6_loop_retention_curve_defB_legright_mc_humAREAD_agq10_51.5x30mm \
+  46.9 Fig6H_READ_retention_curve_46.9x30mm 0.31      # -> 1108 x 708 px = 46.91 x 29.97 mm
+#
+# WHAT THE PANEL NOW PRINTS (old = the retired window rule on all loops -> new):
+#   n loops / genes  99/58, 542/305, 94/62, 2320/1473 -> 66/44, 301/207, 61/44, 1212/900
+#   retention        34.3 / 11.1 / 7.4 / 9.4 %        -> 56.1 / 22.7 / 13.1 / 19.9 %
+#   MixT-down/Others   3.65x                            -> 2.82x
+#   adjusted OR      vs matched 3.81 q 4.7e-4         -> 4.01 q 1.7e-3   *** -> **   <- the one star
+#                    vs axon 5.36 q 1.2e-3 SINGULAR   -> 8.02 q 6.1e-3, converged     that moves
+#                    vs Others 6.05                   -> 6.80 q 3.0e-5
+#   fitted retention at phastCons 0  6/2/2/2 %        -> 17/7/6/5 %
+# Readability-cut sensitivity, same recipe (stats/..._w70/80/90_humAREAD): at the conventional
+# 70 % CNS bar, n 713, retention 76.9/41.0/41.2/35.1 %, MT/Others 2.19x, adjusted OR 4.86 q 0.072,
+# 5.65 q 0.091, 10.35 q 0.010 - the effect is as large, two of three stars go for lack of n
+# (control arms 122 and 17 loops). DO NOT QUOTE ANY 80 % OR 90 % ODDS RATIO: those models are
+# quasi-complete separation (OR 22,328) and one is a singular fit. Their retention rates are fine.
+#
+# panel/figure_6h.png md5 a69884f8ad is byte-identical to the deck picture
+# (Submission_Cell_v20_2026-11-04/v20_TENT4_figure_2026-11-04.pptx, slide_index 20, shape_id 2,
+# frame 46.91 x 29.97 mm) - asserted by align_readable/code/refresh_archive.py on 2026-11-05.
+# NOTE on code/loop_retention_abc.py. It no longer writes the retention column for these panels -
+# build_read_retention.py does - but it is still the PROVENANCE OF THE FOUR GROUPS, and it is kept
+# for that. Its line 42 is where Others comes from:
+#     "Others": set(gv2.gene[gv2.group == "Others (non-dCKO-down)"]) - axon
+# i.e. the DRS universe minus MixT-down, minus dCKO-down, minus Axon (cleaned) - 4,955 genes, of which
+# 1,483 carry a 3' UTR CNGG(N) stem-loop and a human ortholog. The groups are NOT disjoint: the
+# matched control (840 genes) is 81 % inside Others (683 genes), so 440 of the 3,083 loop rows
+# carry two group labels. Each GLMM compares MixT-down against ONE control at a time, so no test
+# double-counts, but the bar chart's "Others" contains the matched set.
+# The frozen group table it produced is data/loops_group.tsv.
+
+# ========================================================================================================
+
+# SUPERSEDED 2026-10-31 - the md5 claims below belong to the PRE-FIX render.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_6g.png   md5 c41ef361bb036d547ea0e6a7047db8cd
+#   vector/Fig6_loop_retention_curve_defB_legright_mc_ret_nobox_pc_humA_agq10_46.9x30mm.svg   md5 61a81bbc933610e380d7c5df309365ad
+# The byte check for this render was done in the working tree (Desktop/Figure_6_claude),
+# not from this archive folder alone; re-verify here before relying on it.
+#
+# Figure 6H — retention of the mouse stem-loop in the human ortholog, by conservation (46.9 x 30 mm)
+#
+# This panel (retention of the mouse stem-loop in the human ortholog) was 6G in
+# v19_2026-10-31, in folder 6g. It moved to folder 6h when Figure 6 was re-lettered to the
+# deck, and the header kept the v19 letter. Swept 2026-11-08; the sweep was lost the same day
+# when this file was restored from its v20 copy, and is reapplied here.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# Changed 2026-10-29 (user), three things at once:
+#   height 34.4 -> 30 mm        FIX_PANEL 20.3 -> 18.6 (the plotting area is square, so the width follows)
+#   legend box removed          LEG_BOX=0 (new switch; its default 1 keeps the box, so any older RUN.txt
+#                               still reproduces its own panel - checked 2026-10-29, md5 3d62d11f...)
+#   x title shortened           "Sequence conservation\n(phastCons)" -> "phastCons score", the same string
+#                               Figure 6B already uses. Both axes ARE the same quantity: the 35-nt window
+#                               mean phastCons of the MOUSE loop. Dropping the second line gave the plot
+#                               2.7 mm back, which is why FIX_PANEL went UP while the file got shorter.
+# The legend must therefore say what the score is measured over - the axis no longer says it.
+# Reproduced 2026-10-29: panel/figure_6g.png and vector/ hold this render
+#   (png md5 89b18e3478bb262750a8670dd23d1258, 1108 x 708 px). stats/ do not depend on the size.
+# The 51.5 x 34.4 render it replaces is still in ../_rebuild/.
+#
+# Step 3 alone reproduces the panel — steps 1 and 2 only rebuild the tables that are already in
+# data/ and stats/. Step 2 takes a few minutes (adaptive Gauss-Hermite, 10 points).
+
+# 1. the per-loop retention table (the Chaewon rule required on the human side)
+HUMAN_A=1 WINDOW=100 RSUF=_humA python loop_retention_abc.py
+
+# 2. the mixed-effects logistic regression — NAGQ=10, not the Laplace default:
+#    with Laplace the gene random effect degenerates (SD 9.4, OR 4.48, CI 0.68-29.7)
+WINDOW=100 RSUF=_humA NAGQ=10 Rscript loop_retention_glmm.R
+
+# 3. the figure, 51.5 x 30 mm as R sizes it
+LEG_BOX=0 RSUF=_humA GLMM_SUF=_agq10 SHOW=Bbox FIX_PANEL=18.6 MATCH_CTRL=1 \
+XLAB_G='phastCons score' YLAB_G=$'Retained in\nhuman (%)' \
+Rscript fig6_loop_retention_curve_abc.R
+
+# 4. cut to 46.9 mm (the ink is 46.31 mm wide once the legend box is gone), left margin 0.31 mm
+python -X utf8 fit_width.py Fig6_loop_retention_curve_defB_legright_mc_humA_agq10_51.5x30mm 46.9 \
+  Fig6_loop_retention_curve_defB_legright_mc_ret_nobox_pc_humA_agq10_46.9x30mm 0.31
+
+# then copy that render to ../panel/figure_6g.png and ../vector/ (done 2026-10-29).
+#
+# writes: ../_rebuild/png|svg|pdf/   (steps 1-3 also write ../stats/)
+# the variant matters: *_humA* (the Chaewon rule on the human side) and *_agq10* (quadrature), not the
+# plain loop_retention_*_w100 files, which are the earlier defaults.
+# YLAB_G keeps its line break; XLAB_G no longer has one. $'...\n...' is how a break survives the shell.
+
+# MixT-DOWN 91, 2026-11-03. data/ holds the MixT-down 91 inputs (group_membership.tsv,
+# group_membership_04.tsv, mouse_gc_len_expr_matched.tsv); the 81 set is in
+# _superseded_MTdown81_2026-11-03/. Steps 1-3 above were all re-run on 2026-11-03 - steps 1 and 2 are
+# NOT optional for a list change, because the retention table and the GLMM both depend on which genes
+# are in which group. The stats/ files here are the 91 version. The md5 claims higher up are the 81
+# render and do NOT match a 91 run.
+# data/mouse_len_expr_matched.tsv is still the 81 file: it is only reached through MATCHED_FILE, not
+# by the recipe above, and no 91 version exists.

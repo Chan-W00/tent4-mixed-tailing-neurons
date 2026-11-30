@@ -1,0 +1,24 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s2d.png                               md5 9e4824b360d56d4cb5a0f0b7287faa42
+#   vector/MEA_INH_ActiveElectrodes_DMSO_RG7834_0-2-4-6dpt_25.6x20mm_legend.svg md5 f6226d1f555dd0870dd3e3dd67c4686f
+#   vector/MEA_INH_ActiveElectrodes_DMSO_RG7834_0-2-4-6dpt_25.6x20mm_legend.pdf md5 3f285461c87c53785ea2aceba71531da
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: reproduces panel/figure_s2d.png byte for byte (md5 9e4824b360d56d4cb5a0f0b7287faa42) and vector/MEA_INH_ActiveElectrodes_DMSO_RG7834_0-2-4-6dpt_25.6x20mm_legend.svg byte for byte (md5 f6226d1f555dd0870dd3e3dd67c4686f); the rebuilt table equals data/mea_inh_ae_current_long.csv and the stats equal stats/ae_stats.csv
+# figure s2d - active-electrode QC. mea_inh.R must run from a SHORT folder (Windows 260-character limit breaks rsvg in the archive path).
+
+mkdir %TEMP%\mea_rb
+python "DATA_ROOT\panels\Figure S2\figure s2d\code\build_ae_long.py" "DATA_ROOT\source\Figure 2\MEA plate 133-1848\AxIS_statistics_compiler_csv" %TEMP%\mea_rb
+copy "DATA_ROOT\panels\Figure S2\figure s2d\code\mea_inh.R" %TEMP%\mea_rb\
+cd %TEMP%\mea_rb
+set AE_PCT=1& set Y_AE=AE (%)& set PANELS_ONLY=ae& set LEGEND=1& set CLIP_OFF=1& set LEG_LOC=plot& set LEG_SPACE_X=0.8& set LEG_PAD=2& set AE_FILE=mea_inh_ae_current_long.csv
+Rscript mea_inh.R 25.6 20
+copy png\MEA_INH_ActiveElectrodes_DMSO_RG7834_25.6x20mm_legend.png "DATA_ROOT\panels\Figure S2\figure s2d\_rebuild\" & copy svg\MEA_INH_ActiveElectrodes_DMSO_RG7834_25.6x20mm_legend.svg "DATA_ROOT\panels\Figure S2\figure s2d\_rebuild\" & copy pdf\MEA_INH_ActiveElectrodes_DMSO_RG7834_25.6x20mm_legend.pdf "DATA_ROOT\panels\Figure S2\figure s2d\_rebuild\" & copy mea_inh_stats.csv "DATA_ROOT\panels\Figure S2\figure s2d\_rebuild\"
+
+REM (commands are for an interactive cmd.exe window)
+# writes: ../_rebuild/MEA_INH_ActiveElectrodes_DMSO_RG7834_25.6x20mm_legend.png|svg|pdf + mea_inh_stats.csv (mea_inh.R rewrites mea_inh_stats.csv on every run)

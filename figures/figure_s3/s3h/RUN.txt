@@ -1,0 +1,21 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3h.png                               md5 e4b6639ff4a9681f9c5657ff5d1f5d21
+#   vector/TENT4AB_inhibitor_vs_Hippocampus_RRHO2_35mm.svg md5 93de39351398677f459955bf4611fc24
+#   vector/TENT4AB_inhibitor_vs_Hippocampus_RRHO2_35mm.pdf md5 913905b3373823b751563d3904c0c052
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3h - RRHO2, RG7834 neurons vs dCKO Hippocampus, 35 x 35 mm
+# verified 2026-10-23: reproduces panel/figure_s3h.png byte for byte (md5 28bb54335664ec33496b3f4f6c024cd9);
+# svg byte-identical to vector/TENT4AB_inhibitor_vs_Hippocampus_RRHO2_35mm.svg (md5 30d8112623deffd09b1b2c0d46eda375).
+
+cd "DATA_ROOT/panels/Figure S3/figure s3h/code"
+PAL=house FIG_SIZE=35 LOG_CAP=1 Rscript rrho2_40mm.R 12
+
+# writes: ../_rebuild/figures_35mm_house/png|svg|pdf/TENT4AB_inhibitor_vs_Hippocampus_RRHO2_35mm.*
+#         reads the cached RRHO2 result _external_inputs/Desktop/RRHO2_claude/cache/TENT4AB_inhibitor_vs_Hippocampus_RRHO2_half_size_refined.rds
+#         (md5-identical to the data/ copy); the cache exists, so nothing is written there

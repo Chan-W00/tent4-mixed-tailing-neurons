@@ -1,0 +1,24 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4f.png                                md5 b2e1d9f7e703bcf2457403794ec1c907
+#   vector/Fig4E_DRS_nonA_scatter_X91_35x35mm.svg      md5 37e55a46422022cbe4ef666c7a33c180
+#   vector/Fig4E_DRS_nonA_scatter_X91_35x35mm.pdf      md5 ceb124a56bcf0494d5f6019e4acbd47c
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4f - MixT+ reads per gene, WT vs dCKO cortex DRS, 5,827 genes, MixT-down 91 (sqrt axes, 35 x 35 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: svg byte-identical to vector/Fig4E_DRS_nonA_scatter_X91_35x35mm.svg (the script names it ..._sqrt; suffix dropped in vector/).
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4f/code"
+# Step 0 (optional): rebuild the universe table from the co-author's parquet and the two side tables
+python -X utf8 build_mtdown_drs_only.py      # -> ../_rebuild/drs_universe_drsonly_2026-11-03.csv, byte-identical to ../data/
+#   (asserts first that with the old universe gate switched on it reproduces 5,153 / 81 / 50 exactly)
+
+AXIS_LAB=sqrt PANEL_FIX=17.57 OUTER_MM=0.96 FIG4_OUT=../_rebuild LABEL_SPEC_FILE=nonA_scatter_label_spec_sqrt_drsonly.csv LABEL_PT=5 REF_ALPHA=0.45 Rscript nonA_scatter.R 35
+#   labels: the user's hand layout (drag page, 2026-11-03), 5 pt; dashed lines at alpha 0.45 (user). Labels = the 7 MixT-down genes with the
+#   highest WT MixT+ %: Kctd13 enters, Git1 leaves. The label-layout warning printed by the run is expected (hand layout).
+U_CSV=../data/drs_universe_drsonly_2026-11-03.csv XYZ_STATS=<figure 4h>/stats/xyz_boxplot_stats.csv python -X utf8 -I archive_drs_stats.py ../_rebuild/stats   # -> fig4E_counts.csv (its later K/L sections need inputs not mirrored here and stop; E is written first)

@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5e.png                               md5 c49687ee03b89f265f3cbd5510e28786
+#   vector/Fig5S_shRNA_KD_efficiency_70x30mm.svg       md5 07f3171c317a9dfc28b658110e6bd87e
+#   vector/Fig5S_shRNA_KD_efficiency_70x30mm.pdf       md5 a1151818e59c42e3511be05191aff2ff
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s5e - Knockdown efficiency of every shRNA of the cofactor screen (70 x 30 mm)
+# verified 2026-10-23: reproduces panel/figure_s5e.png byte for byte (md5 c49687ee03b89f265f3cbd5510e28786);
+#   svg md5 07f3171c317a9dfc28b658110e6bd87e = vector/ svg; stats csv md5 d1a84fcc87e8d7a4ebd4d9a3361eb354 = stats/shRNA_KD_efficiency.csv.
+#   The PDF (rsvg from the svg) differs only in its CreationDate (renders identically at 600 dpi).
+# Inputs: _external_inputs mirror (cofactor_sheet_2026-10-15_v5.csv, shared/Cofactor_qPCR.xlsx, the two KD DESeq2
+#   tables), each md5-identical to the copy in ../data.
+
+cd "DATA_ROOT/panels/Figure S5/figure s5e/code"
+Rscript kd_efficiency_bars.R 70 30
+
+# writes: ../_rebuild/png|svg|pdf/Fig5S_shRNA_KD_efficiency_70x30mm.*, ../_rebuild/stats/shRNA_KD_efficiency.csv

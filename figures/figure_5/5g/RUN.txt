@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5g.png                                md5 d9a2a0c37d9c9a75148e5da638c0ff9c
+#   vector/Fig5_GO_Zcchc14KD_down_dotplot_71x45mm.svg  md5 3e975a15d72c88e76dcbd3c72c9364d1
+#   vector/Fig5_GO_Zcchc14KD_down_dotplot_71x45mm.pdf  md5 8bfd8e802dae1a959a75dbb0650002fc
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 5f - GO of genes downregulated by Zcchc14 KD
+# v18, 2026-10-27: this panel is now on the one GO route used by every g:Profiler panel in the
+# paper - a saved gene list, the R query script, and an export that carries its own g:Profiler
+# version and date. CHANGED in v18: the CC rows 1 and 2 swap (synaptic membrane moves behind neuron to
+# neuron synapse) and q shifts about 2-fold. The v17 panel came from a web query whose
+# gene list was never saved; it had about 20 more annotated genes than this one, which
+# is what moved the numbers. The Results sentence now reads q = 1.3 x 10^-41.
+#
+# Two steps, from this code/ folder. Step 1 needs the network and does not have to be re-run:
+# its output is already in ../data.
+
+# 1. the query
+Rscript gprofiler_go.R ../data/z14kd_down_padj0.05_lfc-1.txt ../data/GO_z14kd_down.csv "Zcchc14 KD DESeq2 padj<0.05 & log2FC<-1"
+
+# 2. the panel
+GO_CSV="../data/GO_z14kd_down.csv" Rscript go_dotplot.R
+
+# writes: ../_rebuild/png|svg|pdf/ and ../_rebuild/*_terms.csv
+# The source selection does not matter: tested 2026-10-27 on the 526-gene Zcchc2 list, GO-only and
+# all-sources return the same 139 GO terms with identical q - g:SCS is corrected per source.

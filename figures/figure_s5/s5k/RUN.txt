@@ -1,0 +1,28 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5k.png                               md5 3e2b99e77a1bd8b082ca0382b4b2e84b
+#   vector/Fig5_GO_Zcchc2KD_down_dotplot_matched_71x45mm.svg md5 33f9ceed5bc868308b96396f9012425b
+#   vector/Fig5_GO_Zcchc2KD_down_dotplot_matched_71x45mm.pdf md5 85bd4939be42d47b051dc67cfac7f19a
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s5k - GO of genes downregulated by Zcchc2 KD
+# v18, 2026-10-27: this panel is now on the one GO route used by every g:Profiler panel in the
+# paper - a saved gene list, the R query script, and an export that carries its own g:Profiler
+# version and date. unchanged: the R route redraws this panel with 0 differing pixels.
+#
+# Two steps, from this code/ folder. Step 1 needs the network and does not have to be re-run:
+# its output is already in ../data.
+
+# 1. the query
+Rscript gprofiler_go.R ../data/z2kd_down_padj0.05_lfc-1.txt ../data/GO_z2kd_down.csv "Zcchc2 KD DESeq2 padj<0.05 & log2FC<-1"
+
+# 2. the panel
+GO_CSV="../data/GO_z2kd_down.csv" TAG="Down in *Zcchc2* KD" NAME=Fig5_GO_Zcchc2KD_down_dotplot Rscript go_dotplot.R
+
+# writes: ../_rebuild/png|svg|pdf/ and ../_rebuild/*_terms.csv
+# The source selection does not matter: tested 2026-10-27 on the 526-gene Zcchc2 list, GO-only and
+# all-sources return the same 139 GO terms with identical q - g:SCS is corrected per source.

@@ -1,0 +1,89 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6a.png                                md5 badf230b84503e48ee8fc391ae3352fa
+#   vector/Fig6_region_control_CDF_defB_legright_ylab1_mc_cngg_100x30mm.svg md5 c3e7956e46d9ce3d835966de0bb6c4dc
+#   vector/Fig6_region_control_CDF_defB_legright_ylab1_mc_cngg_100x30mm.pdf md5 3d4a8a7ba183277930af26dbb86fd9f1
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+#
+# STATS_DIR, fixed 2026-11-08. The statistics table used to be written into ../stats - the LIVE
+# panel folder - with no override, so a re-run silently rewrote an adopted record. It now goes to
+# <panel>/_rebuild/stats like every other output, and STATS_DIR overrides it. The fix is in
+# code/fig6_region_cdf.R; the previous copy is in _superseded_live_stats_write_2026-11-08/code/.
+# This note is the prose; the code change itself survived the truncation.
+# CORRECTED 2026-11-03 - the 'SUPERSEDED 2026-10-31' header that used to stand here was WRONG.
+# It said the md5s below belong to the PRE-FIX render. They do not: re-running this recipe from this
+# folder on 2026-11-03, with the post-fix data/ that is here, reproduces both md5s exactly. The 81-era
+# render in panel/ and vector/ IS the post-fix render and is correct for MixT-down 81.
+# Why the old header could not be checked before: SCR was a hardcoded path into
+# _external_inputs/Desktop/Figure_6_claude/data, a v17-era mirror (Oct 19-23) holding PRE-fix inputs,
+# so a re-run from here read those and silently produced pre-fix numbers while stats/ held post-fix ones.
+# SCR now defaults to <panel>/data (override with SCR=...), and the archive reproduces itself.
+# The MixT-down 91 inputs are in data/ as of 2026-11-03; the 81 set is in
+# _superseded_MTdown81_2026-11-03/. The md5s below are the 81 render - they do NOT match a 91 run.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_6a.png   md5 6692c16ebe21afb9b753f2188c908274
+#   vector/Fig6_region_control_CDF_defB_legright_ylab1_mc_cngg_100x30mm.svg   md5 cba90cf7d589aeb51e9a89d7d0ccee56
+# Verified from this archive folder alone, 2026-11-03 (see the CORRECTED note above).
+#
+# Figure 6A — stem-loop density per kb in the 5' UTR, CDS and 3' UTR (region control) (100 x 30 mm)
+# Changed 2026-10-30 (user): 100 x 35 -> 100 x 30 mm AND the legend loses its box. Two changes only:
+#   LEG_BOX=1 removed  -> no border around the legend
+#   FIX_PANEL 20.3x20.3 -> 20.3x15.3  -> file height 35 -> 30 mm
+# This brings the archive in line with the deck. The 30 mm no-box render was made on 2026-10-29 and
+#   went into the deck, but only the Figure 6G and 6H archives were updated that night; this one and
+#   Figure 6B were left at 35 mm with the box until now.
+# Reproduced 2026-10-30 from this archive alone: ../panel/figure_6a.png and ../vector/ hold this
+#   render (png md5 e30bec6ac7e1aabe2024d8cbce2275e3, 2362 x 708 px), and it is BYTE-IDENTICAL to the
+#   adopted render in Desktop/Figure_6_claude/png.
+# Text sizes and statistics are unchanged; every size in fig6_region_cdf.R is a constant, and
+#   stats/fig6_region_cdf_stats_defB.csv is rewritten with identical content.
+# The 100 x 35 render it replaces is in ../_rebuild/ (png, svg, pdf).
+#
+# Dropping the box narrows the drawing, so the intermediate is 100.7 mm, not 101.3.
+# Run both steps from this code/ folder, in this order.
+
+# 1. the figure, 100.7 x 30 mm as R sizes it
+PM=0.5,0.1,0.3,0.1 LEG_BOX_SPACE=3 KEY_DY=0.06 FIX_PANEL=20.3x15.3 LEG_VSPACE=0.7 \
+LEG_PAD=0.6,0.3,0.6,0.3 KEY_TOP=1.2 MATCHED_LABEL=$'Matched\ncontrol' AXON_LABEL=$'Axon-\ntranslated' \
+Y_LAB_FIRST=1 DEFS=B B_GAP=4.4 B_LEG_POS=right LEG_ROWS=4 LEG_TXT_R=0.2 \
+XLAB_REGION='CNGG(N) stem-loops per kb of region' Rscript fig6_region_cdf.R
+
+# 2. cut to exactly 100 mm without resampling, ink 0.30 mm from the left edge (the ink is 96.22 mm)
+python -X utf8 fit_width.py Fig6_region_control_CDF_defB_100.7x30mm 100 \
+  Fig6_region_control_CDF_defB_legright_ylab1_mc_cngg_100x30mm 0.30
+
+# then copy that render to ../panel/figure_6a.png and ../vector/ (done 2026-10-30).
+#
+# writes: ../_rebuild/png|svg|pdf/   (step 1 also writes ../stats/)
+# note: region_control.py in this folder builds data/region_control.csv from the server master
+#       table. It does not have to be re-run; its output is already in data/.
+# LEG_BOX is still a switch: setting LEG_BOX=1 reproduces the old boxed 35 mm layout together with
+#       FIX_PANEL=20.3x20.3, so the superseded RUN recipe is not lost.

@@ -1,0 +1,30 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4l.png                                md5 f08aa83999dde6f65f9c7a46605cbbfb
+#   vector/DRS_heatmap_compact_2x3_Ddn_Kifc2_Ncdn_Psd_Git1_Ppp1r9b_cap15_nonA_82.5x55mm.svg md5 ddb4e6fa59ce0d5116e84d02415c04b8
+#   vector/DRS_heatmap_compact_2x3_Ddn_Kifc2_Ncdn_Psd_Git1_Ppp1r9b_cap15_nonA_82.5x55mm.pdf md5 9541cfb07e26b320f127de0f585bad00
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4m — Position of non-A residues along the poly(A) tail, six MixT-down genes, WT vs dCKO cortex DRS (2 x 3 heatmap, 82.5 x 55 mm)
+# verified 2026-10-23: reproduces panel/figure_4m.png byte for byte (md5 f08aa83999dde6f65f9c7a46605cbbfb);
+#   svg byte-identical to vector/DRS_heatmap_compact_2x3_Ddn_Kifc2_Ncdn_Psd_Git1_Ppp1r9b_cap15_nonA_82.5x55mm.svg (md5 ddb4e6fa59ce0d5116e84d02415c04b8).
+#   The 12 matrix CSVs of the first step are byte-identical to data/gene_heatmap_<gene>_relative{,_profile}.csv. PDF differs in bytes only (rsvg creation date).
+#   This is the "Reads with non-A (%)" render (CBAR_LAB); the default title "Reads with spike (%)" is NOT the deck panel.
+# Not re-runnable: the step before these (build_mixtail_vM35.py, SUBSET=.../DRS_vM35_83genes_2026-10-19/mt_downreg_subset) needs the co-author's
+#   per-read tails/Cortex_{WT,dCKO}{1,2}.parquet, which are not in the archive. The run starts from its output,
+#   _external_inputs/Desktop/Figure_4_vM35/code/drs/heatmap/mixtail_reads_vM35_83genes.parquet (SHA-256 defe2b26...ae870, as recorded).
+
+cd "DATA_ROOT/panels/Figure 4/figure 4m/code"
+for g in Ddn Kifc2 Ncdn; do MIXTAIL=mixtail_reads_vM35_83genes.parquet X_MODE=relative PER_BIN=25 python -X utf8 gene_heatmap_matrix.py $g; done
+for g in Psd Git1 Ppp1r9b; do MIXTAIL=mixtail_reads_vM35_83genes.parquet X_MODE=relative PER_BIN=26 python -X utf8 gene_heatmap_matrix.py $g; done
+GENES=Ddn,Kifc2,Ncdn,Psd,Git1,Ppp1r9b CBAR_LAB="Reads with non-A (%)" Rscript gene_heatmap_compact.R 82.5 55
+
+# Drawing straight from the archived matrices instead (also verified, same md5 for png and svg):
+#   HM_IN=../data OUTDIR=../_rebuild/from_data GENES=Ddn,Kifc2,Ncdn,Psd,Git1,Ppp1r9b CBAR_LAB="Reads with non-A (%)" Rscript gene_heatmap_compact.R 82.5 55
+
+# writes: ../_rebuild/gene_heatmap_<gene>_relative.csv, _relative_profile.csv, _relative_start500.csv (by-product, not drawn)
+#         ../_rebuild/png|svg|pdf/DRS_heatmap_compact_2x3_Ddn_Kifc2_Ncdn_Psd_Git1_Ppp1r9b_cap15_nonA_82.5x55mm.*

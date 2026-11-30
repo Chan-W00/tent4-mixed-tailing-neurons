@@ -1,0 +1,28 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1h.png                               md5 fda62c9ebb4d7bb0d63c8895cf287488
+#   vector/NeuN_fraction_WT_dCKO_20x30mm.svg           md5 e55ffc812ffeb7dc1150e51b28687312
+#   vector/NeuN_fraction_WT_dCKO_20x30mm.pdf           md5 721b4714f86a37f86e429feb419408a2
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1h - NeuN+ fraction of Hoechst+ nuclei, WT vs dCKO (fields as rings, mice as dots)
+# verified 2026-10-23: svg/NeuN_fraction_WT_dCKO_20x30mm.svg is byte-identical (md5 e55ffc81...) to
+#   vector/NeuN_fraction_WT_dCKO_20x30mm.svg; the PNG (md5 fc950ade...) is pixel-identical to panel/figure_s1h.png
+#   (the deck copy differs in md5 only by the PNG dpi chunk). The GLMM writes stats byte-identical to ../stats/.
+# The ALIGN_* values are the shared row geometry set by row_align_row2.R (Prism_claude) for the behaviour/MEA row:
+#   y axis 8.90 mm from the left, x axis 8.66 mm from the bottom, 1.50 mm above the panel.
+
+cd "<this code folder>"
+METRIC=fraction NS_P=0 LEGEND=0 Y_TITLE="NeuN+ fraction" ALIGN_LEFT=8.90 ALIGN_BOTTOM=8.66 ALIGN_TOP=1.50 Rscript neun_density.R 20 30
+Rscript s1h_neun_glmm.R
+
+# writes: ../_rebuild/{png,svg,pdf}/NeuN_fraction_WT_dCKO_20x30mm.*, ../_rebuild/neun_density_stats.csv,
+#         ../_rebuild/stats/s1h_glmm_lrt.csv, s1h_mouse_fraction.csv, s1h_group_summary.csv
+# reads: ../data/NeuN_Hoechst_analysis_ready.csv (+ ../data/NeuN_neuronal_density_LMM_stats.csv, used only for the "ns" label)
+# The counts themselves come from Fiji: Batch_DAPI_NeuN_Counting_AllTIFs_v2.ijm (Cellpose-SAM plugin) on the 101 crops in
+#   _external_inputs/F/[2026.08.03] NeuN counting l 20X l 488_NeuN_594_MAP2/NeuN_Quantification_crops; interactive macro
+#   (folder dialog, cutoff 400), not re-run here.

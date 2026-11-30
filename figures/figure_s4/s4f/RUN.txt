@@ -1,0 +1,72 @@
+# ADOPTED FILES AS OF 2026-11-30. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4f.png                               md5 40cfda77d84e4292043fe37c1823d2b2   <- 81 genes, IN THE DECK
+#   vector/FigS4_nonA_position_profile.svg             md5 6734d047a1f62e08a98827bd0d5ce74d   <- 81 genes, IN THE DECK
+#   vector/FigS4_nonA_position_profile.pdf             md5 796a9231c170c52dd45838b4f6de324a   <- 81 genes, IN THE DECK
+#   _rebuild/png/FigS4_nonA_position_profile.png       md5 4b57962a51d490c6f9c45e3094204d4a   <- 91 genes, CURRENT, awaiting the deck
+#   _rebuild/svg/FigS4_nonA_position_profile.svg       md5 69438b9e191c1301dc9e2b5171aece6e   <- 91 genes, CURRENT, awaiting the deck
+#   _rebuild/pdf/FigS4_nonA_position_profile.pdf       md5 1a7f331e1aa3a4883633a141e00565c8   <- 91 genes, CURRENT, awaiting the deck
+#     the PDF carries an rsvg CreationDate, so a re-run gives different bytes for the same drawing;
+#     compare the SVG, never the PDF.
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+
+# THIS FOLDER HOLDS TWO RENDERS AND THAT IS DELIBERATE, 2026-11-30.
+# recipe A, below, is the CURRENT one: all 91 MixT-down genes, the standard set.
+# recipe B is the one that made the artwork now in the deck: 81 genes, the pre-2026-11-03 list.
+# panel/ and vector/ mirror the DECK, so they keep the 81 render until the user swaps the panel.
+# When he does, _rebuild/png|svg|pdf move into panel/ and vector/ and recipe B becomes history.
+# Do not "tidy" this into one recipe before that swap: it would make panel/ unreproducible.
+
+# figure s4f - non-(A) residue position profile by tail length, 69 x 30 mm (1629 x 708 px at 600 dpi)
+
+# DO NOT RUN nonA_profiles_mtdown.py WITHOUT THE THREE ENV VARS BELOW. Its defaults are the
+# 2026-10-11 panel: READS=mixtail_reads_92genes.parquet, GENES=MTdown_rel20_floor3_73genes.csv,
+# OUT=FigS4_nonA_profiles_MTdown73.csv, of which only 56 of the 73 genes are usable. A bare run
+# succeeds and silently writes the retired 73-gene profile instead of this panel's one.
+# A second, older copy at Desktop/Figure_S4_claude/code/nonA_profiles_mtdown.py (2026-10-11) has
+# no env interface at all and can only produce the 73-gene file. This folder's copy is the one
+# that reproduces v24; run it from here, with the lines below.
+cd "DATA_ROOT/panels/Figure S4/figure s4f/code"
+mkdir -p ../_rebuild/png ../_rebuild/pdf ../_rebuild/svg
+
+# ===== recipe A - CURRENT, all 91 MixT-down genes (2026-11-30) =====
+READS=../data/mixtail_reads_vM35_genome_93genes.parquet GENES=../data/MTdown_drsonly_91genes.txt OUT=../_rebuild/FigS4_nonA_profiles_MTdown91.csv python -X utf8 nonA_profiles_mtdown.py
+OUTD=../_rebuild PROFILE_CSV=../_rebuild/FigS4_nonA_profiles_MTdown91.csv Rscript nonA_profile_panel.R
+python -X utf8 nonA_profile_stats.py ../_rebuild/FigS4_nonA_profiles_MTdown91.csv ../_rebuild
+# writes ../_rebuild/FigS4_nonA_profiles_MTdown91.csv, png|pdf, and
+# ../_rebuild/FigS4E_nonA_position_profile_stats.csv (the file name still says S4E, the script's own;
+# it is copied into stats/ under the S4F name). GENES_LABEL is not optional for recipe A: without it
+# nonA_profile_stats.py writes '81 of 81 MixT-down (vM35 list)' into the 91-gene table, which is what
+# it did before 2026-11-30 and is the whole reason that variable exists.
+# NEWLINES: pandas on this machine writes CRLF while every CSV archived here is LF, so the two CSVs in
+# data/ and stats/ were normalised to LF on placement. A rebuild matches them after newline
+# normalisation, not byte for byte. Compare with `diff` or after stripping CR, never with md5.
+# THE SVG IS A TEMP FILE AND THIS RECIPE DOES NOT KEEP IT. nonA_profile_panel.R writes the svg into
+# tempfile("svg") and only rsvg's pdf survives. _rebuild/svg/ was obtained by copying the script to a
+# scratch folder, making that one assignment read SVG_DIR from the environment, and re-running: the
+# resulting png is BYTE-identical to the png of the unmodified script (md5 4b57962a...), which is what
+# makes the kept svg the same drawing. Do the same if the svg is ever needed again; do not edit the
+# script in this folder.
+
+# ===== recipe B - the artwork in the deck, 81 of the 91 MixT-down genes (2026-10-23) =====
+# READS=../data/mixtail_reads_vM35_83genes.parquet GENES=../data/MTdown_vM35_81genes.txt OUT=../_rebuild/FigS4_nonA_profiles_MTdown81.csv python -X utf8 nonA_profiles_mtdown.py
+# OUTD=../_rebuild PROFILE_CSV=../_rebuild/FigS4_nonA_profiles_MTdown81.csv Rscript nonA_profile_panel.R
+# python -X utf8 nonA_profile_stats.py ../_rebuild/FigS4_nonA_profiles_MTdown81.csv ../_rebuild
+# verified 2026-10-23: png pixel-identical to panel/figure_s4f.png, not byte-identical because the deck
+# re-encodes the PNG (rebuilt png md5 56ca882243edf3e466de74c8ccf23a72 = the original
+# Desktop/Figure_4_vM35/S4 output); profile CSV identical to data/FigS4_nonA_profiles_MTdown81.csv and
+# stats CSV identical to stats/FigS4E_nonA_position_profile_stats.csv - IN CONTENT. Both archived files are
+# LF and a rebuild today is CRLF (verified 2026-11-30: 1,549 vs 1,556 bytes, 7 lines, 0 vs 7 CR, and
+# diff clean after stripping CR). The 'byte-identical' wording here before 2026-11-30 was true of the
+# environment of 2026-10-23 and is not a claim you can check with md5 now.
+# Both recipes write the SAME output file names, so run one, not both, and clear ../_rebuild between them.
+
+# build_mixtail_vM35.py (which made data/mixtail_reads_vM35_83genes.parquet) is not re-run: the SNU
+# per-read tables are not in the archive. data/mixtail_reads_vM35_genome_93genes.parquet was made by
+# code/exon_source_audit_2026-11-30/genome_route.py from the 2026-11-29 cortex delivery; see the
+# README Provenance and that folder's own audit scripts.

@@ -1,0 +1,26 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3a.png                                md5 2f0600c13a4c73ca654c5056462aeeb6
+#   vector/TENT4_8-week_Cortex_volcano_35mm_house.svg  md5 48c00fb4e983e4d265771fc34696dcb7
+#   vector/TENT4_8-week_Cortex_volcano_35mm_house.pdf  md5 28b4ca2de1df2fd9d7a2f49066b75ba1
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3a — Cortex volcano, dCKO vs WT (35 x 35 mm, house colours)
+# verified 2026-10-23: _rebuild/svg/TENT4_8-week_Cortex_volcano_35mm_house.svg is byte-identical to vector/TENT4_8-week_Cortex_volcano_35mm_house.svg (md5 48c00fb4e983e4d265771fc34696dcb7);
+#   _rebuild/png/TENT4_8-week_Cortex_volcano_35mm_house.png is pixel-identical (RGBA) to panel/figure_3a.png (826 x 826 px).
+#   No byte match for the PNG: the deck re-encoded the picture (panel md5 2f0600c13a4c73ca654c5056462aeeb6 has no bKGD chunk and a different
+#   zlib stream; rebuild md5 36256ed15e456ba3d3aa8877492d2b4e). Steps 2-3 run inside ../_rebuild, on the files step 1 wrote there.
+
+cd "DATA_ROOT/panels/Figure 3/figure 3a/code"
+Rscript volcano_40mm.R ../_rebuild 0.8 35
+cd ../_rebuild
+Rscript ../code/recolour_svg_house.R TENT4_8-week_Cortex_volcano_35mm
+Rscript ../code/svg_recolour_to_png.R TENT4_8-week_Cortex_volcano_35mm
+
+# writes: ../_rebuild/png|svg|pdf/TENT4_8-week_Cortex_volcano_35mm.*  (original colours; step 1 also draws the hippocampus volcano of 3B)
+#         ../_rebuild/svg/TENT4_8-week_Cortex_volcano_35mm_house.svg  (house colours = vector/)
+#         ../_rebuild/png/TENT4_8-week_Cortex_volcano_35mm_house.png  (= panel/figure_3a.png)

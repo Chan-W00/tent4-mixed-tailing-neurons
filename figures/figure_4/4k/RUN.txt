@@ -1,0 +1,64 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4k.png                                md5 6615bd2adf7ad022ca9d8cd0fe98dfbb
+#   vector/DRS_tail_profile_grid_xbottom_Ddn-Kifc2-Git1-Ppp1r9b_154.6x28mm.svg md5 6e1616e66baebd002d955df0563857af
+#   vector/DRS_tail_profile_grid_xbottom_Ddn-Kifc2-Git1-Ppp1r9b_154.6x28mm.pdf md5 25828c978c7ddb46b4c8189d1e5d8ef4
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+
+# figure 4k - MixT+ reads, G+ reads and poly(A) tail length of four MixT-down transcripts,
+# WT vs dCKO cortex DRS, one row, 154.6 x 28 mm (adopted since v22, 2026-11-09).
+#
+# Genes: four are DRAWN (Ddn, Kifc2, Git1, Ppp1r9b) and six are EXPORTED AND TABULATED
+# (those four plus Ncdn and Psd, which are drawn in Figure 4L). That is why step 3 takes four
+# genes and steps 1, 2 and 4 take six: data/ and stats/tail_grid_stats.csv hold all six on
+# purpose, and cutting them to four would delete statistics that are not wrong.
+#
+# VERIFIED 2026-11-29 by re-running from this folder, with TAIL_IN=../_rebuild:
+#   step 3, four genes -> svg BYTE-IDENTICAL to
+#     vector/DRS_tail_profile_grid_xbottom_Ddn-Kifc2-Git1-Ppp1r9b_154.6x28mm.svg
+#     (md5 6e1616e66baebd002d955df0563857af, the same md5 as in the adopted-files block above).
+#     The PDF differs in bytes only: rsvg writes a CreationDate, so compare the SVG, never the PDF.
+#   step 4, six genes -> stats/tail_grid_stats.csv BYTE-IDENTICAL (md5 eb9eeed7b30388ec6588b87febc1e6c2).
+#
+# STEPS 1 AND 2 CANNOT BE RE-RUN HERE. They read the co-author's full export,
+# _external_inputs/shared/gene_sample_statistics.parquet (cortex WT/dCKO rows),
+# which is not in this archive. Their outputs are archived: data/gene_tail_<gene>_{counts,tails}.csv,
+# data/gene_tail_l2fc_cortex.csv and stats/gene_tail_bg_p.csv. Copy those into ../_rebuild, or point
+# TAIL_IN at them, and steps 3 and 4 run on their own. ../_rebuild already holds all six genes.
+#
+# stats/fig4K_wilson_ci_and_reads.csv (Wilson 95 % CI, per-mouse percentages, Fisher odds ratio) comes
+# from code/archive_drs_stats.py, which DOES NOT RUN from the archive: it builds the path
+# '_external_inputs/Desktop/Figure_4_vM35code/drs/drs_universe_relwin.csv' (a missing separator, and
+# the retired 81-era universe file). Left as it is, because repairing it would rewrite archived
+# statistics that are correct. The csv in stats/ is the record.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4k/code"
+
+# steps 1-2, six genes (only with the parquet above; otherwise skip and use the archived tables)
+python -X utf8 export_gene_tail_vM35.py Ddn,Kifc2,Ncdn,Psd,Git1,Ppp1r9b
+python -X utf8 build_tail_background_vM35.py Ddn,Kifc2,Ncdn,Psd,Git1,Ppp1r9b
+
+# step 3, the adopted panel: FOUR genes in one row, 154.6 x 28 mm
+GENES=Ddn,Kifc2,Git1,Ppp1r9b TAIL_IN=../_rebuild FIG4_OUT=../_rebuild STAR_PT=3.6 GRID_XB=1 GRID_NCOL=4 SHARE_YT=1 TAIL_BRK=3 GRP_LEGEND=1 LEG_H=3.4 GRID_W=153.4 GRID_XM=0.6 GRID_GX=5 GRID_H=24.6 GRID_GY=0.5 TRIM_T=1 NAME_DN=0 TRIM_B=1 SOLO_W=46 Rscript gene_tail_row.R
+
+# step 4, the statistics: SIX genes, to reproduce stats/tail_grid_stats.csv
+OUTDIR=../_rebuild TAIL_IN=../_rebuild python -X utf8 tail_grid_stats.py Ddn,Kifc2,Ncdn,Psd,Git1,Ppp1r9b
+
+# writes: ../_rebuild/gene_tail_<gene>_counts.csv, ../_rebuild/gene_tail_<gene>_tails.csv          (step 1)
+#         ../_rebuild/gene_tail_l2fc_cortex.csv, ../_rebuild/gene_tail_bg_p.csv                     (step 2)
+#         ../_rebuild/png|svg|pdf/DRS_tail_profile_grid_xbottom_Ddn-Kifc2-Git1-Ppp1r9b_154.6x28mm.*  (step 3; the panel)
+#         ../_rebuild/png|svg|pdf/DRS_<gene>_tail_profile_46x31.6mm.*  (step 3 by-products of SOLO_W=46, not in the figure)
+#         ../_rebuild/stats/tail_grid_stats.csv                                                      (step 4)
+#
+# The six-gene 154.6 x 50 mm render that this file used to run is the RETIRED v17 panel; its output
+# is still in ../_rebuild/png|pdf as DRS_tail_profile_grid_xbottom_Ddn-Kifc2-Ncdn-Psd-Git1-Ppp1r9b_154.6x50mm.*,
+# and its recipe is the block at the end of this file. Running it does not make the adopted panel.
+
+# ---- v22, 2026-11-09 ----
+# v22 (2026-11-09): four genes in ONE row, 154.6 x 28 mm, with the y titles kept only on the first gene (SHARE_YT), one shared WT/dCKO legend (GRP_LEGEND) and three y breaks on the tail panels (TAIL_BRK). Six genes in one row is not drawable: the width solver returns a panel width of -0.46 mm, and 1.92 mm even with the titles shared. Ncdn and Psd are in the tail-profile grid (Figure 4L) only.
+# GENES=Ddn,Kifc2,Git1,Ppp1r9b FIG4_OUT=../_rebuild STAR_PT=3.6 GRID_XB=1 GRID_NCOL=4 SHARE_YT=1 TAIL_BRK=3 GRP_LEGEND=1 LEG_H=3.4 GRID_W=153.4 GRID_XM=0.6 GRID_GX=5 GRID_H=24.6 GRID_GY=0.5 TRIM_T=1 NAME_DN=0 TRIM_B=1 SOLO_W=46 Rscript gene_tail_row.R

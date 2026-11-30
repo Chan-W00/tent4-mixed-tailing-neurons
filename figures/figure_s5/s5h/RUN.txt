@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5h.png                               md5 6ec7a48511d46811ae7884c8a47eeb05
+#   vector/Zcchc14KD_vs_Hippocampus_RRHO2_35mm.svg     md5 86314f5611309402393051ccb6e9cb0b
+#   vector/Zcchc14KD_vs_Hippocampus_RRHO2_35mm.pdf     md5 941107b375fcf0dd076337d579f8a984
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s5h - RRHO2, Zcchc14 KD vs Tent4a/b dCKO hippocampus (35 x 35 mm)
+# verified 2026-10-23: reproduces panel/figure_s5h.png byte for byte (md5 780ea77ade36225e6dd426e83368afce);
+#   svg md5 8de4361cea72de13544b82a2938eaabe = vector/ svg; RRHO2 recomputed from the DESeq2 tables (empty cache): result rds md5 22bb5b2b35d44998777b5fa10b6f2362 = stats/Zcchc14KD_vs_Hippocampus_RRHO2_half_size_refined.rds.
+#   The PDF differs only in cairo's CreationDate (renders identically at 600 dpi).
+# Argument 3 = comparison #3 in the script's list (Zcchc14KD_vs_Hippocampus); PAL=house (blue/red rank bars), LOG_CAP=1 ('-Log10' title).
+# A second run reuses ../_rebuild/cache/*.rds; delete it to recompute RRHO2.
+
+cd "DATA_ROOT/panels/Figure S5/figure s5h/code"
+PAL=house FIG_SIZE=35 LOG_CAP=1 Rscript rrho2_40mm.R 3
+
+# writes: ../_rebuild/figures_35mm_house/png|svg|pdf/Zcchc14KD_vs_Hippocampus_RRHO2_35mm.*, ../_rebuild/cache/Zcchc14KD_vs_Hippocampus_RRHO2_half_size_refined.rds

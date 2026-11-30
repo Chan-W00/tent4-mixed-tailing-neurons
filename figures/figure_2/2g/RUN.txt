@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_2g.png                                md5 81e58a84590d6c81256dfd9a4b77f7dd
+#   vector/MEA_INH_ADJ_NBF_pkgstyle_29.97x29.25mm.svg  md5 4b925cc5b46011c556d9899fee78e745
+#   vector/MEA_INH_ADJ_NBF_pkgstyle_29.97x29.25mm.pdf  md5 d761b4051582f73b4b33386be9f35f32
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: reproduces panel/figure_2g.png byte for byte (md5 81e58a84590d6c81256dfd9a4b77f7dd); step 1 rebuilds BN_AE75_adjusted_values.csv, BN_AE75_lmm.csv and BN_AE75_wells.txt byte for byte; the SVG equals vector/MEA_INH_ADJ_NBF_pkgstyle_29.97x29.25mm.svg after removing the creation date and matplotlib's random ids (file name says 29.2mm: the script prints the height to one decimal; the vector/ copy was renamed 29.25mm)
+# figure 2g - baseline-adjusted MEA panel. Step 1 rebuilds the analysis package from the AxIS CSVs (optional:
+# its outputs are already in _external_inputs and step 2 reads those by default); step 2 draws the panel.
+
+REM ---- step 1 (~3-8 min): analysis package in ..\_rebuild\package (never in _external_inputs)
+cd "DATA_ROOT\panels\Figure 2\figure 2g"
+mkdir _rebuild\package\source
+for %d in (DIV11 DIV13 DIV15 DIV17) do copy "DATA_ROOT\source\Figure 2\MEA plate 133-1848\AxIS_statistics_compiler_csv\mPN_%d(*).csv" _rebuild\package\source\
+xcopy /E /I code\package_code _rebuild\package\code
+set TD_DIV=11& set AE_MIN_FRAC=0.75& set AE_PRIMARY=baseline
+python _rebuild\package\code\run_all.py
+REM -> _rebuild\package\timecourse\bn_AE75\stats\BN_AE75_adjusted_values.csv / BN_AE75_lmm.csv / BN_AE75_wells.txt
+
+REM ---- step 2: the panel
+set OUT_DIR=DATA_ROOT\panels\Figure 2\figure 2g\_rebuild\panels& set INH_DIR=DATA_ROOT\panels\Figure 2\figure 2g\_rebuild\package& set FIT_W=29.97& set FIT_H=29.25& set ONLY_SET=INH
+python code\adj_pkgstyle_panels_fit.py
+REM (leave INH_DIR unset to read the archived package outputs in _external_inputs instead)
+
+# writes: ../_rebuild/panels/png|svg|pdf/MEA_INH_ADJ_NBF_pkgstyle_29.97x29.2mm.*   (the script draws all panels of its set in one run)
+REM (commands are for an interactive cmd.exe window)

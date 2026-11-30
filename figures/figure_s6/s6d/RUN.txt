@@ -1,0 +1,53 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6d.png                               md5 28d0b22083f400e27c67d63758deeffe
+#   vector/Fig6S_motif_positions_ref_72x70mm.svg       md5 51200ae9d36d8499eeaeeac0e8fb9183
+#   vector/Fig6S_motif_positions_ref_72x70mm.pdf       md5 ac587ee708e37cc195db881ce94a81ba
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# SUPERSEDED 2026-10-31 - the md5 claims below belong to the PRE-FIX render.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_s6c.png   md5 7dc799126527caab4fdabfdde679352a
+#   vector/Fig6S_motif_positions_ref_box_utr_52x80mm.svg   md5 5de7dada2263e9776ab3606f3b3d4909
+# The byte check for this render was done in the working tree (Desktop/Figure_6_claude),
+# not from this archive folder alone; re-verify here before relying on it.
+#
+# Figure S6D — position of each CNGG(N) stem-loop along the 3' UTR, per gene
+#
+# This panel was S6C while Figure S6 had eight panels: v18_2026-10-27 holds it in folder s6c
+# with this header reading S6C, and both agreed then. A panel was inserted and Figure S6 was
+# re-lettered to A-I on 2026-11-03, moving old C->D, D->E, E->F, F->G, G->H. The folder was
+# renamed to s6d to match and this header was not, until 2026-11-08 - which left folders s6c
+# and s6d both declaring S6C. Folder name is the authority, confirmed against the v21 legend.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_s6c.png AND the SVG in
+# vector/ byte for byte (png md5 1bcb9fac0d0b8aadfff9e99943ae7dc7,
+# svg md5 a2ad4c3892ec78f967e4fc1cfbc09123); stats/ unchanged by the re-run.
+
+FIG_H=80 ZOOM_MARK=box BOX_PAD=0.15 BOX_XPAD=0.012 KEY_DX=2.3 UTR_LAB='3′ UTR' \
+Rscript fig6s_position_map_ref.R
+
+# writes: ../_rebuild/png|svg|pdf/Fig6S_motif_positions_ref_box_52x80mm
+# the files in vector/ carry '_utr' in the name; that was added by hand to mark the UTR_LAB
+# spelling. The script does not put it there, and the bytes are the same either way.
+
+# MixT-DOWN 91, 2026-11-03. data/position_map/map_loops.csv is the 91 version; map_viral.csv is
+# unchanged. The 81 set is in _superseded_MTdown81_2026-11-03/.
+# TWO COUNTS, do not mix them. ROWS DRAWN 18 -> 21: one row per MPRA gene, including genes with no
+# loop (Panx2 is the zero-loop row at the top). GENES WITH AT LEAST ONE kept_B LOOP 17 -> 20
+# (+Kctd13, +Pcsk1n, +Scn1b). The legend sentence counts ROWS, so it reads 21. Settled with the
+# Cell Draft session 2026-11-03.
+# data/position_map/map_tiles.csv is still the 18-gene table and is the SAME file in the 81 and 91
+# inputs. The recipe above does not read it (no TILES), so nothing drawn is wrong - but do not quote a
+# gene count from it. Regenerate it from the server's 16_position_map.py before using TILES.
+# The panel size is not settled (Cell Draft, 2026-11-03); expect the artwork to change.

@@ -1,0 +1,23 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1k.png                                md5 9328dbd8ba85454b96c7352de097d90b
+#   vector/Spine_vitro_WT_dFLOX_40x35mm.svg            md5 bb1825ee35d4e648c3b53416b3f19ab7
+#   vector/Spine_vitro_WT_dFLOX_40x35mm.pdf            md5 ea2f06de2aad6bc9488d6a74c4e49b94
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1k - Spine density (total / necked / stubby), WT vs dFLOX
+# verified 2026-10-23: _rebuild/svg/Spine_vitro_WT_dFLOX_40x35mm.svg md5 bb1825ee35d4e648c3b53416b3f19ab7 = vector/ svg (byte for byte)
+# panel/ PNG is PowerPoint's re-encode of the same image, so its md5 cannot match any render; verified instead: _rebuild png pixel-identical to panel/ (max diff 0) and _rebuild svg md5 = vector/ svg.
+# spine_welch_holm.R output md5 6048e2e77cf5cb599eece087027b77e4 = ../stats/spine_welch_holm.csv (the legend's test);
+# spine_scatter.R also writes spine_stats.csv (Student + Holm-Sidak, superseded) = ../stats/spine_stats_student_holm-sidak_SUPERSEDED.csv
+# ALIGN_* = the common row geometry from row_align.R (left/right 7.52/1.50 mm from spine/vivo/vitro; bottom 7.36 mm for the 27 mm Sholl panels, 9.83 mm for the 35 mm panels).
+
+cd "DATA_ROOT/panels/Figure 1/figure 1k/code"
+ALIGN_LEFT=7.52 ALIGN_RIGHT=1.50 ALIGN_BOTTOM=9.83 Rscript spine_scatter.R 40 35
+Rscript spine_welch_holm.R
+
+# writes: ../_rebuild/png|svg|pdf/Spine_vitro_WT_dFLOX_40x35mm.*, ../_rebuild/spine_stats.csv, ../_rebuild/spine_welch_holm.csv

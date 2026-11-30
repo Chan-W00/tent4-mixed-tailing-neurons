@@ -1,0 +1,24 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1j_01.tiff                            md5 08c66c5c31b985af89ac2861cc55c50e
+#   panel/figure_1j_02.tiff                            md5 0b16564d45494279b7fd44f49628f3bd
+#   panel/figure_1j_03.tiff                            md5 9cbc5ab63e4ea8ead5f35fa38c31ac7b
+#   panel/figure_1j_04.tiff                            md5 158c7f1329d9bb15d558093f45db03dd
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1j - Representative dendritic segments (turboRFP), WT vs dFLOX, with magnified insets
+# NOT code-reproducible: the crops were cut, rotated and boxed by hand in Fiji (ImageJ 1.54p) and placed in PowerPoint.
+# verified 2026-10-23: panel/figure_1j_01..04.tiff are byte-identical (md5) to
+#   _external_inputs/Desktop/Spine_representative_images/MAX_..._WT_ROI_7-1 / 7-2 and MAX_..._dCKO_ROI_9-5 / 9-3.tif;
+#   the script below locates each crop in the nd2 MIP: WT ROI_7 rotated 73 deg (main r 0.82, inset r 0.99),
+#   dFLOX ROI_9 rotated 15 deg (main r 0.56, inset r 0.96), scale 1:1.
+
+cd "DATA_ROOT/panels/Figure 1/figure 1j/code"
+python -I identify_source_nd2.py > ../_rebuild/identify_source_nd2_log.txt
+
+# reads: _external_inputs/F/[2025.08.18]_mPN_AAV_Supernova_DIV7-18_WT_vs_FL_DS/{WT,dCKO}/*.nd2 and _external_inputs/Desktop/Spine_representative_images (read only)
+# writes: ../_rebuild/identify_source_nd2_log.txt

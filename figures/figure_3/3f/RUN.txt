@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3f.png                                md5 08dc497cfb36a815213294c92ccd08c2
+#   vector/Previous_lists_vs_CoDown_CoUp_rebuilt_fulllabel_testable_75x40mm.svg md5 3c094a9013b5d340f82039daca859bd4
+#   vector/Previous_lists_vs_CoDown_CoUp_rebuilt_fulllabel_testable_75x40mm.pdf md5 d64d530132231532430f3aee47f1ca91
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3f — Overlap of dCKO-down / dCKO-up genes with eight published neuronal subcellular catalogs (75 x 40 mm)
+# verified 2026-10-23: reproduces panel/figure_3f.png byte for byte (md5 7c5d4134d9b844454a33f1e548b44eec);
+#   svg byte-identical to vector/...75x40mm.svg (md5 08f543b892d9491939ee2a81b2e9241c); stats csv byte-identical to
+#   stats/previous_lists_overlap_stats_rebuilt_testable.csv (md5 c167ec53bd43ffbfc2a018179e384cc4).
+#   The PDF differs in bytes only (rsvg/cairo writes the creation date into it).
+
+cd "DATA_ROOT/panels/Figure 3/figure 3f/code"
+SUFFIX=_fulllabel BG=testable Rscript previous_lists_dotplot_rebuilt_70x40mm.R 75
+
+# writes: ../_rebuild/png|svg|pdf/Previous_lists_vs_CoDown_CoUp_rebuilt_fulllabel_testable_75x40mm.*
+#         ../_rebuild/previous_lists_overlap_stats_rebuilt_testable.csv

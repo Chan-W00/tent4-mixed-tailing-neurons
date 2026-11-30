@@ -1,0 +1,19 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s2e.png                               md5 10c0f1b136dc69c40fa7c8a26a442951
+#   vector/DIV17_DMSO_vs_RG7834_synchrony_merged_21.8x20mm.svg md5 988e66ec9ac601f663071fc06ea40896
+#   vector/DIV17_DMSO_vs_RG7834_synchrony_merged_21.8x20mm.pdf md5 de36096c942f2a7023dc9f853c4b9171
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: reproduces panel/figure_s2e.png byte for byte (md5 10c0f1b136dc69c40fa7c8a26a442951); SVG equals vector/DIV17_DMSO_vs_RG7834_synchrony_merged_21.8x20mm.svg after removing the creation date and matplotlib's random ids
+# figure s2e - merged spike cross-correlograms of the raster wells
+
+cd "DATA_ROOT\panels\Figure S2\figure s2e\code"
+set SYNC_LEG=top& set TOP_MM=2.6& set MERGE_COLS=#757575,#7B2CBF& set SYNC_YLIM=-0.001185,0.014783& set LABEL_EVERY=2& set LABEL_PT=6
+python mea_pair_panels.py syncmerge ..\_rebuild\DIV17_DMSO_vs_RG7834_synchrony_merged_21.8x20mm 21.8 20 DMSO ..\data\DMSO.csv RG7834 ..\data\RG7834.csv
+
+# writes: ../_rebuild/DIV17_DMSO_vs_RG7834_synchrony_merged_21.8x20mm.png|svg|pdf   (SYNC_YLIM is shared by the RG7834 and shRNA correlograms)

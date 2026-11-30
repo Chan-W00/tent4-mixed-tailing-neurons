@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3h.png                                md5 edff7b15e5bea846628152a7bbd9c810
+#   vector/RT-qPCR_primary_neuron_heatmap_95x30mm_house.svg md5 911838e66607ff82abe0576221219079
+#   vector/RT-qPCR_primary_neuron_heatmap_95x30mm_house.pdf md5 1e0bad2edbf053f8996041dd992e1e1f
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3h — RT-qPCR heatmap, primary neurons (Cre / RG7834), 91.3 mm drawn on a 95 x 30 mm canvas, house palette
+# verified 2026-10-23: svg byte-identical to vector/RT-qPCR_primary_neuron_heatmap_95x30mm_house.svg
+#   (md5 911838e66607ff82abe0576221219079); png pixel-identical (RGBA, 2244 x 708 px) to panel/figure_3h.png.
+#   No byte match for the PNG: the deck re-encoded the picture (panel md5 edff7b15e5bea846628152a7bbd9c810 has no
+#   bKGD/pHYs chunks; rebuild md5 b6aa2b4e727355331722f52d44c3c2ac). Inputs: the CFX "Compiled" sheet in the source
+#   layer plus _external_inputs/Desktop/Figure_3_claude/rtqpcr_shank3_2026-10-08.csv (= data/, md5 7b7c57c1...).
+
+cd "DATA_ROOT/panels/Figure 3/figure 3h/code"
+PAL=house CANVAS_W=95 FIG_W=91.3 Rscript rtqpcr_heatmap.R
+
+# writes: ../_rebuild/png|svg|pdf/RT-qPCR_primary_neuron_heatmap_95x30mm_house.*

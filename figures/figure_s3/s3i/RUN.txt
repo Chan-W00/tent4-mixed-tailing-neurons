@@ -1,0 +1,26 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3i.png                               md5 d70c4039405e79a9faa1abe67be2a4c6
+#   vector/GSEA_RG7834_three_sets_35x35mm_top_plot_mixed_stats.svg md5 ee773184a45c06d9dab8885e6e65c1e7
+#   vector/GSEA_RG7834_three_sets_35x35mm_top_plot_mixed_stats.pdf md5 05c443ad2003a4192cdd29ea288efb22
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3i — GSEA running enrichment of three GO sets (dendrite dev., dendritic spine dev., postsynapse org.), RG7834 vs DMSO, 35 x 35 mm
+# verified 2026-10-23 (run from the archive): svg byte-identical to vector/GSEA_RG7834_three_sets_35x35mm_top_plot_mixed_stats.svg (md5 ee773184a45c06d9dab8885e6e65c1e7);
+#   png pixel-identical to panel/figure_s3i.png (0 of 826 x 826 px differ; md5 differs only because the deck re-saved it without the dpi tag); pdf differs from vector/ only in its /CreationDate.
+#   step 1 (fgsea, seed 1) regenerates data/RG7834.rnk (md5 e68d1d5bdbec65f951343949b45f5254) and stats/GSEA_RG7834_M5.csv (md5 824f6c6add23a8c2ed48d49ffb41a714) byte for byte;
+#   step 2 draws from those archived files, not from step 1's copies.
+
+cd "DATA_ROOT/panels/Figure S3/figure s3i/code"
+Rscript gsea_inh.R > ../_rebuild/gsea_inh.log 2>&1
+W=35 H=35 LEG=top LEG_ALIGN=plot KEY=mixed_stats TITLE="" BAR_MM=0.9 BAR_GAP_MM=0.35 LEG_H=1.6 MARG_X=1.5 MARG_B=0.4 LEG_GAP=2.0 Rscript gsea_inh_enrichment.R
+
+# writes: ../_rebuild/RG7834.rnk, ../_rebuild/GSEA_RG7834_M5.csv, ../_rebuild/GSEA_M5_RG7834_vs_dCKO_merged.csv (side table, not drawn), ../_rebuild/gsea_inh.log;
+#   ../_rebuild/png|svg|pdf/GSEA_RG7834_three_sets_35x35mm_top_plot_mixed_stats.png|svg|pdf
+# reads: ../data/inh_pn_tri_RS_GRCm39.csv, ../data/RG7834.rnk, ../stats/GSEA_RG7834_M5.csv, the MSigDB M5 gmt archived at ../../../Figure 3/figure 3e/data/m5.all.v2025.1.Mm.symbols.gmt,
+#   and (side table only) _external_inputs/Desktop/Figure_3_claude/gsea/GSEA_M5_Cortex_Hippocampus_merged.csv
+# not run: the upstream DESeq2 (Figure S3F code/inh_rs_analysis_DESeq2_upstream.R) that wrote data/inh_pn_tri_RS_GRCm39.csv; its output dir is hard-wired into _external_inputs.

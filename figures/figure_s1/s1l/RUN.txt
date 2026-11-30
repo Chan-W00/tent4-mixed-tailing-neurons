@@ -1,0 +1,35 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1l_01.png                            md5 1511a42923957da241a816902579c52d
+#   panel/figure_s1l_02.png                            md5 4edda807aac934b1d4edd8eb9b0823ac
+#   panel/figure_s1l_03.png                            md5 497aa9cb79894f9db12bc733b6052a78
+#   vector/glia_depth_IBA1.svg                         md5 0b76a95f99518142e950e8a86008e906
+#   vector/glia_depth_OLIG2.svg                        md5 71863f806f792d7f643dfab70b4a1d3d
+#   vector/glia_depth_S100B.svg                        md5 e566b0c7e9c5847fa6ec347d0c4fe003
+#   vector/glia_depth_IBA1.pdf                         md5 5858b85ea1a90a9df6f98d0e0ad5e519
+#   vector/glia_depth_OLIG2.pdf                        md5 11286785bba3ff75b4ffab3fec8e63c4
+#   vector/glia_depth_S100B.pdf                        md5 cb9713862fc34e85fc2c4f024c2d1e62
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1l - P5 glia depth distributions (OLIG2+, S100B+, IBA1+; cells mm-2, 50 um bins)
+# verified 2026-10-23: svg/glia_depth_{OLIG2,S100B,IBA1}.svg are byte-identical (md5) to vector/
+#   (71863f80..., e566b0c7..., 0b76a95f...); the PNGs are pixel-identical to panel/figure_s1l_01..03.png
+#   (the deck copies differ in md5 only by the PNG dpi chunk). Tables density_bins.csv, density_bins_mouse.csv
+#   and density_fields_mouse.csv are reproduced byte for byte from the raw nd2.
+# Steps run: 01 (MIP), 03 (pia line, column, marker candidates), 04 (counting rules, densities), 05 (panels).
+#   02_detect.py (Cellpose nuclei, Hoechst) is not needed for these panels and was not run.
+
+cd "<this code folder>"
+mkdir -p ../_rebuild/cache ../_rebuild/tables ../_rebuild/panels/png ../_rebuild/panels/svg ../_rebuild/panels/pdf
+GLIA_OUT=../_rebuild python 01_cache.py
+GLIA_OUT=../_rebuild python 03_cells.py                # ~3.5 min
+GLIA_OUT=../_rebuild python 04_quantify.py
+GLIA_OUT=../_rebuild Rscript 05_glia_panels.R
+
+# writes: ../_rebuild/panels/{png,svg,pdf}/glia_depth_{OLIG2,S100B,IBA1}.*, ../_rebuild/tables/*
+# raw input: _external_inputs/Desktop/[2026.09.28]_TENT4_Gliogenesis/*.nd2 (gliolib.RAW; env GLIA_RAW overrides)
+# R needs ggh4x in addition to ENVIRONMENT.md (force_panelsizes).

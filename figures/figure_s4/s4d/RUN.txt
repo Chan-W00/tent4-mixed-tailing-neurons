@@ -1,0 +1,46 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4d.png                               md5 68329d62f3e47b13549fde5ed88cdaa0
+#   vector/FigS4_DRS_vs_RNAseq_scatter.svg             md5 47343155ff37366bde6e4cd4936b77b5
+#   vector/FigS4_DRS_vs_RNAseq_scatter.pdf             md5 f946536b276cb02c34146f77fb2641f8
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s4d - DRS vs RNA-seq shrunken Log2FC scatter, cortex, 30 x 30 mm
+# Changed 2026-10-30 (user): Down and Up are now the paper's up/down pair, BLUE #196FB3 down and RED
+#   #B11225 up. The panel had kept the earlier teal pair (Down #7B2CBF, Up #8FC1D2) that the user
+#   replaced everywhere else on 2026-09-30 - the volcanoes (volcano_40mm.R, volcano_inh_35mm.R) and
+#   the RRHO2 rank bars all moved to blue/red then and this panel was missed. Same switch name and
+#   same convention as those scripts: PAL=house. Its default is the teal pair, so the superseded
+#   render reproduces by dropping PAL=house from the command.
+# Also 2026-10-30 (user): the two KEY DOTS are smaller, 1.3 -> 0.85 (KEY_PT). They were more than
+#   twice the size of a data point (0.6) and read as a bigger thing than anything in the plot. The key
+#   BOX is laid out from the same number - its glyph slot and the dot centre - so the box shrinks with
+#   the dot and the run's own checks still pass: "dots under the key: 0" and the box stays inside the
+#   figure. KEY_PT defaults to 1.3, so the earlier render comes back by dropping it from the command.
+#   NOT CHANGED: the r-by-depth curve stays #7B2CBF - it is a curve colour, not an up/down colour
+#   (user). Data, groups, statistics, size and the labelled genes are all unchanged; the only
+#   difference is which colour the Down and Up points, the two key dots and the ringed label dots take.
+# Reproduced 2026-10-30 from this archive alone: ../panel/figure_s4d.png and ../vector/ hold this
+#   render (png md5 68329d62f3e47b13549fde5ed88cdaa0, 708 x 708 px = 29.97 x 29.97 mm).
+#   Set sizes printed by the run, unchanged: 5,760 genes, Down 145, Up 28, NS 5,587.
+# The teal render it replaces is in ../_rebuild/ only as the pre-2026-10-30 panel copy; re-run without
+#   PAL=house to regenerate it.
+# ALSO FIXED 2026-10-30: the script wrote its SVG to a tempfile and discarded it, so vector/ held a PDF
+#   and an SVG that could go stale without anyone noticing - it had. It now writes ../_rebuild/svg/ too.
+
+cd "DATA_ROOT/panels/Figure S4/figure s4d/code"
+PAL=house KEY_PT=0.85 CPM1=1 Rscript drs_rnaseq_panels.R
+mkdir -p ../_rebuild/stats/x && cp "../../figure s4c/data/gene_sample_statistics_3_cortex.tsv" ../_rebuild/stats/x/
+Rscript FigS4CD_stats.R ../_rebuild/stats
+
+# then copy that render to ../panel/figure_s4d.png and ../vector/ (done 2026-10-30).
+#
+# writes: ../_rebuild/png|svg|pdf/FigS4_DRS_vs_RNAseq_scatter.*  (the same run also writes S4C and the
+#         r-by-depth curve, which is not a deck panel)
+#         ../_rebuild/stats/FigS4D_*.csv
+#         inputs: data/shrunken_lfc_merged.csv and data/drs_cortex_deseq2.csv are read from their md5-identical copies in
+#         _external_inputs/Desktop/Figure_4_vM35/code/S4 (env IN_DIR); upstream drs_rnaseq_cor.R / shrunk_scatter.R not re-run here

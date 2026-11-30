@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5g.png                               md5 2e9e5bc29f20ccea1bb4f7bc90f93de3
+#   vector/Zcchc14KD_vs_Cortex_RRHO2_35mm.svg          md5 1484e3dfd58b21a80749dc9672357ff9
+#   vector/Zcchc14KD_vs_Cortex_RRHO2_35mm.pdf          md5 b3df7f94d09ca8ed34c19437ef389c15
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s5g - RRHO2, Zcchc14 KD vs Tent4a/b dCKO cortex (35 x 35 mm)
+# verified 2026-10-23: reproduces panel/figure_s5g.png byte for byte (md5 b522109014cb2545fb8545b4f37f09bc);
+#   svg md5 f6371706a975686357f9c6cc66871d27 = vector/ svg; RRHO2 recomputed from the DESeq2 tables (empty cache): result rds md5 659849cebc44b3ab2ffc620c7c61a69d = stats/Zcchc14KD_vs_Cortex_RRHO2_half_size_refined.rds.
+#   The PDF differs only in cairo's CreationDate (renders identically at 600 dpi).
+# Argument 2 = comparison #2 in the script's list (Zcchc14KD_vs_Cortex); PAL=house (blue/red rank bars), LOG_CAP=1 ('-Log10' title).
+# A second run reuses ../_rebuild/cache/*.rds; delete it to recompute RRHO2.
+
+cd "DATA_ROOT/panels/Figure S5/figure s5g/code"
+PAL=house FIG_SIZE=35 LOG_CAP=1 Rscript rrho2_40mm.R 2
+
+# writes: ../_rebuild/figures_35mm_house/png|svg|pdf/Zcchc14KD_vs_Cortex_RRHO2_35mm.*, ../_rebuild/cache/Zcchc14KD_vs_Cortex_RRHO2_half_size_refined.rds

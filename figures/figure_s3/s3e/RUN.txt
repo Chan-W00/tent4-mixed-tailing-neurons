@@ -1,0 +1,21 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s3e.png                               md5 7e52032b3a5da6a09eca6f6dc79c7549
+#   vector/Disease_enrichment_CoDown_dot_55x55mm_top5_freex.svg md5 05d55fc4cd85185cc755b75e2be041f4
+#   vector/Disease_enrichment_CoDown_dot_55x55mm_top5_freex.pdf md5 cba9e6ccbd02e89076b91e49d2233e65
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s3e — Disease enrichment (DisGeNET, ClinVar 2025) of the 443 dCKO-down genes, dot plot 55 x 55 mm
+# verified 2026-10-23 (run from the archive): svg byte-identical to vector/Disease_enrichment_CoDown_dot_55x55mm_top5_freex.svg (md5 05d55fc4cd85185cc755b75e2be041f4);
+#   png pixel-identical to panel/figure_s3e.png (0 of 1299 x 1299 px differ; md5 differs only because the deck re-saved it without the dpi tag);
+#   pdf differs from vector/ only in its /CreationDate.
+
+cd "DATA_ROOT/panels/Figure S3/figure s3e/code"
+TOP_N=5 X_SCALE=free LABEL_MM=24 LEG_GAP=3 Rscript disease_enrichment_tall.R 55 55
+
+# writes: ../_rebuild/png|svg|pdf/Disease_enrichment_CoDown_dot_55x55mm_top5_freex.png|svg|pdf  (reads ../data/Disease_GO_co-downregulated_bin_quantile_50pct_-0.5_30-500.xlsx)
+# not run: enrichr_disease.R (upstream; sends the 443 genes to the Enrichr web API, retrieved 2026-10-19, userListId 140158827) -> data/Disease_GO_..._30-500.xlsx; a re-run would use the libraries as served today.

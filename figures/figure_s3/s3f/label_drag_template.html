@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>Volcano label placer __SIZE__ mm</title>
+<style>
+  :root { --ink:#111; --line:#d0d0d0; --bad:#c62828; --ok:#2e7d32; }
+  body { margin:0; padding:16px; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink);
+         background:#fafafa; display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+  #stage { position:relative; background:#fff; border:1px solid var(--line); flex:0 0 auto; }
+  #stage img { display:block; user-select:none; -webkit-user-drag:none; }
+  #svg { position:absolute; left:0; top:0; pointer-events:none; }
+  .lab { position:absolute; display:flex; align-items:center; justify-content:center;
+         font-family:Arial,Helvetica,sans-serif; font-style:italic; color:#000; white-space:nowrap;
+         cursor:grab; user-select:none; box-sizing:border-box; }
+  .lab.sel { outline:1px dashed #1565c0; }
+  .lab.bad { outline:1px solid var(--bad); }
+  .lab:active { cursor:grabbing; }
+  #side { flex:1 1 320px; min-width:280px; max-width:460px; font-size:13px; line-height:1.55; }
+  h1 { font-size:15px; margin:0 0 8px; }
+  textarea { width:100%; height:150px; font-family:Consolas,monospace; font-size:12px;
+             border:1px solid var(--line); border-radius:4px; padding:6px; }
+  #status { margin:10px 0; padding:8px 10px; border-radius:4px; background:#fff;
+            border:1px solid var(--line); font-size:12px; }
+  #status.good { border-color:var(--ok); color:var(--ok); }
+  #status.bad { border-color:var(--bad); color:var(--bad); }
+  ul { margin:6px 0 0 18px; padding:0; } li { margin:2px 0; }
+  label.t { display:block; margin:4px 0; font-size:12px; }
+  kbd { background:#eee; border:1px solid #ccc; border-radius:3px; padding:0 4px; font-size:11px; }
+</style></head><body>
+<div id="stage"><img id="bg" src="data:image/png;base64,__IMG__" alt=""><svg id="svg"></svg></div>
+<div id="side">
+  <h1>라벨 배치 (__SIZE__ mm)</h1>
+  <p style="margin:0 0 8px">마우스로 7개 이름을 끌어다 놓으세요. 선택 후 <kbd>&larr;&uarr;&rarr;&darr;</kbd> 0.1 mm,
+     <kbd>Shift</kbd>+방향키 0.02 mm.</p>
+  <label class="t"><input type="checkbox" id="showline" checked> 연결선 미리보기</label>
+  <label class="t"><input type="checkbox" id="showcheck" checked> 규칙 위반 표시</label>
+  <div id="status"></div>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+</div>
+<script>
+const P = __P__, LABS = __LABS__, DOTS = __DOTS__;
+// px per mm on screen: as large as the window allows, so 0.01 mm steps stay visible, but never
+// so wide that the figure needs sideways scrolling
+const Z = Math.max(12, Math.min(26, (window.innerWidth - 60) / P.fig_w));
+const bg = document.getElementById("bg"), stage = document.getElementById("stage"),
+      svg = document.getElementById("svg");
+bg.width = P.fig_w * Z; bg.height = P.fig_h * Z;
+svg.setAttribute("width", P.fig_w * Z); svg.setAttribute("height", P.fig_h * Z);
+// panel mm (y up) -> page px
+const px = cx => (P.off_left + cx) * Z, py = cy => (P.off_top + (P.panel_h - cy)) * Z;
+const DOT_R = 0.55, PAD_LAB = 0.2, PAD_DOT = 0.3;   // the clearances the R side enforces
+
+let sel = null;
+LABS.forEach((L, i) => {
+  const e = document.createElement("div");
+  e.className = "lab"; e.textContent = L.gene; e.dataset.i = i;
+  e.style.width = L.w * Z + "px"; e.style.height = L.h * Z + "px";
+  e.style.fontSize = (7 * 25.4 / 72) * Z + "px";
+  stage.appendChild(e); L.el = e;
+  e.addEventListener("pointerdown", ev => {
+    sel = L; e.setPointerCapture(ev.pointerId);
+    const ox = ev.clientX - px(L.cx), oy = ev.clientY - py(L.cy);
+    const move = m => { L.cx = (m.clientX - ox) / Z - P.off_left;
+                        L.cy = P.panel_h - ((m.clientY - oy) / Z - P.off_top); draw(); };
+    const up = () => { e.releasePointerCapture(ev.pointerId);
+                       window.removeEventListener("pointermove", move);
+                       window.removeEventListener("pointerup", up); snap(L); draw(); };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    draw(); ev.preventDefault();
+  });
+});
+const snap = L => { L.cx = Math.round(L.cx * 100) / 100; L.cy = Math.round(L.cy * 100) / 100; };
+window.addEventListener("keydown", ev => {
+  if (!sel || !ev.key.startsWith("Arrow")) return;
+  const s = ev.shiftKey ? 0.02 : 0.1;
+  if (ev.key === "ArrowLeft") sel.cx -= s; if (ev.key === "ArrowRight") sel.cx += s;
+  if (ev.key === "ArrowUp") sel.cy += s;   if (ev.key === "ArrowDown") sel.cy -= s;
+  snap(sel); draw(); ev.preventDefault();
+});
+
+const box = L => [L.cx - L.w / 2, L.cx + L.w / 2, L.cy - L.h / 2, L.cy + L.h / 2];
+// leader end: the dot projected onto the box, exactly as label_box_at does it
+const edge = (L, b) => [Math.min(Math.max(L.x, b[0]), b[1]), Math.min(Math.max(L.y, b[2]), b[3])];
+const cross = (a, b, c, d) => {
+  const o = (p, q, r) => Math.sign((q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]));
+  return o(a,b,c)*o(a,b,d) < 0 && o(c,d,a)*o(c,d,b) < 0;
+};
+const segRect = (p, q, b, grow = PAD_LAB) => {
+  const r = [b[0]-grow, b[1]+grow, b[2]-grow, b[3]+grow];
+  const inside = z => z[0] >= r[0] && z[0] <= r[1] && z[1] >= r[2] && z[1] <= r[3];
+  if (inside(p) || inside(q)) return true;
+  const cn = [[r[0],r[2]],[r[1],r[2]],[r[1],r[3]],[r[0],r[3]]];
+  for (let k = 0; k < 4; k++) if (cross(p, q, cn[k], cn[(k+1)%4])) return true;
+  return false;
+};
+
+function draw() {
+  const B = LABS.map(box), E = LABS.map((L, i) => edge(L, B[i])), bad = LABS.map(() => false);
+  const probs = [];
+  LABS.forEach((L, i) => {
+    const b = B[i];
+    if (b[0] < 0 || b[1] > P.panel_w || b[2] < 0 || b[3] > P.panel_h) {
+      probs.push(L.gene + " 패널 밖"); bad[i] = true; }
+    if (DOTS.some(d => d[0] > b[0]-PAD_DOT && d[0] < b[1]+PAD_DOT &&
+                       d[1] > b[2]-PAD_DOT && d[1] < b[3]+PAD_DOT &&
+                       !(Math.abs(d[0]-L.x) < 1e-6 && Math.abs(d[1]-L.y) < 1e-6))) {
+      probs.push(L.gene + " 가 지켜야 할 점을 가림"); bad[i] = true; }
+    for (let j = 0; j < i; j++) {
+      const c = B[j];
+      if (c[0] < b[1]+PAD_LAB && c[1] > b[0]-PAD_LAB && c[2] < b[3]+PAD_LAB && c[3] > b[2]-PAD_LAB) {
+        probs.push(L.gene + " ↔ " + LABS[j].gene + " 겹침"); bad[i] = bad[j] = true; }
+      if (cross([L.x, L.y], E[i], [LABS[j].x, LABS[j].y], E[j])) {
+        probs.push(L.gene + " 선 ↔ " + LABS[j].gene + " 선 교차"); bad[i] = bad[j] = true; }
+    }
+    LABS.forEach((M, j) => { if (i !== j && segRect([L.x, L.y], E[i], B[j])) {
+      probs.push(L.gene + " 선이 " + M.gene + " 텍스트를 지나감"); bad[i] = bad[j] = true; } });
+  });
+  const showLine = document.getElementById("showline").checked,
+        showChk = document.getElementById("showcheck").checked;
+  let s = "";
+  LABS.forEach((L, i) => {
+    const e = L.el;
+    e.style.left = (px(L.cx) - L.w * Z / 2) + "px"; e.style.top = (py(L.cy) - L.h * Z / 2) + "px";
+    e.className = "lab" + (L === sel ? " sel" : "") + (showChk && bad[i] ? " bad" : "");
+    if (showLine) {
+      const E1 = E[i], dist = Math.hypot(E1[0] - L.x, E1[1] - L.y);
+      if (dist > 0.6) s += '<line x1="' + px(L.x + (E1[0]-L.x)*0.4/dist) + '" y1="' + py(L.y + (E1[1]-L.y)*0.4/dist) +
+        '" x2="' + px(E1[0] - (E1[0]-L.x)*0.2/dist) + '" y2="' + py(E1[1] - (E1[1]-L.y)*0.2/dist) +
+        '" stroke="#4d4d4d" stroke-width="0.8"/>';
+    }
+  });
+  svg.innerHTML = s;
+  const st = document.getElementById("status");
+  st.className = probs.length ? "bad" : "good";
+  st.innerHTML = probs.length ? "위반 " + probs.length + "건<ul><li>" +
+                 [...new Set(probs)].join("</li><li>") + "</li></ul>" : "규칙 위반 없음";
+  document.getElementById("out").value = "Gene,dx,dy\n" + LABS.map(L =>
+    L.gene + "," + (L.cx - L.x).toFixed(2) + "," + (L.cy - L.y).toFixed(2)).join("\n");
+}
+document.getElementById("showline").onchange = draw;
+document.getElementById("showcheck").onchange = draw;
+window.SPEC = () => document.getElementById("out").value;   // read back from the outside
+draw();
+</script></body></html>

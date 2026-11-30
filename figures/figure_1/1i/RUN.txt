@@ -1,0 +1,20 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1i.png                                md5 a454916609ff59c653602650ea79d688
+#   vector/Vitro_NeuriteLength_WT_dFLOX_20x28mm.svg    md5 3c466849515f4644ee6c923bf37de1e7
+#   vector/Vitro_NeuriteLength_WT_dFLOX_20x28mm.pdf    md5 b4a58457a5f89951838ef68325e10634
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1i - Total neurite length, in vitro, WT vs dFLOX
+# verified 2026-10-23: _rebuild/svg/Vitro_NeuriteLength_WT_dFLOX_20x28mm.svg md5 3c466849515f4644ee6c923bf37de1e7 = vector/Vitro_NeuriteLength_WT_dFLOX_20x28mm.svg (byte for byte)
+# panel/ PNG is PowerPoint's re-encode of the same image, so its md5 cannot match any render; verified instead: _rebuild png pixel-identical to panel/ (max diff 0) and _rebuild svg md5 = vector/ svg.
+# morphology_scatter.R draws 1C, 1D, 1H and 1I in one run (common axis position), so it reads all four .prism files in ../data.
+
+cd "DATA_ROOT/panels/Figure 1/figure 1i/code"
+Rscript morphology_scatter.R
+
+# writes: ../_rebuild/png|svg|pdf/Vitro_NeuriteLength_WT_dFLOX_20x28mm.*  (this panel) + the other three morphology panels + ../_rebuild/vivo_morphology_stats.csv

@@ -1,0 +1,68 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6a.png                               md5 bdca4cbd11579110718c2baefd1bd30d
+#   vector/Fig6S_shuffle_BOX_21.7x35mm.svg             md5 53c9c7f6ac9be1bf7bdff71b9f6a2d64
+#   vector/Fig6S_shuffle_BOX_21.7x35mm.pdf             md5 cfd4a9c20611c3dd6bf69fb3c05e321d
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+# Figure S6A - dinucleotide-shuffle control, violin + box (replaced the CDF version on 2026-11-02)
+#
+# verified 2026-11-02 from this archive folder alone: reproduces panel/figure_s6a.png AND
+# vector/Fig6S_shuffle_BOX_21.7x30mm.svg byte for byte
+#   panel/figure_s6a.png                       md5 9dcac661cf1c5b7bce99186287c3308d
+#   vector/Fig6S_shuffle_BOX_21.7x30mm.svg     md5 6d3499a450d23c4bf33d1026cb0cedc6
+# The PDF does NOT come back byte-identical: 581 of 39,927 bytes differ, all inside the final
+# compressed object stream that carries the rsvg CreationDate. The drawing itself is identical.
+# stats/fig6_shuffle_cdf_stats.csv is unchanged by the re-run.
+
+SHOW=BOX Rscript fig6_shuffle_cdf.R
+
+# writes ../_rebuild/png|svg|pdf/Fig6S_shuffle_BOX_21.7x30mm and rewrites ../stats/fig6_shuffle_cdf_stats.csv
+# (the stats table covers definitions A, B and C; the panel shows B, the one the paper uses).
+#
+# What the panel is. Violin + box per group, drawn to the same recipe as the Figure 4 H-K box panels
+# (Figure_4_vM35/code/xyz_boxplots.R): plotting rectangle fixed at 12.8 x 15.5 mm, coord x 0.5-2.5,
+# UNTRIMMED violin of width 0.9, a 0.28-wide box inside it, 1-pt bright-green median (#00FF00),
+# whiskers 1.5 x IQR, no outlier symbols, 6-pt star over a plain bracket, x names at 45 deg, Arial 7 pt.
+# The script asserts the y window clears the violin at both ends, so a density shape can never be cut.
+# BOX_PANEL_W / BOX_PANEL_H / BOX_TITLE / BOX_RM override the four numbers; the defaults are the panel.
+# File size follows from the panel plus the measured furniture: 21.7 x 30.0 mm.
+#
+# Numbers printed by the run: n 742 matched / 78 MixT-down, median log2 O/E 0.000 vs +0.585,
+# Mann-Whitney p = 1.69e-4 (***). Unchanged from the CDF version - same data, same test.
+#
+# The retired CDF version (48 x 39 mm, with fit_width.py) is in ../_retired_CDF_2026-11-02/,
+# together with its own RUN_CDF.txt. SHOW=B still draws it from this same script.
+
+# ADOPTED SIZE CHANGED 2026-11-03 (user; changelog 09:53): Figure S6 row 1 is FIXED at 35 mm and the
+# panel height is never a variable. The recipe above renders 21.7 x 30 mm, which is what vector/ holds.
+# The adopted 35 mm render is this, and it is byte-identical to the approved one
+# (png md5 3780f96d7ea1bdfa54a7a994036765b0):
+SHOW=BOX BOX_PANEL_H=20.5 Rscript fig6_shuffle_cdf.R
+# BOX_PANEL_H is the box panel's plotting height in mm (default 15.5 -> 30 mm file; 20.5 -> 35 mm).
+# The statistics do not depend on the size. data/ holds the MixT-down 91 inputs as of 2026-11-03;
+# the 81 set is in _superseded_MTdown81_2026-11-03/.

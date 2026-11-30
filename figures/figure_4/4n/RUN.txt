@@ -1,0 +1,48 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4n.png                                md5 ffdaea0b6781c0fa278204e4af0c330d
+#   vector/hN_RG7834_qPCR_grid_1x3_44x30mm.svg         md5 df8d7e9ac629ee5d1cb1f018ff3a0028
+#   vector/hN_RG7834_qPCR_grid_1x3_44x30mm.pdf         md5 ec0d0a39ebf04eb38ddb1dcc3f6c0038
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6J — RT-qPCR of KCTD13, NCDN and PPP1R9B in human neurons, RG7834 vs DMSO (44 x 30 mm)
+# Changed 2026-10-29 (user): 51.5 x 27.67 -> 44 x 30 mm AND the legend moved from a strip above the gene
+#   names to below the panels. Both serve the row it sits in with the hESC CDF (54.2 x 30) and the
+#   loop-retention curve (46.9 x 30): 54.2 + 46.9 + 44 = 145.1 mm in a 154.6 mm deck width.
+#
+# MOVING THE LEGEND DOWN IS WHAT ALIGNED THE ROW (user's idea). LEG_ABOVE put the legend in its own
+#   3.5 mm strip above the gene names, which pushed the plotting area down: this panel's x axis sat
+#   26.47 mm from the top of the file while the other two in the row were at 20.46 and 21.06. With the
+#   legend below (the script's own default, LEG_POS=bottom) it is at 20.61 - the row is within 0.6 mm.
+#   The 3.5 mm also went back into the bars, so GRID_H is the full 30 and no longer 26.5.
+#   LEG_ABOVE, TOP_PAD and LEG_DX are therefore all gone from the command; LEG_DX only ever positioned
+#   the cut-out strip, so it means nothing now.
+# Reproduced 2026-10-29: panel/figure_6j.png and vector/ hold this render
+#   (png md5 ffdaea0b6781c0fa278204e4af0c330d, 1039 x 708 px). Text sizes and statistics are unchanged.
+# The renders this replaces (51.5 x 27.67 and the 41 x 30 step) are still in ../_rebuild/.
+#
+# THE WIDTH IS SET BY THE GENE NAMES, not by the bars or the axes. Clearance between *NCDN* and
+# *PPP1R9B* (the tighter pair): 2.96 / 1.99 mm at 44, 1.95 / 1.02 at 41, 0.68 at 40 - the bottom of the
+# house 0.4-0.7 mm rule - 0.47 at 39, and at 38 the two names touch and read as one word "NCDNPPP1R9B".
+# 41 mm passes the rule but the user read it as not separated; 44 is the width where they look apart.
+# Below 44 mm, shorten or stack the names first; do not just narrow the panel.
+
+TITLE_UP=1.3 X_TICKS=1 LEG_POS=bottom LEG_SP=1 Y_HALF=1 YNUM_FIRST=1 YT_FIRST=1 \
+ORDER=KCTD13,NCDN,PPP1R9B GRID_W=44 GRID_H=30 Rscript hn_qpcr_bars.R
+
+# then copy that render to ../panel/figure_6j.png and ../vector/ (done 2026-10-29).
+#
+# writes: ../_rebuild/png|svg|pdf/hN_RG7834_qPCR_grid_1x3_44x30mm
+#         (with LEG_ABOVE set, the height in the name was GRID_H + LEG_ABOVE + TOP_PAD; without it the
+#          name carries GRID_H itself)
+#         The script used to write the SVG to a tempfile and discard it, so vector/ could only hold a
+#         PDF; it now keeps the SVG too, which is what the archive README asks for (changed 2026-10-29).
+# reads:  ../data/qpcr_export.tsv
+#         (2026-10-23: the script read ../qpcr_export.tsv, where the file sat in the old working
+#          folder; it now reads it from the panel's own data/.)
+# LEG_DX only shifted the cut-out legend strip and does nothing once the legend is at the bottom.
+# The 51.5 x 27.67 and 41 x 30 renders this replaces are still in ../_rebuild/.

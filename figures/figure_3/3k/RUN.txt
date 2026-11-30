@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3k.png                                md5 a3576e68c606d7f1951fdfcbed202f76
+#   vector/SomaNeurite_package_Ddn-Kifc2-Ncdn-Clstn1_52x30mm.svg md5 a76b6ecdf2d1b5d6fd1f5a388b82a66f
+#   vector/SomaNeurite_package_Ddn-Kifc2-Ncdn-Clstn1_52x30mm.pdf md5 dcf1cdc40efddd4c708f0a66206c5db4
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3k - soma vs neurite RT-qPCR of Ddn, Kifc2, Ncdn and Clstn1 in ONE panel (52 x 30 mm)
+# NEW PANEL 2026-11-11, replacing the four 27 x 30 mm panels of old 3J-3M, which are kept in
+# ../_retired_v22_fourpanel_2026-11-11/. The numbers are the same; the script recomputes nothing.
+#
+# verified 2026-11-11 from this folder's own copies: the rebuild below reproduces the picture the
+#   deck prints (png md5 a3576e68c606d7f1951fdfcbed202f76), and stats/soma_neurite_package_stats.csv
+#   (4e09bf8f8e842f90531e79795ac0b0c6) and vector/...svg (a76b6ecdf2d1b5d6fd1f5a388b82a66f) byte for byte.
+#   The pdf differs in bytes only (creation timestamp).
+# Input: data/01_plot_data.json (3816fb0626e58ac6a6c1eee42889a896) - the CFX export as plotted:
+#   each fraction normalised to its own DMSO with Gapdh as reference, the exported error-bar
+#   endpoints, and the exported P of RG7834 versus DMSO within the fraction.
+#   data/04_original_user_tables.md is the user's own table of the same numbers.
+# Measurement owner: the WET session.
+
+mkdir _rebuild && cp code/soma_neurite_package.R _rebuild/
+cd _rebuild
+QPCR_JSON="../data/01_plot_data.json" OUTDIR="." Rscript soma_neurite_package.R 52 30
+
+# writes _rebuild/png|svg|pdf/SomaNeurite_package_Ddn-Kifc2-Ncdn-Clstn1_52x30mm.* and
+# soma_neurite_package_stats.csv

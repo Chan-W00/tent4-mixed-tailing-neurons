@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4m.png                                md5 06ac9c4e60c190e2998cd2c38e9f8671
+#   vector/GO_DRS_MTdown91_dotplot_71x55mm.svg         md5 822c000ec643eec2ba4c39178957c18c
+#   vector/GO_DRS_MTdown91_dotplot_71x55mm.pdf         md5 63f4eaa7ba90bb7107c0ad2a51421cbd
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4n - GO of the 91 MixT-down genes (71 x 55 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: terms identical in every value to the python-API route of the same day (same release e114_eg62_p19_9dc92ac8), svg byte-identical.
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4n/code"
+# 1. the query (network; output already in ../data)
+Rscript gprofiler_go.R ../data/MTdown_drsonly_91genes.txt ../data/GO_MTdown91_drsonly.csv "MixT-down 91 genes, DRS vM35 start20perc, DRS universe alone (2026-11-03 standard)"
+
+# 2. the panel
+GO_CSV=../data/GO_MTdown91_drsonly.csv TAG=MixT-down NAME=GO_DRS_MTdown91_dotplot FIG_W=71 FIG_H=55 Q_BREAKS=3,4,5 Rscript go_dotplot.R ../_rebuild
+#   Same g:Profiler release as the 81 run; the 81 list posted on 2026-11-03 reproduces the archived 81 result exactly.

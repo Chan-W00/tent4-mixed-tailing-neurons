@@ -1,0 +1,37 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6e.png                               md5 6dac3652465e06236dbbb7e179a49add
+#   vector/Fig6S_MPRA_cpm_sq_29.8x30mm.svg             md5 1188aaf7d4a36f303eee7b9154d836a6
+#   vector/Fig6S_MPRA_cpm_sq_29.8x30mm.pdf             md5 5bbf26df1d28dc9f14f19b6fd702f9ca
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure S6E — MPRA CPM distribution (library quality)
+#
+# This panel was S6D while Figure S6 had eight panels: v18_2026-10-27 holds it in folder s6d,
+# and header and folder agreed then. A panel was inserted and Figure S6 was re-lettered to A-I
+# on 2026-11-03 (old D->E); the folder was renamed to s6e and this header was not, until
+# 2026-11-08. Folder name is the authority, confirmed against the v21 legend.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_s6d.png AND
+# vector/..._44.3x29.6mm.svg byte for byte (png md5 1ad7512a91fd7573ce496b3b76e85e69,
+# svg md5 82115adc3122c5013afe2bdde1ee15ba).
+#
+# Three steps, from this code/ folder, in this order.
+
+# 1. the figure, 44.6 x 32.4 mm (the same run also writes Fig6S_MPRA_dmso_vs_rg_s6 — not this panel)
+S6FIT=1 LEG_IN=1 XT_SHORT=1 D_W=32.1 E_PANEL=12.4 E_GAP=1.2 Rscript fig6s_mpra_cpm_qc.R
+
+# 2. cut to 44.3 mm wide, ink 3.81 mm from the left edge (it lines up with S6F below it)
+python -X utf8 fit_width.py Fig6S_MPRA_cpm_distribution_s6_legin_xshort_44.6x32.4mm 44.3 _tD 3.81
+
+# 3. cut to the ink vertically, 0.5 mm of white above and below
+python -X utf8 crop_height.py _tD 0.5 Fig6S_MPRA_cpm_distribution_s6_colF_44.3x29.6mm
+
+# writes: ../_rebuild/png|svg|pdf/

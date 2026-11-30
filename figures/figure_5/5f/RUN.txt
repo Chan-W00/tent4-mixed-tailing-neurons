@@ -1,0 +1,26 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5f.png                                md5 3d262f71a8dfb6f2d0ddc534d0f2dc0d
+#   vector/Anchor_box_cofactor_81.5x45mm.svg           md5 29e7aa8c7a5fe899c31765547420dd33
+#   vector/Anchor_box_cofactor_81.5x45mm.pdf           md5 5ea83d174d13f0b85f46b4f4fe8c0f11
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 5e - Log2FC of the 11 dCKO-down targets after TENT4 loss of function or cofactor knockdown
+# verified 2026-10-23: reproduces panel/figure_5e.png byte for byte (md5 d0f54a76ca5295f1c808043679e5e966),
+#   vector/Anchor_box_cofactor_81.5x45mm.svg byte for byte (md5 ec449697665f7b7cd2a80380a9501f8a) and
+#   stats/anchor_box_cofactor_stats.csv byte for byte (md5 fb0482fcaea962850d497de3d949cf32).
+#   PDF differs in bytes only (rsvg creation timestamp).
+# Inputs are read from _external_inputs/Desktop/Figure_3_claude (cofactor_kd_heatmap_values.csv, rtqpcr_compiled.R)
+# and the Figure 3 source-layer workbook. anchor_box.R was changed on 2026-10-23 to write to OUTDIR (default
+# <panel>/_rebuild) instead of its input folder; verified that the run leaves 0 files changed in _external_inputs.
+# cofactor_kd_heatmap_values.csv itself is built by cofactor_kd_heatmap.R (PAL=house CANVAS_W=98.6); that step was
+# not re-run here - this RUN.txt starts from the values file.
+
+cd "<this panel folder>/code"       # .../Figure 5/figure 5e/code
+Rscript anchor_box.R                  # PANEL=cofactor and 81.5 x 45 mm are the defaults
+
+# writes: ../_rebuild/png|svg|pdf/Anchor_box_cofactor_81.5x45mm.*, ../_rebuild/anchor_box_cofactor_stats.csv

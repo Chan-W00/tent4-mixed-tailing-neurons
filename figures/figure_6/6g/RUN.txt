@@ -1,0 +1,65 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6g.png                                md5 8a0ab353541d6db95f1293a0738070a6
+#   vector/Fig6_MPRA_reporter_qPCR_77.6x30mm.svg       md5 dc2bd2cc2576feefea40a977ce033e22
+#   vector/Fig6_MPRA_reporter_qPCR_77.6x30mm.pdf       md5 bfc09004db42b676e36b389c1e05406c
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6G — reporter RT-qPCR, WT vs stem-loop mutant
+# CORRECTED 2026-11-04. Two things were wrong here.
+#  (1) The letter. This folder was `figure 6f` until 2026-11-04; the deck moved the
+#      MPRA-conservation panel into F on 2026-11-03 and this panel became G.
+#  (2) The recipe below was the SUPERSEDED 87 mm render. The deck's panel is 77.6 x 29.97 mm,
+#      md5 8a0ab353541d6db95f1293a0738070a6, and it needs a width argument of 77.6 AND
+#      CTRL_SPREAD=0.45 (0.2 is the 87 mm value; the Ctrl labels collide at 77.6 without it).
+#      Verified 2026-11-04: the command below reproduces the deck panel byte for byte.
+#  (3) The script writes its SVG to a TEMP FILE and only keeps it with KEEP_SVG=1, which is why
+#      this folder had the pdf but no svg. KEEP_SVG=1 is in the command now.
+# ISOLATION FIXED 2026-11-04 (Motif prediction session). The note that used to stand here said the
+# script honours neither OUT_BASE nor STATS_DIR and writes into ../png, ../pdf, ../svg and ../stats.
+# That was half right and is now obsolete. The archive copy already sent its FIGURES to
+# <panel>/_rebuild (OUTR, line 17, OUTDIR overrides) - it was the live working copy on the Desktop
+# that had no OUTDIR at all, which is the one that overwrote adopted files during a parameter sweep.
+# What this copy really did wrong was one line: the values table went straight to ../stats, back
+# into the panel folder. It now follows the figures to <panel>/_rebuild/stats, overridable with
+# STATS_DIR, and a leftover dir.create of ../png and ../pdf was removed. Original in
+# ../_superseded_live_writes_2026-11-04/code/. A re-run now writes NOTHING into this folder -
+# verified by md5 before and after.
+#
+# VERIFIED 2026-11-04: the command above, run from this folder with nothing else set, reproduces
+# the deck panel BYTE FOR BYTE - png 8a0ab353541d6db95f1293a0738070a6 (= panel/figure_6g.png) and
+# svg dc2bd2cc2576feefea40a977ce033e22 (= vector/Fig6_MPRA_reporter_qPCR_77.6x30mm.svg).
+#
+# stats/fig6_reporter_values.csv IS NOW THE 77.6 mm TABLE, md5 45d6a3970d741e9276925c1e01749e0c -
+# the one the command above produces. It replaced the 87 mm-era file (c82cf11f, 2026-10-23) on
+# 2026-11-04; that file is kept in ../_superseded_87mm_layout_2026-11-04/stats/ with its own README.
+# The two differ in EXACTLY ONE COLUMN, xc - the x position each bar is drawn at, which depends on
+# CTRL_SPREAD and GENE_GAP. The Ctrl slot moves 0.8 -> 0.55 in its two rows; every other xc is
+# unchanged, and Expression, Lower, Upper, P and the stars are identical to the digit in both.
+# NO STATISTIC DIFFERS and nothing in the legend moves - the old file was not wrong, it just
+# recorded the superseded layout, and a reader taking xc from it would get bar positions the
+# adopted panel does not use. This also closes a same-name-different-content pair: the Desktop
+# working copy's stats/fig6_reporter_values.csv is 45d6a397, the same content as this folder now.
+
+KEEP_SVG=1 GENE_GAP=0.25 CTRL_SPREAD=0.45 Rscript fig6_reporter.R 77.6
+
+# writes: ../png|pdf|svg/Fig6_MPRA_reporter_qPCR_77.6x30mm, ../stats/fig6_reporter_values.csv
+# reads:  ../data/reporter_qpcr_*.tsv — the CFX exports, one per reporter and allele.
+#         (2026-10-23: reporter_qpcr_empty_WPREpos/WPREneg were missing from the archive and
+#          have been copied in; without them the script stops.)
+#
+# --- superseded, kept as history ---
+# Figure 6F — reporter RT-qPCR, WT vs stem-loop mutant
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_6f.png byte for byte
+# (md5 7aca25fac155b1429946215e3bbf0dfe).
+
+# GENE_GAP=0.25 CTRL_SPREAD=0.2 Rscript fig6_reporter.R 87
+
+# writes: ../_rebuild/png|pdf/Fig6_MPRA_reporter_qPCR_87x30mm, ../stats/fig6_reporter_values.csv
+# reads:  ../data/reporter_qpcr_*.tsv — the CFX exports, one per reporter and allele.
+#         (2026-10-23: reporter_qpcr_empty_WPREpos/WPREneg were missing from the archive and
+#          have been copied in; without them the script stops.)

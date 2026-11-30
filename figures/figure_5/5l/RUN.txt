@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5l.png                                md5 b1f4cce6ea33ae8778d01a7e64b73ca7
+#   vector/DIV17_shRNA-ctrl_vs_shZcchc14_raster_4SD_31x28.3mm.svg md5 0aed2c1ce313926a514a55867f3e47c4
+#   vector/DIV17_shRNA-ctrl_vs_shZcchc14_raster_4SD_31x28.3mm.pdf md5 45bbc75dcf3d1896e93334596fd57d3e
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: reproduces panel/figure_5k.png byte for byte (md5 b1f4cce6ea33ae8778d01a7e64b73ca7); SVG equals vector/DIV17_shRNA-ctrl_vs_shZcchc14_raster_4SD_31x28.3mm.svg after removing the creation date and matplotlib's random ids
+# figure 5k - representative MEA raster, 4 x SD (quantification uses 6 x SD)
+
+cd "DATA_ROOT\panels\Figure 5\figure 5k\code"
+
+REM step 1 (optional, ~1 min, reads a 0.6-0.7 GB file): spikes -> per-well JSON. Same ticks/colours/trace as ../data
+REM (the current script adds a "rows" key the archived JSONs predate; both draw the same image).
+python spk_to_raster_json.py ..\_rebuild\json 180 0.01 "DATA_ROOT\source\Figure 2\MEA plate 133-1848\spike_files_DIV17\thr4_DIV17_000.spk" E3 shRNA-ctrl "DATA_ROOT\source\Figure 2\MEA plate 133-1848\spike_files_DIV17\thr4_DIV17_000.spk" F7 shZcchc14
+
+REM step 2: the figure
+set TRACE_FRAC=0.6& set LABEL_EVERY=2& set LABEL_PT=6
+python raster_pair.py ..\_rebuild\DIV17_shRNA-ctrl_vs_shZcchc14_raster_4SD_31x28.3mm 31 28.3 shRNA-ctrl ..\data\shRNA-ctrl.json sh*Zcchc14* ..\data\shZcchc14.json
+
+# writes: ../_rebuild/DIV17_shRNA-ctrl_vs_shZcchc14_raster_4SD_31x28.3mm.png|svg|pdf

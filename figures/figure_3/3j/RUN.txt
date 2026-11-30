@@ -1,0 +1,34 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3j.png                                md5 3478de06069409a9e8c2d8ddd3eb8c10
+#   vector/SomaNeurite_NS_Tagln_16x30mm.svg            md5 421db14c9eedb8c1ecb4a5d870ef88d1
+#   vector/SomaNeurite_NS_Tagln_16x30mm.pdf            md5 8c4a537e9fb3f24e6428eafb94c341dc
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3j - mechanical-fractionation QC: Tagln as neurite / soma, DMSO and RG7834 (16 x 30 mm)
+# NEW PANEL 2026-11-11. Figure 3's bottom row was recomposed: the four single-gene panels
+# (old 3J-3M) became one package panel (now 3K) and this QC panel joined the row as 3J.
+#
+# verified 2026-11-11 from this folder's own copies: the rebuild below reproduces the picture the
+#   deck prints (png md5 3478de06069409a9e8c2d8ddd3eb8c10), and stats/soma_neurite_tagln_ns_stats.csv
+#   (760e28abc8e822ef5ab91ece25e25cab) and vector/...svg (421db14c9eedb8c1ecb4a5d870ef88d1) byte for byte.
+#   The pdf differs in bytes only (creation timestamp).
+# Input: data/cq_tagln_full.txt (6217f33944912825c35f9be71bd69d88) - one plate of raw Cq for
+#   Tagln and Gapdh, technical duplicates averaged, 3 biological samples per fraction and
+#   treatment, unpaired.
+# Statistic: N/S = 2^-ddCt with ddCt = dCt(neurite) - dCt(soma); error bar 2^(log2 N/S +- SE);
+#   two-sided Welch t test on dCt, neurite versus soma. DMSO 2.66 (p 0.0027), RG7834 2.97
+#   (p 0.0026). This is a QC panel, so no DMSO versus RG7834 comparison is drawn.
+# Measurement owner: the WET session.
+
+mkdir _rebuild && mkdir _rebuild/soma_neurite_ct
+cp code/soma_neurite_tagln_ns.R _rebuild/
+cp data/cq_tagln_full.txt _rebuild/soma_neurite_ct/
+cd _rebuild
+Rscript soma_neurite_tagln_ns.R 16 30
+
+# writes _rebuild/png|svg|pdf/SomaNeurite_NS_Tagln_16x30mm.* and soma_neurite_tagln_ns_stats.csv

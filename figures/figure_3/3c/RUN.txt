@@ -1,0 +1,26 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3c.png                                md5 c3b0ead0243676131a816af716e7506d
+#   vector/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.svg md5 9aabc4f049febe81ac69105cf1bd25fe
+#   vector/  ships no PDF; if the recipe below produces none, that is the reason.
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3c — Cortex vs hippocampus Log2FC scatter (35 mm tall, house colours)
+# verified 2026-10-23: _rebuild/svg/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.svg is byte-identical to vector/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.svg (md5 e451fc2fde6223137a7a0798f86601e7);
+#   _rebuild/png/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.png is pixel-identical (RGBA) to panel/figure_3c.png (1158 x 826 px).
+#   No byte match for the PNG: the deck re-encoded the picture (panel md5 041f6550adf9775993340a54ee584b79 has no bKGD chunk and a different
+#   zlib stream; rebuild md5 54ae19e3459c97bb305b34f2ba5e4372). Steps 2-3 run inside ../_rebuild, on the files step 1 wrote there.
+
+cd "DATA_ROOT/panels/Figure 3/figure 3c/code"
+Rscript ctx_hip_scatter_40mm.R ../_rebuild 35
+cd ../_rebuild
+Rscript ../code/recolour_svg_house.R TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm
+Rscript ../code/svg_recolour_to_png.R TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm
+
+# writes: ../_rebuild/png|svg|pdf/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm.*  (original colours; the warning 'Egr2 closer than 1.5 mm to an axis' is expected)
+#         ../_rebuild/svg/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.svg  (house colours = vector/)
+#         ../_rebuild/png/TENT4_8-week_Cortex_vs_Hippocampus_log2FC_scatter_35mm_house.png  (= panel/figure_3c.png)

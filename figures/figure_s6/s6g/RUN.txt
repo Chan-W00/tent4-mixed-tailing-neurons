@@ -1,0 +1,247 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s6g.png                               md5 1b82291ce1a9d8921f0b3a662b58a81a
+#   vector/Fig6S_READ_tolerance_43.7x30mm.svg          md5 380db540b635cd2cd73e143f89c6f9aa
+#   vector/Fig6S_READ_tolerance_43.7x30mm.pdf          md5 0d5980ff721dcf1837027950fb660fdd
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+# ========================================================================================================
+# CURRENT 2026-11-05 - the ALIGNMENT criterion, counted over READABLE loci.
+# Everything below this block is the retired +-N nt window rule ("is there a human loop at a
+# similar distance from the stop codon?"). It is kept for the record only. Its tables are in
+# stats/_superseded_window_2026-11-05/ and its artwork in vector/_superseded_window_2026-11-05/ and panel/_superseded_window_2026-11-05/.
+#
+# THE CRITERION. A mouse 3' UTR CNGG(N) stem-loop counts as retained when
+#   (1) the two canonical 3' UTRs are aligned globally (Biopython PairwiseAligner, match +5,
+#       mismatch -4, gap -10/-0.5, anchored at the stop codon, 3' ends free, gap walk 10 nt) and
+#       the mouse offset is projected onto the human UTR. Distance from the stop codon plays NO
+#       part - that was the retired rule;
+#   (2) the locus is READABLE: region_id, the ungapped identity of the mouse 35-nt window against
+#       the human 35-nt window AT THE PROJECTED POSITION (in register by construction), is
+#       >= 51.4 % = 18 of 35 columns. That is the 99th percentile of 30,000 cross-gene window
+#       pairs (NULL_N, server 02_motif_ortholog_call.py:54; median 31.4 %, mean 32.2 %, SD 7.5 pp).
+#       Identity is discrete in 1/35 = 2.86 pp steps, so the realised false-positive rate at the
+#       cut is 1.32 %, not 1.00 %. Loci below the cut are "we cannot tell" and are NOT in the
+#       denominator - this is the change of 2026-11-05, and it SHRINKS the headline gap;
+#   (3) a human CNGG(N) stem-loop (Chan-Woo rule, HUMAN_A=1) lies within 25 nt of the projection,
+#       one-to-one, highest 35-nt identity.
+# The two EternaFold dot-brackets are never compared; folding is a pass/fail gate per species.
+# phastCons plays no part in the call - it is only the covariate / x axis.
+#
+# RECIPE. Step 0 runs on a Linux compute server (SERVER_ROOT/motif_ortholog)
+# and takes ~20 min; its one output, out/decompose_call.csv, is in ../data/, so steps 1-4 run here.
+
+# 0. the cross-species call
+python scripts/02_motif_ortholog_call.py          # alignment, the null, the 51.4 % cut
+python scripts/12_decompose_call.py               # -> out/decompose_call.csv  (copied to ../data/)
+
+# 1. the per-loop retention tables - readable loci only, one file per positional tolerance
+python -X utf8 build_read_retention.py ../stats
+#    verified 2026-11-05: the nine tables it writes are byte-identical to the ones these panels
+#    were drawn from. w100_humAREAD and w25_humAK are the same table (cut 51.4 %, tolerance 25 nt);
+#    w70/w80/w90_humAREAD vary the READABILITY cut, not the tolerance.
+
+# 2. the mixed model at each tolerance
+WINS=0,5,10,25 RSUF=_humAK GLMM_SUF=_agq10 SHOW=B Rscript fig6s_retention_window.R
+#    TRAP: this script errors AFTER writing retention_window_sensitivity_humAK_agq10.csv
+#    ("Join results in 16 rows"). That failure is in its own line-plot path, whose
+#    factor(window, c(50,100,200)) gives NA for the new x values. The sensitivity CSV the bar
+#    script reads is written before it and is correct. The line plot is not used.
+
+# 3. the bars. PATCHED 2026-11-05: on the readable-locus denominator the x axis is the POSITIONAL
+#    TOLERANCE, not a search window, so WLAB prints the bare number and the axis title carries the
+#    +-. The readability cut can no longer be the axis because it now defines the DENOMINATOR -
+#    raising it selects for conservation and lifts every group at once (at 90 %: MixT-down 92.9 vs
+#    Others 68.6 = 1.35x, axon n = 4).
+XLAB="Positional tolerance (±nt)" RSUF=_humAK_agq10 PANEL_W=32 PANEL_H=13.98 LEG_PT=6 \
+LEG_KEY=2.0 LEG_GAP=2.4 STAR_PT=4.0 LEG_JUST=left LEG_LOC=panel LEG_DX=-6 FIG_W=80 FIG_H=45 \
+Rscript fig6s_retention_window_bars.R
+#    STAR_PT is 4.0, not the 5.5 of the three-bar version: with four bar groups the group pitch is
+#    8 mm and 5.5 pt put the stars on the y axis. Measured at 600 dpi - 4.5 pt leaves 0.17 mm,
+#    4.0 pt leaves 0.51 mm. Every other switch is the recipe below, unchanged.
+
+# 4. to 43.7 x 30 mm (unchanged from the three-bar recipe; all three steps are needed)
+python -X utf8 ../code/fit_width.py Fig6S_retention_window_BARS_humAK_agq10_80x45mm 43.71 _t 0.3
+python -X utf8 ../code/crop_height.py _t 0.5 _g
+python -X utf8 ../code/pad_bottom.py _g 0.72 Fig6S_READ_tolerance_43.7x30mm
+#    -> 1033 x 709 px = 43.73 x 30.01 mm
+#
+# WHAT THE PANEL NOW PRINTS. x axis +-0 / 5 / 10 / 25 nt, denominator fixed at the 1,646 readable
+# loci. MixT-down 51.5 / 51.5 / 51.5 / 56.1 %, matched 19.4 / 19.7 / 20.4 / 22.7 %, axon
+# 11.5 / 11.5 / 13.1 / 13.1 %, Others 17.9 / 18.2 / 18.4 / 19.9 %; MT/Others 2.87 / 2.83 / 2.79 /
+# 2.81x; q 1.2e-4 to 1.6e-4, *** at every tolerance. The bars barely move because 273 of the 307
+# retained loops (89 %) sit exactly on the aligned position and only 34 are 4-25 nt away.
+# Reading identity IN REGISTER is what makes this axis non-circular: under the retired fused test
+# the identity was read at the chosen element, so a displaced partner was punished by the very
+# number that decided homology - all 34 of them fall under the cut that way.
+#
+# panel/figure_s6g.png md5 90a7497072 is byte-identical to the deck picture
+# (v20_TENT4_figure_2026-11-04.pptx, slide_index 22, shape_id 334, frame 43.73 x 30.01 mm) -
+# asserted by align_readable/code/refresh_archive.py on 2026-11-05.
+# NOTE on code/loop_retention_abc.py. It no longer writes the retention column for these panels -
+# build_read_retention.py does - but it is still the PROVENANCE OF THE FOUR GROUPS, and it is kept
+# for that. Its line 42 is where Others comes from:
+#     "Others": set(gv2.gene[gv2.group == "Others (non-dCKO-down)"]) - axon
+# i.e. the DRS universe minus MixT-down, minus dCKO-down, minus Axon (cleaned) - 4,955 genes, of which
+# 1,483 carry a 3' UTR CNGG(N) stem-loop and a human ortholog. The groups are NOT disjoint: the
+# matched control (840 genes) is 81 % inside Others (683 genes), so 440 of the 3,083 loop rows
+# carry two group labels. Each GLMM compares MixT-down against ONE control at a time, so no test
+# double-counts, but the bar chart's "Others" contains the matched set.
+# The frozen group table it produced is data/loops_group.tsv.
+
+# ========================================================================================================
+
+# SUPERSEDED 2026-10-31 - the md5 claims below belong to the PRE-FIX render.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_s6f.png   md5 a8a67ce379292a60e44163629e04a3ac
+#   vector/Fig6S_retention_window_defB_legtop_mc_ret_humA_agq10_44.3x34.6mm.svg   md5 2b709fdb41ba85ce34dc4648b1f2b784
+# The byte check for this render was done in the working tree (Desktop/Figure_6_claude),
+# not from this archive folder alone; re-verify here before relying on it.
+#
+# Figure S6G — stem-loop retention in the human ortholog against the search window (+-50/100/200 nt)
+#
+# This panel was S6F while Figure S6 had eight panels: v18_2026-10-27 holds it in folder s6f,
+# and header and folder agreed then. A panel was inserted and Figure S6 was re-lettered to A-I
+# on 2026-11-03 (old F->G); the folder was renamed to s6g and the header was not. Swept
+# 2026-11-08; lost the same day to the v20 restore, and reapplied here.
+#
+# A LETTER IS NOT AN IDENTIFIER IN THIS ARCHIVE. Bind a panel by its script name in code/,
+# never by its letter: on 2026-11-08 a sweep of all 20 Figure 6 / S6 folders found EIGHT
+# whose header letter was stale and three letters declared by two folders at once.
+# verified 2026-10-23 from this archive alone: reproduces panel/figure_s6f.png AND
+# vector/..._44.3x34.6mm.svg byte for byte (png md5 8209e37cca65465d1f61d779da87f42e,
+# svg md5 36efb817b9e3570fcdb90c8c159b85b1).
+#
+# Steps 2-4 reproduce the panel; step 1 only rebuilds the per-window tables that are already in
+# stats/, and takes a few minutes per window.
+
+# 1. (optional) the three windows, the Chaewon rule on the human side, adaptive quadrature
+for W in 50 100 200; do HUMAN_A=1 WINDOW=$W RSUF=_humA python loop_retention_abc.py; \
+  WINDOW=$W RSUF=_humA NAGQ=10 Rscript loop_retention_glmm.R; done
+
+# 2. the figure, 80 x 55 mm as R sizes it
+RSUF=_humA GLMM_SUF=_agq10 SHOW=B PANEL_W=32.1 FIG_W=80 FIG_H=55 LEG_BELOW=1 LEG_V2=1 LEG_1LINE=1 \
+LEG_FLOW=1 LEG_JUST=right LEG_DX=0.47 LEG_TOP=1 MATCH_CTRL=1 XLAB_F='Search window (±nt)' \
+YLAB_F=$'Retained in\nhuman (%)' Rscript fig6s_retention_window.R
+
+# 3. cut to 44.3 mm wide, ink 0.47 mm from the left edge
+python -X utf8 fit_width.py Fig6S_retention_window_defB_legbelow2_1line_flow_top_mc_humA_agq10_80x55mm \
+  44.3 _tmpF_agq10 0.47
+
+# 4. cut to the ink vertically, 0.5 mm of white above and below
+python -X utf8 crop_height.py _tmpF_agq10 0.5 Fig6S_retention_window_defB_legtop_mc_ret_humA_agq10_44.3x34.6mm
+
+# writes: ../_rebuild/png|svg|pdf/
+# reads:  ../stats/loop_retention_abc_loops_w{50,100,200}_humA.csv
+#         (2026-10-23: those three were missing from the archive and have been copied in.)
+# *_humA* and *_agq10* are the variants the paper reports, not the plain w50/w100/w200 files.
+
+# MixT-DOWN 91, 2026-11-03. data/ holds the MixT-down 91 inputs (group_membership.tsv,
+# group_membership_04.tsv, mouse_gc_len_expr_matched.tsv); the 81 set is in
+# _superseded_MTdown81_2026-11-03/. Every step above was re-run on 2026-11-03, all three windows.
+# fig6s_retention_window.R seeds the bootstrap once globally (set.seed(20261020)), so a change in the
+# SIZE of any group shifts the RNG stream and moves every group's CI, even where its point estimate
+# does not change. The run is deterministic: two runs here gave identical files.
+# The md5 claims higher up are the 81 render and do NOT match a 91 run.
+# data/mouse_len_expr_matched.tsv is still the 81 file: only reached through MATCHED_FILE.
+
+
+################################################################################
+# THE PANEL IN THE DECK IS THE BAR VERSION, NOT THE LINE VERSION ABOVE.
+# Added 2026-11-03 after Stat & code found that this folder could not rebuild it.
+################################################################################
+#
+# On 2026-11-03 the user changed S6G from the line graph to grouped BARS. Everything above this
+# block draws the LINE version (fig6s_retention_window.R) and is kept because the stats steps 1-2
+# are shared - the bar script draws no statistics of its own, it only reads the tables those steps
+# write. The bar panel is drawn by fig6s_retention_window_bars.R, which was MISSING from this
+# folder until 2026-11-03; without it the archive silently rebuilt the superseded line panel.
+#
+# SUFFIX WARNING. The working copy names these tables _91fix_agq10; this archive names the same
+# tables _humA_agq10. Verified 2026-11-03: the four files the bar script reads are byte-for-byte
+# identical content under the two names (retention_window_sensitivity and
+# loop_retention_glmm_w{50,100,200}). The archived script's RSUF default was changed from
+# _91fix_agq10 to _humA_agq10 for that reason, so this folder runs with no environment at all.
+# They are NOT two analyses. Do not add a second copy under the other name.
+#
+# AND THE TRAP THAT GOES WITH IT. The Desktop working copy ALSO has files named _humA_agq10, and
+# they are NOT these files - they are the RETIRED MixT-DOWN 81 tables. Verified 2026-11-03:
+#        file                          archive _humA   working _91fix  working _humA
+#        retention_window_sensitivity  47a624fa        47a624fa        ab138e9b
+#        loop_retention_glmm_w50       715455c8        715455c8        bee47d2c
+#        loop_retention_glmm_w100      6de97011        6de97011        534f5611
+#        loop_retention_glmm_w200      da91d28c        da91d28c        de5cad5a
+# The working _humA_agq10 reads `definition == "B"` MixT-down 31.5 / 43.5 / 59.8 % (q 6.11e-4 / 3.68e-4 / 4.95e-4),
+# the 81 numbers; this folder's same-named file reads 32.3 / 44.4 / 59.6 (q 7.45e-5 / 1.66e-5 /
+# 6.76e-5), the 91 numbers.
+# SO REFRESHING THIS FOLDER BY COPYING WORKING-COPY FILES ACROSS BY NAME WOULD SILENTLY REVERT THE
+# PANEL TO MixT-DOWN 81. Match on CONTENT, not filename: archive _humA_agq10 = working _91fix_agq10.
+#
+# RUN IT (from this code/ directory, after steps 1-2 above have written ../stats):
+#
+#   PANEL_W=32 PANEL_H=13.98 LEG_PT=6 LEG_KEY=2.0 LEG_GAP=2.4 STAR_PT=5.5 LEG_JUST=left \
+#   LEG_LOC=panel LEG_DX=-6 FIG_W=80 FIG_H=45 Rscript fig6s_retention_window_bars.R
+#
+#   cd ../_rebuild
+#   python -X utf8 ../code/fit_width.py  Fig6S_retention_window_BARS_humA_agq10_80x45mm 43.71 _t__gAx 0.3
+#   python -X utf8 ../code/crop_height.py _t__gAx 0.5 _gAx
+#   python -X utf8 ../code/pad_bottom.py  _gAx 0.72 Fig6S_retention_window_BARS_43.7x30mm
+#
+# VERIFIED 2026-11-03 (Motif prediction session): run exactly as above from this folder's own stats/
+# and code/, with no environment set, this reproduces the DECK PANEL byte for byte -
+#   png md5 502d4fae7a5ae2c326f9d52c6520d77d
+#   svg md5 00baac4a7e82826512dfd4abc375f85a
+# at 43.73 x 30.01 mm. Recipe supplied by the Cell Ver. Draft session, who rendered the deck file.
+#
+# THREE THINGS THAT WILL BITE IF CHANGED
+# 1. PANEL_H IS 13.98, NOT 14.7. 14.7 was the first attempt the same day; it produces a visibly
+#    similar panel with a slightly wider plotting area and a DIFFERENT file in every byte
+#    (643fdd18...). RECIPES_2026-11-02_row1.md carried that first attempt's md5 as the only md5 on
+#    the page until 2026-11-03, which is how it was mistaken for the deck panel - Draft has since
+#    marked that block SUPERSEDED. If you get 643fdd18, you used 14.7.
+# 2. pad_bottom.py 0.72 IS NOT OPTIONAL. Without it the file is 43.73 x 29.29 mm and the x axis does
+#    not land at 22.06 mm, so this panel stops lining up with S6H in the deck. The first-attempt
+#    block has no pad_bottom step at all.
+# 3. fit_width takes 43.71 here. Ink is 43.31 and the rule was "ink + 0.4". 43.73 is equivalent -
+#    both round to the same 1033 px at 600 dpi - but 43.70 gives 1032 px and a file that differs in
+#    every byte. 43.71 is what the deck render used; keep it.
+#
+# ALL3 must stay unset. ALL3=1 brackets all three controls instead of the matched control alone;
+# all nine comparisons are significant, but it needs 55.7 mm and 4-pt stars, and the user chose the
+# single bracket (2026-11-03).
+#
+# PORTABILITY: pad_bottom.py writes the PDF by shelling out to a bare `Rscript`, so it needs R on
+# PATH. Where R is installed but not on PATH (as here) the png and svg are still written correctly
+# and only the pdf step raises FileNotFoundError; finish it with
+#   Rscript -e "rsvg::rsvg_pdf('../_rebuild/svg/<name>.svg','../_rebuild/pdf/<name>.pdf')"
+#
+# Also still Cell Draft's layer: panel/figure_s6f.png is a8a67ce379292a60e44163629e04a3ac, the OLD
+# pre-91 LINE render, and its name carries the pre-2026-11-03 letter. Stale on both counts; it is
+# item 5 in _tools/OPEN_ISSUES_2026-11-02.md and goes with the builder run after the deck swap.

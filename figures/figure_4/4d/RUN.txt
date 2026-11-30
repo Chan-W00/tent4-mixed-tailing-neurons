@@ -1,0 +1,27 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4d.png                                md5 3d08c83ed4c576ad63d68d0ef70f15d8
+#   vector/FigS4_ActD_2x3_Ddn-Ncdn-Kifc2-Ppp1r9b-Tbp_bottomleft_namein_44.7x35mm.svg md5 b2d8c8dbb018c146fc29ce86bbe7bd33
+#   vector/FigS4_ActD_2x3_Ddn-Ncdn-Kifc2-Ppp1r9b-Tbp_bottomleft_namein_44.7x35mm.pdf md5 e3622760830e1d9a5792fe3357c79ae6
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s4a - ActD decay, Cre- vs Cre+ neurons, 2 x 3 panels, 54.2 x 40 mm
+# verified 2026-10-23: reproduces panel/figure_s4a.png byte for byte (md5 36e509103d0d87c4538bad4e63642059);
+# stats/FigS4_ActD_decay_stats.csv and stats/FigS4A_ActD_points_mean_sd.csv byte-identical.
+# The script keeps its SVG only as a temp file.
+
+cd "DATA_ROOT/panels/Figure S4/figure s4a/code"
+ROW=Ddn,Ncdn,Kifc2,Ppp1r9b,Tbp NCOL=3 SQUARE=1 FIG_H=40 TITLE_IN=1 Rscript actd_panel_row.R
+Rscript FigS4A_points_mean_sd.R
+
+# writes: ../_rebuild/png|pdf/FigS4_ActD_2x3_Ddn-Ncdn-Kifc2-Ppp1r9b-Tbp_bottomleft_namein_54.2x40mm.*
+#         ../_rebuild/FigS4_ActD_decay_stats.csv, ../_rebuild/FigS4A_ActD_points_mean_sd.csv
+#         input: _external_inputs/Desktop/ActD_example.prism (= data/ActD_example.prism)
+
+# ---- v22, 2026-11-09 ----
+# v22 (2026-11-09): 44.7 x 35 mm with square panels, and Y_STEP=1 so the y axis carries 0/1/2. At 30.7 mm the gene names ran into the y tick labels and the x labels 8 and 12 touched.
+# ROW=Ddn,Ncdn,Kifc2,Ppp1r9b,Tbp NCOL=3 SQUARE=1 FIG_H=35 Y_STEP=1 TITLE_IN=1 Rscript actd_panel_row.R

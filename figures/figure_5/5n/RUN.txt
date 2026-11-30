@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5n.png                                md5 4608f4fdb36293d110c58220e9261f72
+#   vector/MEA_Z14KD_ADJ_NBF_pkgstyle_37x32.7mm.svg    md5 8507f3815ab1342e6f260037b8cf16e6
+#   vector/MEA_Z14KD_ADJ_NBF_pkgstyle_37x32.7mm.pdf    md5 bf4ffb8c31bf84c09e060dea7ccd2070
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# verified 2026-10-23: reproduces panel/figure_5m.png byte for byte (md5 4608f4fdb36293d110c58220e9261f72); step 1 rebuilds BN_AE75_adjusted_values.csv, BN_AE75_lmm.csv and BN_AE75_wells.txt byte for byte; the SVG equals vector/MEA_Z14KD_ADJ_NBF_pkgstyle_37x32.7mm.svg after removing the creation date and matplotlib's random ids
+# figure 5m - baseline-adjusted MEA panel (shRNA set). Step 1 rebuilds the analysis package from the AxIS CSVs (optional:
+# its outputs are already in _external_inputs and step 2 reads those by default); step 2 draws the panel.
+
+REM ---- step 1 (~8 min): analysis package in ..\_rebuild\package (never in _external_inputs)
+cd "DATA_ROOT\panels\Figure 5\figure 5m"
+mkdir _rebuild\package\source
+for %d in (DIV9( DIV11 DIV13 DIV15 DIV17) do copy "DATA_ROOT\source\Figure 2\MEA plate 133-1848\AxIS_statistics_compiler_csv\mPN_%d*.csv" _rebuild\package\source\
+xcopy /E /I code\package_code _rebuild\package\code
+set TD_DIV=9& set AE_MIN_FRAC=0.75& set AE_PRIMARY=baseline
+REM TD_DIV=9 is required: run_all.py defaults to 11 (the RG7834 baseline) and would shift every day label by 2
+python _rebuild\package\code\run_all.py
+
+REM ---- step 2: the panel (no size post-processing: the script writes the deck size, 37 x 32.7 mm, directly)
+set OUT_DIR=DATA_ROOT\panels\Figure 5\figure 5m\_rebuild\panels& set Z14_DIR=DATA_ROOT\panels\Figure 5\figure 5m\_rebuild\package
+python code\adj_pkgstyle_panels.py
+REM (leave Z14_DIR unset to read the archived package outputs in _external_inputs instead)
+
+# writes: ../_rebuild/panels/png|svg|pdf/MEA_Z14KD_ADJ_NBF_pkgstyle_37x32.7mm.*   (the script draws all six MEA panels in one run)
+REM (commands are for an interactive cmd.exe window)

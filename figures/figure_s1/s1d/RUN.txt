@@ -1,0 +1,28 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1d.png                               md5 d4b141906dab3b94ba88ee0d68c5cc21
+#   vector/FigS1_sublethality_donuts_42x30mm.svg       md5 8e5259c6b0e340b7840723ef13d16c9f
+#   vector/FigS1_sublethality_donuts_42x30mm.pdf       md5 6e016da2f83e86061016e0a0f9eb31ae
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1d - genotype donuts of the two crosses (Prism tables, chi-square against Mendel)
+# NOT byte-identical (checked 2026-10-23): with R 4.5.2 / ggplot2 4.0.1 the legend band is drawn 0.72 pt (0.25 mm)
+#   lower than in the deck render of 2026-09-23. Everything else is identical: in the SVG only the 14 legend
+#   elements (4 key squares, 10 text items) move, by exactly +0.72 in y; every pie, label, percentage, caption and
+#   p value is the same element for element. The deck image equals Desktop/Prism_claude/png/
+#   FigS1_sublethality_donuts_42x30mm.png (2026-09-23) pixel for pixel; vector/ holds that run's SVG/PDF.
+#   Cause: the renderer version (the 09-23 render predates the current ggplot2); OUTER_MM 0.30-0.35 does not
+#   restore it. Same numbers: stats/sublethality_stats.csv is unchanged by the re-run.
+
+cd "<this panel folder>"            # .../Figure S1/figure s1d
+rm -rf _rebuild && mkdir _rebuild
+cp data/*.prism code/sublethality_donut.R _rebuild/
+cd _rebuild
+# Rscript = Rscript
+Rscript sublethality_donut.R 42 30    # all other settings at their defaults (geometry frozen: X_MAX 2.60, Y_HALF 1.666)
+
+# writes: _rebuild/png|svg|pdf/FigS1_sublethality_donuts_42x30mm.*, _rebuild/sublethality_stats.csv

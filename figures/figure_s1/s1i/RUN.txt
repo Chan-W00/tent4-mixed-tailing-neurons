@@ -1,0 +1,48 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1i_01.png                            md5 6d7a488fede0ae196296f6b2dbe57f72
+#   panel/figure_s1i_02.png                            md5 464d4d44678f93168a55978588c097e1
+#   panel/figure_s1i_03.png                            md5 b44ef4890ad55d90857db2de00f460c1
+#   panel/figure_s1i_04.png                            md5 a179048fa74caeddb2274cba5f04f0ea
+#   panel/figure_s1i_05.png                            md5 dde873b65980edd3743efd555c273e55
+#   panel/figure_s1i_06.png                            md5 d1d22b76883a030727defa12695ffcb4
+#   panel/figure_s1i_07.png                            md5 6696fd7c94db1d21ec8e35afb6807988
+#   panel/figure_s1i_08.png                            md5 2a4d130a244aa944e7ddb6cc1b6de8f5
+#   panel/figure_s1i_09.png                            md5 17bf9873d9dc8bafc218b5f5d6f5060c
+#   panel/figure_s1i_10.png                            md5 8524a4534d7e2629f003322e4d944014
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1i - P5 cortex columns (Merged, Hoechst, TBR1, CTIP2, SATB2), WT_M2_S2_R1 vs KO_M2_S1_R1
+# verified 2026-10-23: the 10 rebuilt display OME-TIFFs are pixel-identical to data/*_display_*.ome.tif, and each,
+#   re-encoded as JPEG quality 90, is pixel-identical to its deck strip panel/figure_s1i_01..10.png
+#   (01 dCKO SATB2, 02 WT TBR1, 03 WT CTIP2, 04 WT Merged, 05 dCKO Merged, 06 WT Hoechst, 07 dCKO Hoechst,
+#   08 dCKO CTIP2, 09 dCKO TBR1, 10 WT SATB2). Also reproduced byte for byte: qc/columns_auto.json, qc/edge_stability.json,
+#   panels/cortex_layer_images_display_ranges.json and cortex_layer_images_geometry.json (vs the Desktop archive copies).
+#   Not byte-identical by md5: OME-TIFFs carry a UUID, and the strip -> JPEG q90 -> PNG step happened in PowerPoint
+#   when the strips were placed in the deck.
+# Steps run: 01 MIP of all 34 nd2, 02 shading profile, 03 depth axis / column per field (~10 min), 04 edge stability,
+#   18 display ranges (display "C") + image panel, 24 rigid crops -> OME-TIFF.
+# Cached intermediate (data/): representative_crops_um.json = the pair the user picked from 23_search_outside_band.py
+#   (rank 3); 23 needs the Cellpose segmentation tables (05-08) and was not re-run.
+# Archive-only rebuild, verified 2026-10-23: raw nd2 read from _external_inputs/F/[2026.09.15]_TENT4_Cortical layer formation
+#   (34 files; layerlib.RAW default, env LAYER_RAW not set). An earlier run the same day read the F: originals directly;
+#   both runs give the same results.
+
+cd "<this code folder>"
+mkdir -p ../_rebuild/tables
+cp ../data/representative_crops_um.json ../_rebuild/tables/
+python 01_cache_mip.py
+python 02_vignette.py
+python 03_find_columns.py
+python 04_edge_stability.py
+python 18_panel_images_um.py
+python 24_export_ome.py
+python verify_strips_q90.py ../_rebuild/representative/ome
+
+# raw input: layerlib.RAW = _external_inputs/F/[2026.09.15]_TENT4_Cortical layer formation (env LAYER_RAW overrides)
+# writes (layerlib.ROOT, default ../_rebuild; env LAYER_OUT overrides): ../_rebuild/cache, ../_rebuild/qc,
+#   ../_rebuild/panels/{png,svg,pdf}/cortex_layer_images.* (+ display ranges, geometry), ../_rebuild/representative/ome/*.ome.tif

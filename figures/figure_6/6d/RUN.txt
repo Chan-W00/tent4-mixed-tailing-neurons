@@ -1,0 +1,150 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6d.png                                md5 1eac93cd8732541f5f95da614db6fe80
+#   vector/Fig6_MPRA_motif_CDF_42x30mm.svg             md5 5e62018ea882af6a3b5e927736a33bc1
+#   vector/Fig6_MPRA_motif_CDF_42x30mm.pdf             md5 153d1c671cb5252f08ef53aa03cfa5cd
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6E — MPRA reporter activity of fragments carrying a CNGG(N) stem-loop
+# NEW PANEL in v19 (2026-10-31). In v18 this letter was the Ddn / Git1 stem-loop pair, which the
+# deck no longer carries; the retired folder is in ../../_retired_v18_letters_2026-10-31/.
+
+# =====================================================================================
+# mpra_panel_data.py WAS REPLACED ON 2026-11-08, AND THE REASON IS THE DEFECT WORTH REMEMBERING.
+# This folder carried an OLDER GENERATION of a script that also exists in figure 6f/. One filename,
+# two scripts. The divergence was a PARAMETER: the conservation cut.
+#   this folder, before:  PC_CUT = 0.5          hardcoded, no environment read
+#   figure 6f/, and now:  PC_CUT = float(os.environ.get("PC_CUT", "0.7"))
+# The old copy's own comment called 0.5 "THE HOUSE ONE"; the house cut moved 0.5 -> 0.7 on
+# 2026-10-31. Nothing in the deck was ever wrong - see the proof below - but this folder could
+# silently emit a 0.5 conservation flag, and nothing warned anyone, because THIS RECIPE NAMED NO
+# CUT AT ALL. That is why the usual guard missed it: the rule written after the Figure S6I repair
+# is "grep the script for every switch its recipe names, and check the recipe against the adopted
+# file's own name and md5" - and here the recipe named no switch and the adopted artwork prints no
+# cut, so that rule finds nothing. What exposed it was DIFFING TWO COPIES OF ONE FILENAME ACROSS
+# SIBLING PANEL FOLDERS. The Cell Ver. Draft session then ran that comparison over all of v20: 81
+# filenames appear in more than one panel folder, 12 have copies that disagree, and after
+# restricting the comparison to numeric parameters this PC_CUT was the ONLY parameter
+# disagreement in the whole archive. Ruling: one filename means one script.
+#
+# PROVED BEFORE THE SWAP, from this folder's own data, nothing else set:
+#   - ../data/mpra_motif_panel_2026-10-28.csv, the panel's input, rebuilds BYTE-IDENTICALLY
+#     (md5 81d94b98...). It has to: its columns are oligo,gene,log2FC,fragment_GC,group and
+#     `group` is not derived from PC_CUT. So the ADOPTED 6E PANEL CANNOT MOVE - panel/figure_6e.png
+#     1eac93cd8732541f5f95da614db6fe80 and vector/...svg 5e62018ea882af6a3b5e927736a33bc1 stand.
+#   - the run reprinted this panel's documented statistics unchanged: Loop+ vs Matched p = 0.006909,
+#     vs Other p = 0.03901, groups 181 / 196 / 552.
+#   - the new copy's mpra_motif_loops_2026-10-28.csv came out BYTE-IDENTICAL to the file figure 6f/
+#     actually ships, so this folder now reproduces 6F's adopted input exactly.
+#
+# ONE FILE IN ../data/ WAS REGENERATED WITH THE SWAP, and this is the whole reason the swap
+# happened at all: THIS FOLDER MUST REBUILD ITSELF. A data file that the folder's own code no
+# longer produces is the trap the archive exists to prevent - a stranger re-runs it, gets a
+# different file, and has nothing here telling them which one is right.
+#   ../data/mpra_motif_pairs_2026-10-28.csv
+#     0.5 era  md5 bc4828caf666264eefb6f6db57922fff, now in
+#              ../_superseded_PC_CUT_0.5_2026-11-08/data/ beside the script that wrote it
+#     now      md5 b7290545ff982fb812a97ce3f7f4f32f, the 0.7 rebuild produced by the code in this folder
+#   The two differ in EXACTLY 3 CELLS, all in loop_conserved, all gene Neurl1a, loop 145: 0.5 era 1,
+#   now 0. Neurl1a 145 has cnggn_pc 0.5310 (recorded independently in
+#   ../stats/mpra_motif_loopsB_2026-10-28.csv), above 0.5 and below 0.7, so it is the only loop in
+#   this set the cut change can flip. Re-measured at the moment of the swap, not carried over from
+#   an earlier run. NOTHING READS THIS FILE - written by mpra_panel_data.py, read by no script in
+#   this folder, no stat and no panel - so there was no scientific cost either way; what was at
+#   stake was only whether the folder reproduces itself. PC_CUT=0.5 reproduces the superseded file.
+#
+# PC_CUT STAYS OVERRIDABLE: PC_CUT=0.5 reproduces the pre-2026-10-31 split, including those 3 cells.
+# The pre-swap script is kept, not deleted: ../_superseded_PC_CUT_0.5_2026-11-08/code/
+#   before 5321b9c50a5c89a40f6b2f4be849853f  ->  after 941f8e65c48a0c921d28af5461e1347c
+#   (the after md5 is byte-identical to figure 6f/code/mpra_panel_data.py, which is the point)
+# Also corrected 2026-11-08, comment text only, no number printed anywhere depends on it: the GC of
+# the motif-positive fragments read 0.571 and is 0.569 (re-derived: mean 0.569072, n 181). It was
+# wrong in two places - mpra_panel_data.py, fixed by the swap itself, and the docstring of
+# mpra_motif_gc_2026-10-28.py, fixed by hand with a note on what was and was not re-derived.
+# =====================================================================================
+
+python -X utf8 mpra_panel_data.py
+PANEL_W=33 LEG_IN=1 LEG_RIGHT=0 Rscript mpra_motif_cdf.R 42 30
+
+# writes: ../_rebuild/png|svg|pdf/Fig6_MPRA_motif_CDF_42x30mm,
+#         ../_rebuild/data/mpra_motif_{panel,pairs,loops,validated}_2026-10-28.csv
+# reads:  Table_S5_MPRA_library_and_activity.xlsx from the submission folder, plus
+#         ../data/loops_all_mouse.csv, ../data/gene_metrics.tsv,
+#         ../data/sites_3utr_for_screen.csv and ../data/fragfold/mpra_extra_loops.csv
+#
+# PATHS FIXED 2026-11-04 (Motif prediction session). THIS WAS A LIVE HAZARD, not a nuisance: all
+# four scripts carried absolute paths into the Desktop WORKING COPY - D in mpra_panel_data.py,
+# mpra_motif_gc_2026-10-28.py and mpra_motif_test_2026-10-28.py, HERE in mpra_motif_cdf.R. The two
+# in the recipe above WROTE through them, so following this file top to bottom overwrote four data
+# CSVs and a png/svg in the working copy and never read this folder's own data/. The old note here
+# said "repoint D and HERE before running them here" - but the recipe above it did not, so anyone
+# reading in order hit the hazard. Now: inputs default to ../data (DATA_DIR, DATA_ROOT for the R
+# script), outputs to ../_rebuild (OUT_BASE). Originals in
+# ../_superseded_hardcoded_paths_2026-11-04/code/. VERIFIED: a full re-run now leaves the working
+# copy byte-for-byte untouched, and regenerates ../data/mpra_motif_{pairs,panel}_2026-10-28.csv
+# byte-identically to the copies archived here.
+# ../data/sites_3utr_for_screen.csv was also ADDED - the scripts read it and this folder did not
+# have it (md5 3b1c70f6812062927eefd0d7dbc767f8, identical in the 81 and 91 input sets).
+#
+# stats/mpra_motif_tests_2026-10-28.txt IS CAPTURED STDOUT from code/mpra_motif_test_2026-10-28.py,
+# which is NOT part of the recipe above and which the panel does not depend on. To regenerate it:
+#   python -X utf8 mpra_motif_test_2026-10-28.py > ../_rebuild/stats/mpra_motif_tests_2026-10-28.txt
+# RULE NAME CHANGED 2026-11-04: two print lines said "rule-B loop(s)" and now say "Chan-Woo-rule
+# loop(s)", under the user's 2026-10-30 ban on rule A / B / C as names. Regenerated so the archived
+# output agrees with the code again. Superseded 404870ba0d17f0798fd18ab4d5b0ea4c, current
+# 7556c6709cb0c538925e0fa8776447a4, old file in ../_superseded_rulename_2026-11-04/stats/ with a README.
+# NO NUMBER MOVED: diff reports exactly those two lines; 46 genes, 28, rho +0.005 and p = 0.971 are
+# unchanged.
+#
+# WHY THIS SIZE AND THIS LAYOUT (user, 2026-11-03): the user asked whether the 6E legend could go
+# INSIDE the panel and the width be cut. That request is what produced this 42 mm render from the
+# 62.5 mm one - LEG_IN puts the key in the empty top-left of the CDF so the file loses the whole
+# legend column, and the width comes down with it. The switches below are that decision; keep the
+# reason next to them, because switches without it cost two sessions an hour of archaeology.
+#
+# THE OLD RECIPE HERE WAS SUPERSEDED ON TWO COUNTS. It said "Rscript mpra_motif_cdf.R 62.5 30":
+#   - the deck's panel is Fig6_MPRA_motif_CDF_42x30mm (vector/ was replaced with it 2026-11-04);
+#   - it had none of the layout switches, so even at 42 it drew the old right-hand-legend layout.
+# Measured from the adopted svg: canvas 119.06 x 85.04 pt (42 x 30 mm), plotting area
+# 93.54 x 60.38 pt = 33.0 x 21.3 mm, hence width argument 42 with PANEL_W=33 (PANEL_H stays at its
+# 21.3 default). LEG_RIGHT=0 and LEG_IN=1 give the inside legend.
+#
+# THE SCRIPT ITSELF WAS TOO OLD TO OBEY THE RECIPE - this is the defect worth remembering.
+# The archived mpra_motif_cdf.R predated 2026-11-03 and had NO LEG_IN at all (grep: zero hits). It
+# did not fail, warn, or draw anything odd - it ACCEPTED LEG_IN=1 and silently ignored it, so the
+# render came out 19.69 pt (6.95 mm) off in panel position with everything else identical, which
+# reads as a geometry puzzle rather than a stale script. Exactly the Figure S6B failure. The script
+# was REFRESHED from the working copy on 2026-11-04 and re-pointed for the archive (HERE -> the
+# panel folder via DATA_ROOT, renders -> <panel>/_rebuild via OUT_BASE); nothing else was changed.
+# The previous archive build is kept at
+# ../_superseded_hardcoded_paths_2026-11-04/code/mpra_motif_cdf.pre_LEG_IN_refresh_2026-11-04.R.
+# IF A REBUILD COMES OUT 19.69 pt OFF, THE SCRIPT IS THE OLD ONE - check for LEG_IN before anything
+# else; no environment variable can move that panel.
+#
+# VERIFIED 2026-11-04 (Motif prediction session): the command above, run from this folder with
+# nothing else set, reproduces the adopted panel BYTE FOR BYTE -
+#   svg md5 5e62018ea882af6a3b5e927736a33bc1  (= vector/Fig6_MPRA_motif_CDF_42x30mm.svg)
+#   png md5 1eac93cd8732541f5f95da614db6fe80  (= panel/figure_6e.png)
+# Deterministic: two runs gave identical files. The env was supplied by the Cell Ver. Draft session
+# from their 2026-11-03 transcript and verified here rather than taken on trust.
+#
+# The loop set includes the fragment-fold loops adopted 2026-10-31 (see data/fragfold/README.md):
+# MPRA_FRAGFOLD=0 in the environment restores the annotation-only set.
+#
+# As drawn: Loop+ 181 fragments, matched 196, the rest of the library 552.
+#   two-sided Mann-Whitney, vs matched p = 0.006909, vs the rest of the library p = 0.03901
+#   median Log2FC: Loop+ -0.001, matched +0.177, rest +0.085
+# The p values are computed from the panel's own data at draw time, not hardcoded.
+
+# 2026-11-18 (Cell Ver. Draft): a note was PREPENDED to mpra_panel_data.py marking the retired
+# "every stem-loop-free fragment of the same gene" comment block as a proposal that was never
+# adopted, because reading it would put the wrong comparator into the STAR Methods. No executable
+# line changed. The adopted comparator is the default MATCH=gc3; settled 2026-11-16, MATCH=gc3
+# reproduces data/mpra_motif_loops_2026-10-28.csv 52/52 and MATCH=plain 0/52. The corrected
+# comments live in ../../figure 6e/code/mpra_panel_data.py, which is the copy to read.
+#   mpra_panel_data.py  941f8e65c48a0c921d28af5461e1347c -> see the file; pre-note copy kept as
+#   mpra_panel_data.py.bak_before_retired_comparator_note_2026-11-18

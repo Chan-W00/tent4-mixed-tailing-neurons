@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_3d.png                                md5 5eee2f4d929bcaaa36b6a59a13dcff94
+#   vector/TENT4_8week_Cortex_vs_Hippocampus_RRHO2_35mm.svg md5 a27f3fb359dca98b1f1d77d6c7b20cfc
+#   vector/TENT4_8week_Cortex_vs_Hippocampus_RRHO2_35mm.pdf md5 2a0a8d70b5085506ab6308a2fe87c366
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 3d — RRHO2, cortex vs hippocampus (35 x 35 mm, house rank-bar colours)
+# verified 2026-10-23: reproduces panel/figure_3d.png byte for byte (md5 86d2b6f49e8e4c31c3affe86e91d195b);
+#   svg byte-identical to vector/TENT4_8week_Cortex_vs_Hippocampus_RRHO2_35mm.svg (md5 70cb9e02928572b0af99a3869d7ff277).
+#   The PDF differs in bytes only (cairo_pdf writes the creation date). The RRHO2 object is read from the cache
+#   _external_inputs/Desktop/RRHO2_claude/cache/TENT4_8week_Cortex_vs_Hippocampus_RRHO2_half_size_refined.rds,
+#   md5 d934784da53bb793938c8c92fb70558c = data/ copy; RRHO2 itself is not re-run.
+
+cd "DATA_ROOT/panels/Figure 3/figure 3d/code"
+PAL=house FIG_SIZE=35 LOG_CAP=1 Rscript rrho2_40mm.R 1
+
+# writes: ../_rebuild/figures_35mm_house/png|svg|pdf/TENT4_8week_Cortex_vs_Hippocampus_RRHO2_35mm.*

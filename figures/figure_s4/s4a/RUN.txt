@@ -1,0 +1,23 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4a.png                               md5 c1bd8a99b89499c1925f4a525ebf6df9
+#   vector/Fig4B_HalfLife_WT_dCKOdown_vs_Others_24x35mm.svg md5 b8568f59d8500dfc09160305ce67febb
+#   vector/Fig4B_HalfLife_WT_dCKOdown_vs_Others_24x35mm.pdf md5 d9756046b50763372d6f7b1e53985214
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4c — Half-life in Cre- neurons, dCKO-down (357) vs others (13,542), ActD chase (24 x 35 mm)
+# verified 2026-10-23: svg byte-identical to vector/Fig4B_HalfLife_WT_dCKOdown_vs_Others_24x35mm.svg (md5 c6e3017abdf374938c4f7b53fce58fc8);
+#   png pixel-identical to panel/figure_4c.png (566 x 826) and byte-identical to the original render (md5 e9f978e3ab30ad761209d097ff5714cb);
+#   panel/figure_4c.png itself differs in bytes only because the deck export re-encodes the PNG (same pixels).
+#   stats/half_life_wt_stats.csv byte-identical (md5 290a8481a774cff43772e5914c78fda0). PDF differs in bytes only (rsvg writes the creation date).
+# Inputs: _external_inputs/Desktop/TENT4_raw_data_claude/Figure_4_final_2026-09-21/raw/DRS_scatter_2026-09-19/data (ActD xlsx, 8-week cortex/hippocampus DESeq2 csv).
+
+cd "DATA_ROOT/panels/Figure 4/figure 4c/code"
+FIG4_OUT=../_rebuild Rscript half_life_wt.R
+
+# writes: ../_rebuild/png|svg|pdf/Fig4B_HalfLife_WT_dCKOdown_vs_Others_24x35mm.*
+#         ../_rebuild/stats/half_life_wt_stats.csv

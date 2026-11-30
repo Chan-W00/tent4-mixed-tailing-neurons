@@ -1,0 +1,70 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6f.png                                md5 07e550f882b04f82f1d0b78a9ddbb2ae
+#   vector/Fig6E_stemloops_15_cross_85x53mm.svg        md5 51a45ffba4c787af75c77cacbc397f16
+#   vector/Fig6E_stemloops_15_cross_85x53mm.pdf        md5 94e41f52283685668cd2ecba93ca3711
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# Figure 6D — grid of predicted CNGG(N) stem-loops, nucleotides coloured by phastCons (85 x 53 mm)
+# NEW LETTER in v19 (2026-10-31): in v18 D was the MPRA oligo rank plot, which the deck no longer
+# carries. The retired folder is in ../../_retired_v18_letters_2026-10-31/.
+
+NCOL=5 GAP=0.6 GAPY=0.6 LAB_H=2.1 GLYPH_K=0.90 END_W=0.6 TAG=_15_cross \
+Rscript fig6e_stemloop_grid.R 85 53
+
+# Verified 2026-11-01 FROM THIS ARCHIVE FOLDER ALONE (code/ + data/ copied to an empty tree,
+#   nothing from Desktop/Figure_6_claude): this command writes panel/figure_6d.png and the
+#   vector/ SVG byte for byte
+#   (md5 07e550f882b04f82f1d0b78a9ddbb2ae, 2007 x 1251 px = 84.96 x 52.96 mm), and the same bytes
+#   sit in the v19 deck as ppt/media/image179.png at an 85.0 x 53.0 mm frame.
+#   The PDF is the same drawing but NOT the same bytes: rsvg writes a CreationDate into it,
+#   so a re-run always differs from the archived copy in that field. Compare the SVG, not the PDF.
+# writes: ../_rebuild/png|svg|pdf/Fig6E_stemloops_15_cross_85x53mm
+# reads:  ../data/stemloop/*.csv       — the radiate layout (stemloop_radiate.py) and the per-base
+#                                        phastCons, one pair of files per structure
+#         ../data/fig6e_end_spec.csv   — the two hand-placed 5'/3' labels of Acap3 461. WITHOUT
+#                                        THIS FILE the panel does not reproduce: the script falls
+#                                        back to the search position for those two labels.
+# The script defines 20 structures and the default list draws 15.
+#
+# FIFTEEN STRUCTURES IN FOURTEEN GENES, packed 5/5/5 in alphabetical order by gene. The selection
+#   is three conditions plus one cap:
+#     (i)   the gene loses MixT+ tailing in the DRS — MixT-down conditions 2-5 (WT >= 300 eligible
+#           reads, >= 5 MixT+ reads in each WT replicate, WT MixT+ >= 3 %, MixT+ Log2FC <= -1). Condition
+#           1 of MixT-down, membership of Figure 4's universe, is NOT applied: it needs a usable ActD
+#           half-life, which this panel does not use, and it would drop Kctd13 for a reason
+#           unrelated to TENT4.
+#     (ii)  the loop lowers reporter output in the MPRA (matched delta < 0).
+#     (iii) its five CNGG(N) bases are conserved, phastCons > 0.7 (the house cut since 2026-10-31;
+#           at 0.5 the set is identical — nothing sits between the two cuts).
+#     cap:  ONE LOOP PER GENE (user, 2026-10-31), except that every loop cloned into the Figure 6F
+#           reporters is always drawn. The reporters are Acap3 461, Ddn 1012, Ddn 1141 and Git1 888,
+#           so Ddn keeps two and no other gene keeps more than one. Where a gene had two qualifying
+#           loops the one with the LARGEST MPRA DECREASE is kept: Agap2 keeps 550 (-0.784) and
+#           drops 412 (-0.210). S20, Agap2 412, stays defined in the script; AGAP2_BOTH=1 puts it
+#           back and gives the 16-structure 4 x 4 grid that v19 first carried.
+#   21 genes carry 33 such loops, 31 of them measured in the MPRA, 19 negative, 15 of those
+#   conserved. The four conservation drops are Acap3 480 (CNGG(N) phastCons 0.070), Bok 1036
+#   (0.391), Bok 1183 (0.018) and Scd1 3257 (0.000) — the legend has to say that, or a panel with
+#   no pale structure in it reads as "always conserved".
+#
+# THE ANGLE OF EVERY STRUCTURE IS SEARCHED, NOT SET. Do not pin ANG<n> to tidy one cell. The grid
+#   uses ONE global scale, the largest at which every structure still fits its own cell, and
+#   Ddn 3242 is the structure that sets it. Measured 2026-11-01 on the circle glyph: ANG1 at the
+#   search value 0.69 mm, ANG1=0 0.68 mm, ANG1=10 0.62 mm, ANG1=25 0.57 mm — turning that one cell
+#   25 degrees shrinks the bases in all fifteen cells by 17 %. END_W, the weight on the 5'/3' label
+#   score inside the search, is free: 0, 0.25 and 0.6 all give 0.69 mm.
+#
+# WHAT THE OTHER SWITCHES IN THE COMMAND DO. GLYPH_K=0.90 is the glyph diameter as a fraction of
+#   the base pitch, so glyph and gap share a fixed sum and 0.90 buys separation at the cost of size;
+#   GAP/GAPY=0.6 and LAB_H=2.1 are the cell gaps and the gene-label band. ROT_K (default 1) turns
+#   each base to follow the backbone tangent; the shape key never rotates. leader_clear() rejects
+#   any 5'/3' label whose leader would pass within 0.30 mm of a base that is not its own anchor.
+#
+# THE GREEN IS THE CNGG(N) BASES, NOT A PENTALOOP. The predicted hairpin loop is 5 nt in only 10 of
+#   the 15: 4 nt in Acap3 461, Kifc2, Ppp1r9b and Shank3 1537, 6 nt in Git1 888. The legend was
+#   corrected on 2026-10-31.

@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1g_01.tiff                           md5 4e512ef00666b911bdbfd52d8b56d845
+#   panel/figure_s1g_02.tiff                           md5 1bee42b614791e0a74de1abc13d718a7
+#   panel/figure_s1g_03.tiff                           md5 68d254c55d7d01c9716823a6f2ff3830
+#   panel/figure_s1g_04.tiff                           md5 d993b776e799dec290819f71cf90663e
+#   panel/figure_s1g_05.tiff                           md5 670c9a0fac21bee9141d577671b9d609
+#   panel/figure_s1g_06.tiff                           md5 02639325227265cd39ca01549a1eb693
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1g - NeuN (green) / Hoechst (gray) in CA1, WT and dCKO, 8 weeks
+# verified 2026-10-23: the six deck images panel/figure_s1g_01..06.tiff are byte-identical (md5) to ../data/ and to
+#   _external_inputs/F/[2026.08.03] NeuN counting l 20X l 488_NeuN_594_MAP2/Representative_image/:
+#   01 MAX_WT_Mouse3_Section1_ROI1-2.tif (WT Merged, 4e512ef0...), 02 C1-MAX_WT_..._ROI1-1-2.tif (WT Hoechst, 1bee42b6...),
+#   03 C2-MAX_WT_..._ROI1-1-2.tif (WT NeuN, 68d254c5...), 04 C1-MAX_dCKO_Mouse1_Section2_ROI2-1.tif (dCKO Hoechst, d993b776...),
+#   05 C2-MAX_dCKO_..._ROI2-1.tif (dCKO NeuN, 670c9a0f...), 06 MAX_dCKO_..._ROI2-3.tif (dCKO Merged, 02639325...).
+# NOT reproducible by code: the images were made by the experimenter in Fiji/ImageJ 1.54p (max projection of the nd2,
+#   rotation, 234 x 234 px crop, contrast setting, channel split / merge, RGB TIFF). The rotation and display range were
+#   not recorded, so no script can regenerate the files byte for byte.
+# What code does here: locate the crops in their source fields (verification of provenance only, writes nothing).
+
+cd "<this code folder>"
+python locate_representative_crops.py WT_Mouse3_Section1_ROI1.nd2 C1-MAX_WT_Mouse3_Section1_ROI1-1-2.tif
+python locate_representative_crops.py dCKO_Mouse1_Section2_ROI2.nd2 C1-MAX_dCKO_Mouse1_Section2_ROI2-1.tif
+
+# prints (run 2026-10-23): angle -10.0 r 0.997 centre x 440 y 509 / angle -29.75 r 0.977 centre x 408 y 518
+# reads: _external_inputs/F/[2026.08.03] NeuN counting l 20X l 488_NeuN_594_MAP2 (nd2 + Representative_image)

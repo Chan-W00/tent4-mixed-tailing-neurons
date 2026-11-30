@@ -1,0 +1,31 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4b.png                               md5 64b2ed3b3650ff3bd1ee035f67ad9e58
+#   vector/GO_ActD_destabilized_dotplot_96.2x40mm.svg  md5 30e06028e5b5547f2c1bf6c287dbe608
+#   vector/GO_ActD_destabilized_dotplot_96.2x40mm.pdf  md5 eb13530943f7f4daf8cf206cc59851ee
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s4b - GO of genes destabilized after TENT4A/B deletion
+# v18, 2026-10-27: this panel is now on the one GO route used by every g:Profiler panel in the
+# paper - a saved gene list, the R query script, and an export that carries its own g:Profiler
+# version and date. CHANGED in v18: BP rows 3 and 4 swap and the fifth MF term becomes protein serine
+# kinase activity instead of phosphatase activity. The June 2026 web query's gene list
+# was never saved; it was recovered by matching g:Profiler's own query_size (the only
+# candidate within 1%: this filter, 4,346 genes; the next best was off by 215-647).
+#
+# Two steps, from this code/ folder. Step 1 needs the network and does not have to be re-run:
+# its output is already in ../data.
+
+# 1. the query
+Rscript gprofiler_go.R ../data/actd_destabilized_hl-0.5_qc.txt ../data/GO_actd_destabilized.csv "ActD half-life Log2FC<=-0.5, BaseMean>=10, both half-lives 2.524-60.24 h"
+
+# 2. the panel
+GO_CSV="../data/GO_actd_destabilized.csv" TAG="Destabilized" NAME=GO_ActD_destabilized_dotplot FIG_W=96.2 FIG_H=40 LABEL_MAX_MM=999 PANEL_W=27.35 Rscript go_dotplot.R
+
+# writes: ../_rebuild/png|svg|pdf/ and ../_rebuild/*_terms.csv
+# The source selection does not matter: tested 2026-10-27 on the 526-gene Zcchc2 list, GO-only and
+# all-sources return the same 139 GO terms with identical q - g:SCS is corrected per source.

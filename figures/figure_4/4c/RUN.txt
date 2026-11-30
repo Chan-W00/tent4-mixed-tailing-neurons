@@ -1,0 +1,23 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_4c.png                                md5 5255a4bec8216b2edc6163e3429e3390
+#   vector/Fig4C_RNA_level_dCKOdown_vs_Others_24x35mm.svg md5 dacc3cd2488ad515a6b90bd90c45254c
+#   vector/Fig4C_RNA_level_dCKOdown_vs_Others_24x35mm.pdf md5 d6da6f469df5e5e0d7bda38e6a99d263
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4d — RNA level change (Cre+/Cre-) in the ActD neurons, dCKO-down (357) vs others (13,542) (24 x 35 mm)
+# verified 2026-10-23: svg byte-identical to vector/Fig4C_RNA_level_dCKOdown_vs_Others_24x35mm.svg (md5 dacc3cd2488ad515a6b90bd90c45254c);
+#   png pixel-identical to panel/figure_4d.png (566 x 826) and byte-identical to the original render (md5 4beffa728ab1d75730a48903ac81a5b8);
+#   panel/figure_4d.png itself differs in bytes only because the deck export re-encodes the PNG (same pixels).
+#   stats/rna_level_stats.csv byte-identical (md5 a57ce9ae235458471259527f4b8f9356). PDF differs in bytes only (rsvg writes the creation date).
+# Inputs: _external_inputs/Desktop/TENT4_raw_data_claude/Figure_4_final_2026-09-21/raw/DRS_scatter_2026-09-19/data (ActD xlsx, 8-week cortex/hippocampus DESeq2 csv).
+
+cd "DATA_ROOT/panels/Figure 4/figure 4d/code"
+FIG4_OUT=../_rebuild Rscript rna_level.R
+
+# writes: ../_rebuild/png|svg|pdf/Fig4C_RNA_level_dCKOdown_vs_Others_24x35mm.*
+#         ../_rebuild/stats/rna_level_stats.csv

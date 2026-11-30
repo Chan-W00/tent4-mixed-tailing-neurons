@@ -1,0 +1,30 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_5a_01.png                             md5 78f7e44a8f16c04088a834ad4d38d5cd
+#   panel/figure_5a_02.png                             md5 60340af8dc28e3cc2230d10cec98d034
+#   panel/figure_5a_03.png                             md5 f468813245e020d714759941d61f05cb
+#   vector/Fig5_TENT4A_candidates_RBP2GO_TPM_flip_35x35mm.svg md5 8e4368cb20a5e4c082d4609aff6126ec
+#   vector/Fig5_TENT4A_candidates_RBP2GO_TPM_flip_35x35mm.pdf md5 08ca0aa5e00ccdbee1a037f0a5cf2623
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 5a - TENT4A IP-MS: 32 enriched proteins by RBP2GO score and expression
+# verified 2026-10-23: reproduces panel/figure_5a_03.png byte for byte (md5 f468813245e020d714759941d61f05cb)
+#   and vector/Fig5_TENT4A_candidates_RBP2GO_TPM_flip_35x35mm.svg byte for byte (md5 8e4368cb20a5e4c082d4609aff6126ec).
+#   PDF differs in bytes only (rsvg creation timestamp). figure_5a_01/02.png are slide icons, not drawn by code.
+# The input xlsx is read from _external_inputs (read only). The label positions come from rbp_label_spec_35x35mm.csv,
+# which the script looks for beside itself, hence the staged copy. The run prints a label-layout warning
+# (ATP5PB / CAMK2A / ENO2 / ZCCHC2 / TENT4A); it is the layout checker's note on the fixed spec, the image is the
+# deck image.
+
+cd "<this panel folder>"            # .../Figure 5/figure 5a
+rm -rf _rebuild && mkdir _rebuild
+cp code/rbp_scatter_flip.R code/label_layout.R data/rbp_label_spec_35x35mm.csv _rebuild/
+cd _rebuild
+# Rscript = Rscript
+POINT_SIZE=0.7 LABEL_PT=6 GAP_W=7 Rscript rbp_scatter_flip.R 35 35
+
+# writes: _rebuild/png|svg|pdf/Fig5_TENT4A_candidates_RBP2GO_TPM_flip_35x35mm.*

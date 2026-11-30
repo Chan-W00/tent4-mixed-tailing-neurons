@@ -1,0 +1,22 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s4e.png                               md5 b597e260fb2ab14cd4725bb5ca4ab77f
+#   vector/Fig4F_DRS_dCKOdown_overlap_bar_24x35mm.svg  md5 e8b69f8bf2453bc5964a4f9818dea2d0
+#   vector/Fig4F_DRS_dCKOdown_overlap_bar_24x35mm.pdf  md5 77c7ad937d51f920c99a5a1c37afc559
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 4g - Fraction dCKO-down: MixT-down 57/91 vs others 363/5,666, Fisher's exact test (24 x 35 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: svg byte-identical to vector/, stats byte-identical to stats/dcko_overlap_stats.csv.
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure 4/figure 4g/code"
+# Step 0 (optional): rebuild the universe table from the co-author's parquet and the two side tables
+python -X utf8 build_mtdown_drs_only.py      # -> ../_rebuild/drs_universe_drsonly_2026-11-03.csv, byte-identical to ../data/
+#   (asserts first that with the old universe gate switched on it reproduces 5,153 / 81 / 50 exactly)
+
+FIG4_OUT=../_rebuild OVERLAP_U=../data/universe_RNAseq_Fig3_18617.txt Rscript dcko_overlap_bar.R 24 35
+#   OVERLAP_U: the 2 x 2 table is DRS ∩ the Figure 3 RNA-seq universe (18,617) - the genes that could be dCKO-down.

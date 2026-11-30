@@ -1,0 +1,19 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s5f.png                               md5 1fdf47c894c9adf9c5201d7f7c3576c0
+#   vector/Fig5S_KD_Zcchc14_CDF_pair_80x30mm.svg       md5 8f1ea64c88cf122460be6dd634fab4b7
+#   vector/Fig5S_KD_Zcchc14_CDF_pair_80x30mm.pdf       md5 3d53b9ae4732c1410492489c8c446c47
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s5f - Zcchc14 KD Log2FC CDFs, dCKO-down (442) and MixT-down (90 of 91), matched control + Others (80 x 30 mm)
+# 2026-11-03: MixT-down 91 version. Re-run from this folder on 2026-11-03: svg byte-identical to vector/, both stats files byte-identical. With MATCHED_COL / OTHERS_TEST / UNIVERSE unset the code still gives the v19 panel (md5 dded1e63).
+# The MixT-down 81 version (code, RUN.txt, data, stats, vector) is in ../_superseded_MTdown81_2026-11-03/.
+
+cd "DATA_ROOT/panels/Figure S5/figure s5f/code"
+LEG_GAP_MM=2.51 PAD_T=0 PAD_B=2.58 MATCHED_COL=#E69F00 OTHERS_TEST=1 UNIVERSE=../data/drs_universe_drsonly_2026-11-03.csv Rscript kd_cdf_pair.R 80 30
+#   MATCHED_COL: matched control orange as in Figure 6 (user 2026-11-03: the two greys looked the same).
+#   OTHERS_TEST=1: second inset bracket, gene set vs Others, two-sided Wilcoxon (the p already in the stats file).

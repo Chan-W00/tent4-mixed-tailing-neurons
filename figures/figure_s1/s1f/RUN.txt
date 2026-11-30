@@ -1,0 +1,27 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_s1f.png                               md5 d555178b257a94dc328079da52d195ed
+#   vector/FigS1_BodyWeight_4week_45x35mm.svg          md5 096103935b02b808a3a4abbe730a8d63
+#   vector/FigS1_BodyWeight_4week_45x35mm.pdf          md5 f9027e97ea690a7ec98e1c66b6fbad46
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure s1f - body weight at postnatal weeks 1-4 (Prism grouped table; Prism mixed model + Dunnett read, not recomputed)
+# verified 2026-10-23: reproduces panel/figure_s1f.png byte for byte (md5 d555178b257a94dc328079da52d195ed)
+#   and vector/FigS1_BodyWeight_4week_45x35mm.svg byte for byte (md5 096103935b02b808a3a4abbe730a8d63).
+#   PDF differs in bytes only (rsvg creation timestamp).
+# data/4w_body_weigth.prism was ADDED to the archive on 2026-10-23 (copied from Desktop/Prism_claude; it was missing,
+# so the script could not run from the archive). The script reads it beside itself, hence the staged copy.
+
+cd "<this panel folder>"            # .../Figure S1/figure s1f
+rm -rf _rebuild && mkdir _rebuild
+cp data/4w_body_weigth.prism code/body_weight_4w.R _rebuild/
+cd _rebuild
+# Rscript = Rscript
+Rscript body_weight_4w.R              # no arguments: 45 x 35 mm, all defaults
+
+# writes: _rebuild/png|svg|pdf/FigS1_BodyWeight_4week_45x35mm.*, _rebuild/body_weight_4w_stats.csv,
+#         _rebuild/body_weight_4w_dcko_vs_single_stats.csv

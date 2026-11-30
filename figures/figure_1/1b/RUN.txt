@@ -1,0 +1,25 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_1b.png                                md5 a188458b196593d8510ce4f60743de4f
+#   vector/Sholl_vivo_WT_dCKO_40x27mm.svg              md5 4fa8dc2c5153c8901149f9044f831db6
+#   vector/Sholl_vivo_WT_dCKO_40x27mm.pdf              md5 b1e05d6ab71db2e3acfa8b3d8d5e65b7
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+# figure 1b - Sholl analysis, in vivo biocytin CA1 neurons, WT vs dCKO
+# verified 2026-10-23: _rebuild/svg/Sholl_vivo_WT_dCKO_40x27mm.svg md5 4fa8dc2c5153c8901149f9044f831db6 = vector/ svg (byte for byte)
+# panel/ PNG is PowerPoint's re-encode of the same image, so its md5 cannot match any render; verified instead: _rebuild png pixel-identical to panel/ (max diff 0) and _rebuild svg md5 = vector/ svg.
+# step 1 rebuilds ../_rebuild/vivo_sholl_supernova.csv from the two workbooks: md5 a559f3fbe04949af07b1f7e7927257a8 = ../data/vivo_sholl_supernova.csv
+# step 3 output md5 eff525945c09e62a474108b38eef2d65 = ../stats/sholl_anova.csv
+# ALIGN_* = the common row geometry from row_align.R (left/right 7.52/1.50 mm from spine/vivo/vitro; bottom 7.36 mm for the 27 mm Sholl panels, 9.83 mm for the 35 mm panels).
+
+cd "DATA_ROOT/panels/Figure 1/figure 1b/code"
+Rscript collect_vivo_sholl.R
+ALIGN_LEFT=7.52 ALIGN_RIGHT=1.50 ALIGN_BOTTOM=7.36 Rscript sholl_vivo.R 40 27
+Rscript sholl_anova.R
+
+# writes: ../_rebuild/vivo_sholl_supernova.csv, ../_rebuild/png|svg|pdf/Sholl_vivo_WT_dCKO_40x27mm.*, ../_rebuild/sholl_vivo_stats.csv, ../_rebuild/sholl_anova.csv
+# (sholl_vivo.R reads ../data/vivo_sholl_supernova.csv, not the step-1 copy)

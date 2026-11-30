@@ -1,0 +1,95 @@
+# ADOPTED FILES AS OF 2026-11-16. Every md5 BELOW this block is history - it was true when it was
+# written and is not a claim about the files in this folder now. Verify against the
+# lines in this block and against the files on disk.
+#
+#   panel/figure_6b.png                                md5 7f9a43eae6368f8f6341934b92356ae4
+#   vector/Fig6E_phastCons_motif_CDF_defB_legright_mc_pc_48x30mm.svg md5 09d4b03e0aa8e6eaa5d395f561f63f7d
+#   vector/Fig6E_phastCons_motif_CDF_defB_legright_mc_pc_48x30mm.pdf md5 64a51f1fed80bd0f96a6949e40e7680c
+#
+# panel/_manifest.md carries the same panel md5, written by build_panel_archive from
+# the deck itself, so panel = deck = manifest can be checked without opening the deck.
+# ----- end of the adopted-files block -----
+#
+# =====================================================================================
+# REAPPLIED 2026-11-08, AFTER THIS FILE WAS TRUNCATED AND RESTORED.
+# adopted_block.py replaced an existing adopted-files block by cutting from its marker to its
+# END line. A block written by hand has no END line, and the script then kept only the text
+# ABOVE the marker - which here was nothing. This file was rebuilt from its v20 copy, so the
+# recipe survived but every edit made to it on 2026-11-08 was lost, and the v20 text brought
+# back the pre-rename term and, in three folders, a stale panel letter. Both are reapplied.
+#
+# THE REASON THESE NOTES NOW SIT BELOW THE FENCED BLOCK: the block above is written by
+# adopted_block.py and is the only current md5 claim in this file. Hand-written prose goes
+# BELOW its END line, where the writer preserves it. Do not hand-write a second block, and do
+# not write the words "ADOPTED FILES AS OF" above the fence - that is what caused the loss.
+# The bug is fixed (an unfenced block is now refused by name), but the convention stands.
+#
+# A rename changes no number. The re-rendered artwork is run-for-run identical to the previous
+# adopted vector once MixT is read back as MT; byte identity across the rename is impossible
+# and is NOT claimed. The promoted svg/pdf are the vectors of a render whose PNG is
+# BYTE-IDENTICAL to panel/, so the vector is correct by construction, not by inspection.
+# =====================================================================================
+#
+# STATS_DIR, fixed 2026-11-08. Same fix as figure 6a: the stats table went to ../stats in the live
+# folder with no override, so a re-run overwrote an adopted record. Now <panel>/_rebuild/stats,
+# overridable with STATS_DIR. Previous copy in _superseded_live_stats_write_2026-11-08/code/.
+#
+# BY-PRODUCT WARNING. Every run of this folder also emits Fig6C_density_CDF_defB_32x34mm.
+# THAT FILE IS NOT FIGURE 6C. Figure 6C is a PowerPoint schematic and correctly has no image in
+# its panel/ folder. Worse, figure s6c emits a file of the SAME NAME from phyloP-substituted
+# input, so two folders in this layer produce that filename from different data. Take any panel
+# from the folder that owns it; never pick a file up by its name alone.
+# CORRECTED 2026-11-03 - the 'SUPERSEDED 2026-10-31' header that used to stand here was WRONG.
+# It said the md5s below belong to the PRE-FIX render. They do not: re-running this recipe from this
+# folder on 2026-11-03, with the post-fix data/ that is here, reproduces both md5s exactly. The 81-era
+# render in panel/ and vector/ IS the post-fix render and is correct for MixT-down 81.
+# Why the old header could not be checked before: SCR was a hardcoded path into
+# _external_inputs/Desktop/Figure_6_claude/data, a v17-era mirror (Oct 19-23) holding PRE-fix inputs,
+# so a re-run from here read those and silently produced pre-fix numbers while stats/ held post-fix ones.
+# SCR now defaults to <panel>/data (override with SCR=...), and the archive reproduces itself.
+# The MixT-down 91 inputs are in data/ as of 2026-11-03; the 81 set is in
+# _superseded_MTdown81_2026-11-03/. The md5s below are the 81 render - they do NOT match a 91 run.
+# The overlapping-CNGGN scan was non-overlapping: a CNGGN starting within 4 nt of the
+# previous match was never folded, so which one survived depended on scan direction
+# (fixed 2026-10-30, genome-wide 3' UTR sites 338,397 -> 351,531). data/ and stats/ in
+# this folder are the post-fix ones; the recipe itself did not change.
+#   panel/figure_6b.png   md5 e48461a91fa1857a0e21d0e913970e54
+#   vector/Fig6E_phastCons_motif_CDF_defB_legright_mc_pc_48x30mm.svg   md5 8acddb0617f9917f0edf6dd25f7d0b94
+# Verified from this archive folder alone, 2026-11-03 (see the CORRECTED note above).
+#
+# Figure 6B — phastCons of 3' UTR CNGG(N) stem-loops, MixT-down vs controls (48 x 30 mm)
+# Changed 2026-10-30 (user): 48 x 35 -> 48 x 30 mm AND the legend loses its box. Two changes only:
+#   LEG_BOX=1 removed  -> no border around the legend
+#   FIX_PANEL 20.3x20.3 -> 20.3x15.3  -> file height 35 -> 30 mm
+# Same correction as Figure 6A: the 30 mm no-box render was made on 2026-10-29 and went into the
+#   deck, but only the 6G and 6H archives were updated that night.
+# Reproduced 2026-10-30 from this archive alone: ../panel/figure_6b.png and ../vector/ hold this
+#   render (png md5 b0e214851c714b9cbd602a6bc664552d, 1134 x 708 px), BYTE-IDENTICAL to the adopted
+#   render in Desktop/Figure_6_claude/png. Text sizes and statistics unchanged.
+# The 48 x 35 render it replaces is in ../_rebuild/ (png, svg, pdf).
+#
+# WHAT THE X AXIS IS. 'phastCons score' here is the mean over the 35-nt window (CNGG(N) +- 15 nt) of
+# the MOUSE loop - the same quantity Figure 6G plots on its x axis. It is NOT the CNGG(N)-base
+# phastCons (cnggn_pc) that the MPRA conservation panel in S6 splits at 0.5. Since neither axis says
+# what the score is measured over, the figure legend has to.
+#
+# Dropping the box narrows the drawing, so the intermediate is 49.1 mm, not 49.7.
+# Run both steps from this code/ folder, in this order.
+
+# 1. the figure, 49.1 x 30 mm as R sizes it (the same run also writes Fig6C_density_CDF_defB,
+#    which belongs to a panel that is no longer in the figure — ignore it)
+PM=0.5,0.1,0.3,0.1 LEG_BOX_SPACE=3 KEY_DY=0.06 FIX_PANEL=20.3x15.3 LEG_VSPACE=0.7 \
+LEG_PAD=0.6,0.3,0.6,0.3 KEY_TOP=1.2 MATCHED_LABEL=$'Matched\ncontrol' AXON_LABEL=$'Axon-\ntranslated' \
+XLAB_E='phastCons score' SINGLE_DEFS=B SKIP_GRID=1 BLANK_TITLE=1 SINGLE_LEGEND=1 SINGLE_LEG_POS=right \
+SINGLE_LEG_ROWS=4 LEG_BYROW=1 LEG_GAP=0.2 LEG_KEY_W=2 Rscript fig6ce_cdf.R
+
+# 2. cut to exactly 48 mm without resampling, ink 0.105 mm from the left edge (the ink is 44.62 mm)
+python -X utf8 fit_width.py Fig6E_phastCons_motif_CDF_defB_49.1x30mm 48 \
+  Fig6E_phastCons_motif_CDF_defB_legright_mc_pc_48x30mm 0.105
+
+# then copy that render to ../panel/figure_6b.png and ../vector/ (done 2026-10-30).
+#
+# writes: ../_rebuild/png|svg|pdf/   (step 1 also writes ../stats/)
+# note: fig6e_conservation.R in this folder is the site-level conservation table behind the same
+#       data; it does not draw this panel.
+# LEG_BOX is still a switch: LEG_BOX=1 with FIX_PANEL=20.3x20.3 reproduces the old boxed 35 mm panel.
