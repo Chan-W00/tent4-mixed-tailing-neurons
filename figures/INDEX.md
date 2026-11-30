@@ -1,8 +1,10 @@
 # Index of scripts by figure panel
 
 One directory per panel of the published figures, named by its panel letter. The
-directory holds every script that draws that panel and computes its statistics, and a
-`RUN.txt` with the exact invocation that produced the artwork in the paper.
+directory holds every script that draws that panel and computes its statistics, and the
+exact invocation that produced the artwork in the paper: a `RUN.txt` in 99 of the 112
+directories, and a `run.sh` that runs the whole recipe in the other thirteen, the mEPSC
+and behaviour panels of Figures 2 and S2.
 
 A script that several panels share is present in each of their directories, so that a
 panel directory can be run on its own.
